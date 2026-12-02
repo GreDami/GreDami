@@ -1013,6 +1013,17 @@ SVC_DATA = [
 ]
 
 # ── home page ───────────────────────────────────────────────────────────
+def app_example(lang, t):
+    """The Apps card names an app we ship, linked to its own site in the
+    reader's language: the studio's home page is GoBag+'s strongest link."""
+    href = "https://gobag.gredami.com/" + ("" if lang == "en" else lang + "/")
+    return (f'\n            <a class="build-link" href="{href}">'
+            f'<span>{e(t["build.app.example"])}</span> '
+            '<svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">'
+            '<path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" '
+            'stroke-linecap="round" stroke-linejoin="round"/></svg></a>')
+
+
 def home(lang):
     t = T[lang]
 
@@ -1038,7 +1049,7 @@ def home(lang):
         build_cards += f"""          <article class="build">
             <p class="build-n">0{i + 1}</p>
             <h3>{e(t["build." + k + ".name"])}</h3>
-            <p>{e(t["build." + k + ".desc"])}</p>
+            <p>{e(t["build." + k + ".desc"])}</p>{app_example(lang, t) if k == "app" else ""}
           </article>
 
 """
