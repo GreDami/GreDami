@@ -1199,7 +1199,7 @@ def home(lang):
 
 """
     extra = '\n  <script type="application/ld+json">\n' + ld + "\n  </script>\n"
-    return (head(lang, "", t["meta.title"], t["footer.tagline"], extra)
+    return (head(lang, "", t["meta.title"], t["home.meta.desc"], extra)
             + nav(lang, "", t) + body + footer(lang, t))
 
 
