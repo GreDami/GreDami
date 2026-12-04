@@ -70,12 +70,14 @@ def css_head(prefix):
         return (":root{\n"
                 "  --ic-gobag: " + data_uri("gobag-icon.webp", "image/webp") + ";\n"
                 "  --ic-fw: " + data_uri("FW.webp", "image/webp") + ";\n"
+                "  --ic-cabi: " + data_uri("cabistock-icon.webp", "image/webp") + ";\n"
                 "  --ic-mark: " + data_uri("mark.webp", "image/webp") + ";\n"
                 "  --img-art: " + data_uri("halo-art.webp", "image/webp") + ";\n"
                 "  --img-band: " + data_uri("halo-band.webp", "image/webp") + ";\n}\n\n")
     return (":root{\n"
             '  --ic-gobag: url("%(p)sgobag-icon.webp");\n'
             '  --ic-fw: url("%(p)sFW.webp");\n'
+            '  --ic-cabi: url("%(p)scabistock-icon.webp");\n'
             '  --ic-mark: url("%(p)smark.webp");\n'
             '  --img-art: url("%(p)shalo-art.webp");\n'
             '  --img-band: url("%(p)shalo-band.webp");\n}\n\n' % {"p": prefix})
@@ -562,6 +564,12 @@ def footer(lang, t, extra_js=""):
         </div>
       </div>
 
+      <div class="footer-col footer-prods">
+        <p class="footer-col-lbl">{e(t["footer.productsLabel"])}</p>
+        <a href="{gobag_url(lang)}"><span class="pic pic-gobag footer-prod-ic" aria-hidden="true"></span><span>GoBag+</span></a>
+        <a href="{CABI_SITE}" hreflang="fr"><span class="pic pic-cabi footer-prod-ic" aria-hidden="true"></span><span>CabiStock</span>{fr_note(t, CABI_SITE)}</a>
+      </div>
+
       <div class="footer-col">
         <p class="footer-col-lbl">{e(t["footer.servicesLabel"])}</p>
         <a href="{svc}">{e(t["sp.3.name"])}</a>
@@ -632,7 +640,7 @@ LOKALSHOT_SVG = """<svg class="proj-icon" viewBox="0 0 64 64" fill="none" xmlns=
                   </svg>"""
 
 
-SLUG = {"gobag-icon": "gobag", "FW": "fw"}
+SLUG = {"gobag-icon": "gobag", "FW": "fw", "cabistock-icon": "cabi"}
 
 
 def icon(stem, alt, cls="work-icon", size=78, lang="en"):
@@ -649,23 +657,69 @@ def icon(stem, alt, cls="work-icon", size=78, lang="en"):
 # sheet, because those are things you check the specifications of. Each kind
 # numbers its own entries from one.
 
+# ── our own products, wherever the studio points at them ──
+# GoBag+ has a site in every language this one is written in, so a reader is
+# sent to their own. CabiStock is sold to French practices and its site is in
+# French only: every link to it says so in the reader's language (the note is
+# empty in French, where it would say nothing) and carries hreflang="fr".
+GOBAG_SITE = "https://gobag.gredami.com/"
+CABI_SITE = "https://cabistock.com/"
+CABI_APP_STORE = "https://apps.apple.com/app/id6816231288"
+
+
+def gobag_url(lang):
+    return GOBAG_SITE + ("" if lang == "en" else lang + "/")
+
+
+def resolve(u, lang):
+    """A product address is either fixed or depends on the reader's language."""
+    return u(lang) if callable(u) else u
+
+
+def fr_only(u):
+    return u.startswith(CABI_SITE)
+
+
+def hreflang(u):
+    return ' hreflang="fr"' if fr_only(u) else ""
+
+
+def fr_note(t, u):
+    """The small 'in French' tag after a link to a French-only site."""
+    note = t["note.inFrench"]
+    if not (note and fr_only(u)):
+        return ""
+    return ' <span class="lang-note">' + e(note) + "</span>"
+
+
 SITES_DATA = [
     # slug, address-bar markup (the bold run is the name), url, mark, chips
-    ("gobag", "<b>gobag</b>.gredami.com", "https://gobag.gredami.com",
+    ("gobag", "<b>gobag</b>.gredami.com", gobag_url,
      "gobag-icon", ["chip.responsive", "SEO", "chip.ownDomain"]),
     ("finwall", "gredami.github.io/<b>FinWall</b>", "https://gredami.github.io/FinWall",
      "FW", ["chip.responsive", "SEO", "chip.staticHost"]),
+    # last, and alone on its row: the grid lays an odd last site out wide
+    ("cabistock", "<b>cabistock</b>.com", CABI_SITE,
+     "cabistock-icon", ["chip.responsive", "SEO", "chip.webApp", "chip.inFrench"]),
 ]
 
 # slug, name, platform chips, links, mark, the site on this page that is its own
+# A link is (copy key, or the text itself when it is an address, url).
 APPS_DATA = [
     ("gobag", "GoBag+", ["iOS", "macOS", "Web"],
-     [("link.appStore", "https://apps.apple.com/app/id6760232332")], "gobag-icon", "gobag"),
+     [("link.appStore", "https://apps.apple.com/app/id6760232332"),
+      ("gobag.gredami.com", gobag_url)], "gobag-icon", "gobag"),
+    ("cabistock-app", "CabiStock", ["iOS", "iPadOS", "Web"],
+     [("link.appStore", CABI_APP_STORE),
+      ("cabistock.com", CABI_SITE)], "cabistock-icon", "cabistock"),
     ("finwall", "FinWall", ["iOS", "Web"],
      [("link.appStore", "https://apps.apple.com/app/id6767314346")], "FW", "finwall"),
 ]
 
 SAAS_DATA = [
+    ("cabistock", "CabiStock", ["Web", "iOS", "iPadOS"],
+     [("cabistock.com", CABI_SITE),
+      ("link.appStore", CABI_APP_STORE)], "cabistock-icon", "cabistock"),
     ("lokalshot", "LokalShot", ["Web", "chip.cloudSync"],
      [("link.tool", "https://lokalshot.com")], None, None),
 ]
@@ -678,7 +732,10 @@ def chip_text(t, c):
 
 
 def chips_html(t, chips):
-    return "".join('<span class="chip">' + chip_text(t, c) + "</span>" for c in chips)
+    # a chip whose copy is empty in this language is left out ("in French",
+    # on the French pages)
+    return "".join('<span class="chip">' + chip_text(t, c) + "</span>"
+                   for c in chips if t.get(c, c))
 
 
 def site_card(lang, t, slug, urlbar, site_url, mark, chips):
@@ -686,6 +743,7 @@ def site_card(lang, t, slug, urlbar, site_url, mark, chips):
     the bar and a drawing of the page behind it. Drawn, not screenshotted — it
     is a diagram of the layout and never pretends to be a photograph of one."""
     k = "site." + slug + "."
+    site_url = resolve(site_url, lang)
     return f"""              <article class="site" id="site-{slug}">
                 <div class="site-frame">
                   <div class="chrome">
@@ -719,7 +777,7 @@ def site_card(lang, t, slug, urlbar, site_url, mark, chips):
                   </div>
                   <div class="site-foot">
                     <div class="site-chips">{chips_html(t, chips)}</div>
-                    <a class="work-link" href="{site_url}" target="_blank" rel="noopener"><span>{e(t["link.visit"])}</span> {EXT}</a>
+                    <a class="work-link" href="{site_url}"{hreflang(site_url)} target="_blank" rel="noopener"><span>{e(t["link.visit"])}</span> {EXT}</a>
                   </div>
                 </div>
               </article>"""
@@ -733,8 +791,10 @@ def proj_card(lang, t, n, slug, name, chips, links, mark, site_slug):
     points = "\n".join(
         '                      <li>' + e(t[k + p]) + "</li>" for p in ["p1", "p2", "p3"])
     link_html = "\n".join(
-        '                      <a class="work-link" href="' + h + '" target="_blank" rel="noopener">'
-        + "<span>" + e(t[key]) + "</span> " + EXT + "</a>" for key, h in links)
+        '                      <a class="work-link" href="' + h + '"' + hreflang(h)
+        + ' target="_blank" rel="noopener">'
+        + "<span>" + e(t.get(key, key)) + "</span>" + fr_note(t, h) + " " + EXT + "</a>"
+        for key, h in ((k_, resolve(u, lang)) for k_, u in links))
     # a product whose website is also ours says so, and takes you to it on the
     # websites page — the two kinds no longer share one page to scroll within
     if site_slug:
@@ -1013,12 +1073,19 @@ SVC_DATA = [
 ]
 
 # ── home page ───────────────────────────────────────────────────────────
-def app_example(lang, t):
-    """The Apps card names an app we ship, linked to its own site in the
-    reader's language: the studio's home page is GoBag+'s strongest link."""
-    href = "https://gobag.gredami.com/" + ("" if lang == "en" else lang + "/")
-    return (f'\n            <a class="build-link" href="{href}">'
-            f'<span>{e(t["build.app.example"])}</span> '
+# the card -> the product of ours it names, and where that product lives
+BUILD_EXAMPLE = {"app": gobag_url, "saas": CABI_SITE}
+
+
+def build_example(lang, t, k):
+    """The Apps and SaaS cards each name a product we ship, linked to its own
+    site in the reader's language where it has one: the studio's home page is
+    the strongest link either of them gets."""
+    if k not in BUILD_EXAMPLE:
+        return ""
+    u = resolve(BUILD_EXAMPLE[k], lang)
+    return (f'\n            <a class="build-link" href="{u}"{hreflang(u)}>'
+            f'<span>{e(t["build." + k + ".example"])}</span>{fr_note(t, u)} '
             '<svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">'
             '<path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" '
             'stroke-linecap="round" stroke-linejoin="round"/></svg></a>')
@@ -1049,7 +1116,7 @@ def home(lang):
         build_cards += f"""          <article class="build">
             <p class="build-n">0{i + 1}</p>
             <h3>{e(t["build." + k + ".name"])}</h3>
-            <p>{e(t["build." + k + ".desc"])}</p>{app_example(lang, t) if k == "app" else ""}
+            <p>{e(t["build." + k + ".desc"])}</p>{build_example(lang, t, k)}
           </article>
 
 """
@@ -1142,10 +1209,12 @@ def cat_ld(lang, key, page, t):
     items = []
     if key == "sites":
         for c in SITES_DATA:
+            u = resolve(c[2], lang)
             items.append({"@type": "WebSite",
                           "name": t["site." + c[0] + ".name"],
-                          "url": c[2],
-                          "description": t["site." + c[0] + ".desc"]})
+                          "url": u,
+                          "description": t["site." + c[0] + ".desc"],
+                          **({"inLanguage": "fr"} if fr_only(u) else {})})
     else:
         for c in (APPS_DATA if key == "apps" else SAAS_DATA):
             items.append({"@type": "SoftwareApplication",
@@ -1154,7 +1223,9 @@ def cat_ld(lang, key, page, t):
                           "operatingSystem": ", ".join(
                               chip_text(t, ch) for ch in c[2]),
                           "description": t["work." + c[0] + ".desc"],
-                          "url": c[3][0][1]})
+                          "url": resolve(c[3][0][1], lang),
+                          **({"inLanguage": "fr"} if any(
+                              fr_only(resolve(u, lang)) for _, u in c[3]) else {})})
     author = {"@type": "Organization", "name": "GreDami", "url": url(lang, "")}
     listed = [{"@type": "ListItem", "position": n + 1,
                "item": dict(it, author=author)} for n, it in enumerate(items)]
