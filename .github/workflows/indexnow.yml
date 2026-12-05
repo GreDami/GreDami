@@ -1,0 +1,32 @@
+# After a push to main, tell IndexNow which pages changed (_build/indexnow.py).
+# Cloudflare Workers Builds deploys the same push; the script waits until
+# gredami.com serves the new pages before sending their addresses.
+# Run it by hand (Actions → IndexNow → Run workflow) to send every page.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.html"]
+  workflow_dispatch:
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Send changed pages
+        if: github.event_name == 'push'
+        run: python3 _build/indexnow.py "${{ github.event.before }}" "${{ github.sha }}"
+      - name: Send every page
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 _build/indexnow.py --all
