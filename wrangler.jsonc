@@ -7,10 +7,10 @@
   // in the dashboard, not listed under "routes": a deploy would then own the
   // whole set and drop any domain added in the dashboard since.
   //
-  // workers.dev stays on until gredami.com is attached, to check the site
-  // there first. Every page carries a canonical link to gredami.com, so the
-  // copy is not indexed as a second site.
-  "workers_dev": true,
+  // No workers.dev copy: it served while gredami.com moved here from GitHub
+  // Pages (2026-12-05) and was turned off once the domain answered. Written
+  // out because wrangler turns workers.dev on whenever "routes" is empty.
+  "workers_dev": false,
   "preview_urls": false,
   "assets": {
     // The repository root is the site, as it was for GitHub Pages; what is not

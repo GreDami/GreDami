@@ -11,7 +11,6 @@
 /node_modules/
 /package.json
 /package-lock.json
-/CNAME
 .DS_Store
 ._*
 __pycache__/
