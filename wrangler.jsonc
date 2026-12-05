@@ -1,0 +1,25 @@
+{
+  // gredami.com on Cloudflare Workers: static files only, no Worker code.
+  // Workers Builds deploys every push to main (deploy command: npx wrangler deploy).
+  "name": "gredami-site",
+  "compatibility_date": "2026-10-01",
+  // gredami.com and www.gredami.com are Custom Domains attached to this Worker
+  // in the dashboard, not listed under "routes": a deploy would then own the
+  // whole set and drop any domain added in the dashboard since.
+  //
+  // workers.dev stays on until gredami.com is attached, to check the site
+  // there first. Every page carries a canonical link to gredami.com, so the
+  // copy is not indexed as a second site.
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    // The repository root is the site, as it was for GitHub Pages; what is not
+    // the site is listed in .assetsignore.
+    "directory": "./",
+    // Pages are about.html, fr/about.html…, linked and canonical as /about,
+    // /fr/about: served at those addresses, and the .html form redirects there.
+    "html_handling": "auto-trailing-slash",
+    // One 404.html for every language's misses (see _build/build.py).
+    "not_found_handling": "404-page"
+  }
+}

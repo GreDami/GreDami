@@ -1,0 +1,18 @@
+# Files in the repository root that wrangler leaves out of the deploy
+# (gitignore syntax). GitHub Pages hid _build/ because Jekyll skips folders
+# starting with "_"; Cloudflare serves whatever is uploaded, so it is listed here:
+# it holds site.json and the contact-form Worker's source.
+/_build/
+/.git/
+/.gitignore
+/.assetsignore
+/wrangler.jsonc
+/.wrangler/
+/node_modules/
+/package.json
+/package-lock.json
+/CNAME
+.DS_Store
+._*
+__pycache__/
+*.pyc

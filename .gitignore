@@ -13,3 +13,6 @@ package-lock.json
 # build scratch
 __pycache__/
 *.pyc
+
+# wrangler dev cache
+.wrangler/
