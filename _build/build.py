@@ -8,9 +8,9 @@ All copy lives in _build/site.json. Edit that file, then run:
 
 Sources in _build/ : site.json (all copy), site.css, site.js, contact.js,
 fonts.css (written by fetch_fonts.py). The mark and the icon set are not built
-here: make_mark.py cuts them out of the hero illustration in _build/src and
-writes them to the root, make_art.py and make_band.py write the two hero plates
-beside them, and this only points at all of them. Writes: index.html, services.html,
+here: make_logo.py draws them and writes them to the root, make_art.py and
+make_band.py cut the two hero plates out of the illustration in _build/src and
+write them beside them, and this only points at all of them. Writes: index.html, services.html,
 websites.html, apps.html, saas.html, methodology.html, about.html, start.html,
 privacy.html, legal.html, the same ten under {fr,ru,es}/, plus 404.html,
 sitemap.xml, robots.txt, site.webmanifest, assets/site.<hash>.css and _headers
@@ -73,6 +73,7 @@ def css_head(prefix):
                 "  --ic-fw: " + data_uri("FW.webp", "image/webp") + ";\n"
                 "  --ic-cabi: " + data_uri("cabistock-icon.webp", "image/webp") + ";\n"
                 "  --ic-mark: " + data_uri("mark.webp", "image/webp") + ";\n"
+                "  --ic-mark-light: " + data_uri("mark-light.webp", "image/webp") + ";\n"
                 "  --img-art: " + data_uri("halo-art.webp", "image/webp") + ";\n"
                 "  --img-band: " + data_uri("halo-band.webp", "image/webp") + ";\n}\n\n")
     return (":root{\n"
@@ -80,6 +81,7 @@ def css_head(prefix):
             '  --ic-fw: url("%(p)sFW.webp");\n'
             '  --ic-cabi: url("%(p)scabistock-icon.webp");\n'
             '  --ic-mark: url("%(p)smark.webp");\n'
+            '  --ic-mark-light: url("%(p)smark-light.webp");\n'
             '  --img-art: url("%(p)shalo-art.webp");\n'
             '  --img-band: url("%(p)shalo-band.webp");\n}\n\n' % {"p": prefix})
 
@@ -97,36 +99,11 @@ CSS_HREF = "assets/site.%s.css" % hashlib.sha256(CSS.encode("utf-8")).hexdigest(
 
 
 # Safari's pinned tab wants a vector, and it wants one it can flatten to a
-# single colour — an illustration is no use to it. So the mask icon is the same
-# bird in outline: make_mark.py traces him off the very cut the raster mark is
-# made from, so the two are one shape and not two drawings of one bird. It is
-# squared off with a little air around it, so he never touches the edge of the
-# tab, and given lighter blues, greens and greys under a dark tab strip where
-# the deep cobalt and the slate he stands on would otherwise sink into the
-# chrome.
+# single colour. make_logo.py writes exactly that beside the raster icons: the
+# mark's flat shape, in the heavier cut the tab strip gets, already squared
+# off with air around it.
 def favicon_svg():
-    # square off the mark's own box and leave a margin, so the bird never
-    # touches the edge of a tab whatever the drawing grows into
-    s = read("halo-mark.svg")
-    m = re.search(r'viewBox="([-\d. ]+)"', s)
-    x, y, w, h = (float(v) for v in m.group(1).split())
-    side = max(w, h) + 2.4
-    box = 'viewBox="%.2f %.2f %.2f %.2f"' % (
-        x + w / 2 - side / 2, y + h / 2 - side / 2, side, side)
-    s = s.replace(m.group(0), box, 1)
-    return s.replace("<defs>", """<style>
-    @media (prefers-color-scheme: dark) {
-      .s0 { stop-color: #8FA6FF; }
-      .s1 { stop-color: #6273E4; }
-      .s2 { stop-color: #4450C6; }
-      .s3 { stop-color: #34BE83; }
-      .s4 { stop-color: #1B8A55; }
-      .s5 { stop-color: #C2CBC6; }
-      .s6 { stop-color: #808B86; }
-      .s7 { stop-color: #5A6461; }
-    }
-  </style>
-  <defs>""", 1)
+    return read("mark.svg")
 
 
 FAVICON_SVG = favicon_svg()
