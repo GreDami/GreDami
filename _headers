@@ -1,0 +1,9 @@
+# Written by _build/build.py; edit headers_file() there, not this file.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-+olTYYB7HrMz7OLZoiI0rJIoNq9Hqz2P5Y3irVJlORw=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-290dsgaS/6CIcZnlVL6e60mvu9piX8gHBP2BkJuRMPk=' 'sha256-7hOU4bDxB0yrUdcAmIrVLWpNXeMc5J5WIhutEq+2ydU=' 'sha256-CqiidkLud6WMX7bF56Pd5bAOGWtyCDtE1CiZCZwgcvA=' 'sha256-Czl6b5SWxXzlg0JZu+8YllG18DwP49rNJUlq9MY4Yjo=' 'sha256-D/FHif09QIww8vvapLT9iArOzOdNg1leh3KOMyERiqg=' 'sha256-EWlWcVu2uA56pgGEOwluhvpoNsFYQdfQ38D36Q7nJoQ=' 'sha256-HtwgC+6TFwxT4NJOaDSmUgPi3QOF7zsN03cF5jFpQAM=' 'sha256-Tz1sIc/wjymN3j3zQrdr+IiXFEYkXxxABqqm2Z7rNsg=' 'sha256-VmexmPIr2CUKwoDf3wr8qHuK6MlX2+WPNn/T2FCqpvI=' 'sha256-W1dAyDa/Pnw2melcDIschvRfY9yaZPs7TfqcgLAlnOk=' 'sha256-daSefW21YkBH/rU5bgBDVDvllFW3VVHMqCnbe+szje4=' 'sha256-pbol7d7kAI5me3l24LtrDQ7GMuErxxh/rLjWMcde5hU=' 'sha256-t48kcbfTGRYTwD5boHhsEZZqhjD1Kzfp6bouzIKeGcA=' https://*.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; font-src 'self'; connect-src 'self' https://gredami-lead.gredami.workers.dev https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

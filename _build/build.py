@@ -13,7 +13,8 @@ writes them to the root, make_art.py and make_band.py write the two hero plates
 beside them, and this only points at all of them. Writes: index.html, services.html,
 websites.html, apps.html, saas.html, methodology.html, about.html, start.html,
 privacy.html, legal.html, the same ten under {fr,ru,es}/, plus 404.html,
-sitemap.xml, robots.txt, site.webmanifest and assets/site.<hash>.css.
+sitemap.xml, robots.txt, site.webmanifest, assets/site.<hash>.css and _headers
+(the response headers, Content-Security-Policy included).
 
 The stylesheet is one file the whole site shares, named by a hash of its own
 contents so it can be cached hard and still change the moment it is edited.
@@ -1725,6 +1726,71 @@ def contact(lang):
 PRIORITY = {"": "1.0", CONTACT: "0.9", PRIVACY: "0.3"}
 
 
+# Response headers, read by Cloudflare Workers static assets from _headers at
+# the site root (the file itself is not served). The Content-Security-Policy
+# lets a page run only this site's files and its own inline scripts, each
+# allowed by the hash of its exact text. Those scripts carry per-page and
+# per-language strings, so the hashes are taken from the pages just written;
+# a hand-kept list would go stale the first time a sentence in site.json moved.
+# Each outside source, and who needs it:
+#   *.googletagmanager.com, *.google-analytics.com, *.analytics.google.com
+#                                Google Analytics, loaded once consent is given
+#                                (site.js): its script, beacons and pixel
+#   challenges.cloudflare.com    Turnstile on the contact page: script and frame
+#   gredami-lead.gredami...      the contact form's endpoint (FORM_ENDPOINT)
+#   'unsafe-inline' styles       the pages carry style="" attributes
+#   data:                        images drawn from data: URIs
+# The stylesheet's name is a hash of its contents, so it is cached for a year.
+GA_HOSTS = ("https://*.googletagmanager.com https://*.google-analytics.com "
+            "https://*.analytics.google.com")
+TURNSTILE = "https://challenges.cloudflare.com"
+
+
+def inline_script_hashes():
+    """sha256 of every inline script in the built pages, JSON-LD aside (it is
+    data, never run, and CSP does not ask for it)."""
+    found = set()
+    for page in ROOT.rglob("*.html"):
+        if page.relative_to(ROOT).parts[0] in ("_build", ".git", "node_modules"):
+            continue
+        for attrs, body in re.findall(r"<script([^>]*)>(.*?)</script>",
+                                      page.read_text(encoding="utf-8"), re.S):
+            if "src=" in attrs or "application/ld+json" in attrs:
+                continue
+            digest = hashlib.sha256(body.encode("utf-8")).digest()
+            found.add("'sha256-%s'" % base64.b64encode(digest).decode("ascii"))
+    return sorted(found)
+
+
+def headers_file():
+    csp = "; ".join([
+        "default-src 'self'",
+        "script-src 'self' %s %s %s" % (" ".join(inline_script_hashes()),
+                                        "https://*.googletagmanager.com", TURNSTILE),
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: " + GA_HOSTS,
+        "font-src 'self'",
+        "connect-src 'self' %s %s" % (FORM_ENDPOINT.rstrip("/"), GA_HOSTS),
+        "frame-src " + TURNSTILE,
+        "object-src 'none'",
+        "base-uri 'none'",
+        "form-action 'self'",
+        "frame-ancestors 'none'",
+        "upgrade-insecure-requests",
+    ])
+    # Cloudflare ignores a header line past 2000 characters.
+    assert len(csp) < 1900, "Content-Security-Policy too long for _headers (%d)" % len(csp)
+    return ("# Written by _build/build.py; edit headers_file() there, not this file.\n"
+            "/*\n"
+            "  Content-Security-Policy: %s\n"
+            "  X-Frame-Options: DENY\n"
+            "  Referrer-Policy: strict-origin-when-cross-origin\n"
+            "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n"
+            "\n"
+            "/assets/*\n"
+            "  Cache-Control: public, max-age=31536000, immutable\n" % csp)
+
+
 def main():
     written = []
 
@@ -1807,6 +1873,12 @@ def main():
     (ROOT / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE, encoding="utf-8")
     written.append("robots.txt")
+
+    # Last, so the hashes are those of the pages written above. A standalone
+    # build is opened from disk, where no headers apply.
+    if not STANDALONE:
+        (ROOT / "_headers").write_text(headers_file(), encoding="utf-8")
+        written.append("_headers")
 
     for f in written:
         print("  wrote", f)
