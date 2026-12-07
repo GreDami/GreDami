@@ -70,8 +70,7 @@
   --ic-cabi: url("../cabistock-icon.webp");
   --ic-mark: url("../mark.webp");
   --ic-mark-light: url("../mark-light.webp");
-  --img-art: url("../halo-art.webp");
-  --img-band: url("../halo-band.webp");
+  --img-hero: url("../hero.webp");
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -475,17 +474,10 @@
     /* ══════════════════════════════════════════
        Hero
        ══════════════════════════════════════════ */
-    /* Tall hero, copy vertically centred in a left-hand column.
-       The drawing is the band now, not a card standing in it. It runs the full
-       width of the page, edge to edge, and the copy is laid on it. Two earlier
-       backdrops failed at exactly this and for the same reason both times: a
-       tint was laid over the whole picture and then had to be taken off again
-       wherever the words fell. This one does not tint the picture at all. It
-       lays paper on it — the same --paper the sections below are drawn on —
-       opaque under the headline, thinning across the middle, and gone before
-       it reaches the bird. So the copy is on the page's own ground, the
-       picture is at full strength where it is the picture, and the join
-       between them is a long fall rather than a line. */
+    /* The hero is a band with a picture under the whole of it: a runway drawn
+       in flat facets, running to the horizon. The picture is dark, so the copy
+       is light, and a shade laid over the picture — deepest where the words
+       are, gone where the runway is — is what the words stand on. */
     #hero {
       position: relative;
       /* the layers below stack against the band and not against the page */
@@ -526,92 +518,79 @@
     .hero-proof { max-width: min(56%, 760px); }
 
     /* ── the picture ──
-       It runs the whole width of the page, and it is the picture the whole
-       way: the wall is carried on past the picture's left edge, facet by
-       facet, out to the far side of the screen. That continuation is drawn
-       into halo-band.webp rather than faked here — see _build/make_band.py and
-       _build/facets.py for how it is cut. What is left for the stylesheet is
-       where the plate sits: anchored to the right, so that whatever a given
-       screen has to crop is taken off the far end of the wall, where there is
-       nothing to lose, and never off the bird. */
+       One plate, hero.webp (_build/make_hero.py). The runway is dead centre in
+       it, which is where the copy would be, so on a wide band the picture is
+       laid a third wider than the band and held to the left edge: the
+       vanishing point lands about two thirds of the way across, and the copy
+       has the left to itself. What the band cannot show is taken off the far
+       right, where there is only mountain. */
+    #hero {
+      --shade: 8, 14, 26;
+      --scrim-across: linear-gradient(90deg,
+        rgba(var(--shade), 0.80) 0%,
+        rgba(var(--shade), 0.62) 32%,
+        rgba(var(--shade), 0.18) 58%,
+        rgba(var(--shade), 0) 74%);
+      --scrim-down: linear-gradient(180deg,
+        rgba(var(--shade), 0.66) 0%,
+        rgba(var(--shade), 0.56) 55%,
+        rgba(var(--shade), 0.16) 88%,
+        rgba(var(--shade), 0) 100%);
+    }
     .hero-art {
       position: absolute;
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      background: var(--img-band) right center / cover no-repeat;
+      /* what shows while the picture is on its way */
+      background-color: #1B2838;
     }
-    /* The top of the band goes out of focus. The plate is cut off by the top
-       of the section whatever height the band is, and a picture that ends on a
-       straight line under a translucent bar reads as a picture that ran out of
-       room. Blurring the backdrop rather than laying anything over it means
-       the colour stays exactly where it was and only the edges go — and it
-       gives the glass in the bar something soft to sit on. */
-    #hero::before {
+    .hero-art::before {
       content: "";
       position: absolute;
-      /* Only as tall as the blur reaches, rather than the whole band with the
-         mask doing the limiting. WebKit has a long history of applying a
-         backdrop-filter to an element's full box and ignoring the mask on it,
-         and the failure there would be the entire hero going soft. Bounded
-         this way the worst case is a blurred top strip with a hard edge, which
-         is the intent minus the fade. */
-      inset: 0 0 auto 0;
-      height: 27%;
-      /* Above the picture, and that is the whole of it. ::before is generated
-         as the band's FIRST child, so at the same z-index it painted before
-         .hero-art and the only thing behind it to filter was the flat
-         background colour — the blur was a no-op for as long as it was there.
-         A backdrop-filter has to be above what it is meant to be filtering. */
-      z-index: 2;
-      pointer-events: none;
-      -webkit-backdrop-filter: blur(34px);
-              backdrop-filter: blur(34px);
-      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 22%, transparent 100%);
-              mask-image: linear-gradient(180deg, #000 0%, #000 22%, transparent 100%);
+      top: 0; bottom: 0; left: 0;
+      width: 132%;
+      /* a little under the middle, so the horizon sits in the upper half of
+         the band and the threshold stripes are still in it at the foot */
+      background: var(--img-hero) 50% 60% / cover no-repeat;
     }
-    /* The paper the words stand on, and the soft edges that keep the band from
-       ending in a ruled line. It sits above the picture and below the copy. */
-    /* The band is the picture, all of it. There used to be paper laid across
-       the copy side — a wide white panel that the headline stood on and the
-       wall started after — and with a drawn wall out there now that panel was
-       covering the thing it was meant to make room for. It is gone. What is
-       left here closes the foot of the band into the section below, and
-       nothing else. The copy holds its own against the wall by being darker,
-       not by having the wall taken away from under it. */
-    #hero::after {
+    /* the shade the copy stands on */
+    .hero-art::after {
       content: "";
       position: absolute;
       inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background: linear-gradient(0deg,
-        var(--paper) 0%,
-        color-mix(in srgb, var(--paper) 52%, transparent) 4%,
-        transparent 12%);
+      background: var(--scrim-across);
     }
 
-    /* ── the copy, standing on the wall ──
-       The yellow is bright, so black type clears it easily and the violet has
-       better than 6:1 on it. The two greys the copy used on paper do not, and
-       both step down to near-ink here. This is the whole cost of taking the
-       panel away. */
-    #hero .hero-sub { color: #262130; }
+    /* ── the copy, standing on the picture ──
+       White on the shade. The violet has no contrast against a night-blue
+       ground, so the accented word takes the lilac the mark's light cut uses,
+       and the main button turns over: a white plate with dark type, its arrow
+       disc in the accent, beside an outlined one. */
+    #hero .hero-title { color: #FFFFFF; }
+    #hero .hero-title em { color: #B9A6FF; }
+    #hero .hero-sub { color: rgba(255, 255, 255, 0.88); }
     #hero .hero-proof {
-      color: #453F4E;
-      border-top-color: rgba(15, 14, 19, 0.16);
+      color: rgba(255, 255, 255, 0.80);
+      border-top-color: rgba(255, 255, 255, 0.24);
     }
-    /* the outlined button was a hairline on white; on a wall it needs a plate
-       under it or it reads as a gap in the picture */
+    #hero .hero-proof span::before { background: #B9A6FF; opacity: 1; }
+    #hero .btn-primary {
+      background: #FFFFFF; color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.30);
+    }
+    #hero .btn-primary:hover { background: #ECE7FB; }
+    #hero .btn-arrow svg { background: var(--accent); color: #FFFFFF; }
     #hero .btn-ghost {
-      background: rgba(255, 255, 255, 0.74);
-      border-color: rgba(15, 14, 19, 0.14);
+      background: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.46);
       -webkit-backdrop-filter: blur(6px);
               backdrop-filter: blur(6px);
     }
     #hero .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: rgba(15, 14, 19, 0.24);
+      background: rgba(255, 255, 255, 0.20);
+      border-color: rgba(255, 255, 255, 0.70);
     }
 
     .hero-eyebrow {
@@ -761,136 +740,46 @@
     }
 
     /* ── narrow ──
-       Side by side stops working long before a phone: the paper would have to
-       cover almost the whole band to hold the headline, and covering the
-       picture is the one thing this hero does not do. So the arrangement turns
-       through ninety degrees. The copy keeps the top of the band on plain
-       paper; the picture stands up out of the bottom of it, still at its own
-       proportions, still dissolved into the field on the sides it does not
-       fill. It is the same band read down the page instead of across it. */
+       Side by side stops working long before a phone: there is no left half
+       for the copy to have. So the picture goes back to its own centre and the
+       copy stands on the middle of it, under a shade that runs down the band
+       instead of across. The band is given more foot than the copy needs,
+       which is where the runway shows. */
     @media (max-width: 1040px) {
-      /* The blur at the head of the band comes off. It is there to soften the
-         picture's top edge under the bar, and from here down there is no such
-         edge — the band opens on the field, which is already out of focus.
-         Left on it would sit exactly where the bird now is, and a blurred bird
-         is the one thing this arrangement cannot afford. */
-      #hero::before { display: none; }
       #hero {
         align-items: flex-start;
-        /* With the bird at the head of the band there is nothing to reserve
-           room for underneath it, so the band closes on its contents. */
         min-height: 0;
         padding-top: clamp(28px, 5vw, 64px);
-        padding-bottom: clamp(48px, 7vw, 96px);
+        padding-bottom: clamp(120px, 24vw, 230px);
       }
       /* the rule over the proof line closes up: on a phone the copy has to
-         hand over to the picture inside one screen */
+         fit inside one screen with the runway still showing under it */
       .hero-proof { margin-top: 30px; padding-top: 20px; }
       .hero-inner, .hero-proof { max-width: none; }
-      /* The wide plate is the wrong shape here — cropped to a phone it is all
-         wall and no bird. The band goes to the tall plate instead, the picture
-         framed 3:4 around the bird (_build/make_art.py), thrown out of focus to
-         make the field, with the picture standing on it. */
-      .hero-art {
-        background: none;
-      }
+      /* Fitted to the band's height the threshold stripes take the bottom
+         third of it, which is where the copy ends — white bars under small
+         white type. So the picture is shown a third taller than the band and
+         slid up: the stripes start below the last line of copy and only the
+         foot of the band has them. The vw term is the floor that keeps the
+         picture as wide as the screen when the band is short. */
       .hero-art::before {
-        content: "";
-        position: absolute;
-        inset: -14%;
-        background: var(--img-art) 42% 14% / auto 190% no-repeat;
-        filter: blur(84px) saturate(1.24) brightness(1.04);
-        transform: scaleX(1.08);
+        width: 100%;
+        background-size: auto max(135%, 78vw);
+        background-position: 50% 30%;
       }
-      /* Top right, beside the headline — the same reading as the wide band,
-         where the copy takes the left and the bird holds the right. Off the
-         right edge rather than flush to it: flush, his head landed on the end
-         of the longest line of copy, and pushed out he clears it without being
-         made smaller. What goes off-screen is the wall to his right, the part
-         with nothing in it.
-
-         The lift is a transform and not a `top`, because a percentage on `top`
-         is a percentage of the band and this has to be a fraction of the
-         picture: the bird sits at 42-76% of his own frame, so lifting the
-         frame by a third of itself brings him to the head of the band whatever
-         height the frame is given. Everything above him is wall, and the band
-         clips it.
-
-         The height is led by the width of the screen and only capped by its
-         height. That is what keeps him clear of the sentence at every size:
-         the headline's own size tracks the viewport width too, so the two grow
-         together and the bird's foot stays above the first line of body copy
-         from 360px all the way to 1040. */
-      .hero-art::after {
-        content: "";
-        position: absolute;
-        background: var(--img-art) 50% 48% / cover no-repeat;
-        top: 0;
-        bottom: auto;
-        right: -8%;
-        transform: translateY(-33%);
-        width: auto;
-        aspect-ratio: 940 / 1253;
-        max-width: 86%;
-        height: min(clamp(300px, 60vw, 600px), 56vh);
-        height: min(clamp(300px, 60vw, 600px), 56svh);
-        /* the right edge runs off the screen and the top is clipped, so the
-           two that are dissolved are the left, and the foot where the cornice
-           passes behind the sentence */
-        -webkit-mask-image:
-          linear-gradient(90deg, transparent 0%, #000 28%),
-          linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
-        -webkit-mask-composite: source-in;
-                mask-image:
-          linear-gradient(90deg, transparent 0%, #000 28%),
-          linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
-                mask-composite: intersect;
-      }
-      /* the picture starts lower down here, so the blur at the head of the band
-         has less to do — it only takes the edge off what shows past the copy */
-      #hero::before {
-        height: 16%;
-        -webkit-backdrop-filter: blur(20px);
-                backdrop-filter: blur(20px);
-        -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 25%, transparent 100%);
-                mask-image: linear-gradient(180deg, #000 0%, #000 25%, transparent 100%);
-      }
-      /* the field carries the whole band here too — only the foot closes */
-      #hero::after {
-        background: linear-gradient(0deg,
-          var(--paper) 0%,
-          color-mix(in srgb, var(--paper) 58%, transparent) 6%,
-          transparent 20%);
-      }
+      .hero-art::after { background: var(--scrim-down); }
+      #hero .hero-proof { text-shadow: 0 1px 2px rgba(var(--shade), 0.55); }
     }
 
-    /* Phones: the picture takes what width is left after the gutters, so the
-       bird is not a stamp in the middle of a field. */
     /* ── phones ──
-       A phone screen is not tall enough to hold this copy set at reading size
-       and then a picture underneath it, so on a phone the hero is closed up
-       until it is: the two buttons share a row instead of stacking, and every
-       gap in the block comes in. What that buys is the room the picture needs,
-       which is given as a fraction of the small viewport so it is room the
-       screen really has. The picture is then made taller than that room, so it
-       starts above the fold and the bird is on the first screen rather than
-       under it — the rest of him is the reason to scroll. */
-    /* ── phones ──
-       The arrangement is the one set above; what changes here is that a phone
-       screen has no slack in it. The copy is closed up until the picture fits
-       beside it — the two buttons share a row instead of stacking full width,
-       and every gap in the block comes in — and the picture is held to a
-       narrower range of heights than the width-led one above would give it,
-       because down here the sentence runs the full width of the screen and
-       there is nothing to spare between it and the bird. */
+       A phone screen has no slack in it. The copy is closed up — the two
+       buttons share a row instead of stacking full width, and every gap in the
+       block comes in — so that the whole of it and a strip of runway fit on
+       the first screen. */
     @media (max-width: 560px) {
       #hero {
-        padding-bottom: clamp(44px, 7vh, 84px);
-        padding-bottom: clamp(44px, 7svh, 84px);
-      }
-      .hero-art::after {
-        height: clamp(250px, 34vh, 340px);
-        height: clamp(250px, 34svh, 340px);
+        padding-bottom: clamp(132px, 20vh, 180px);
+        padding-bottom: clamp(132px, 20svh, 180px);
       }
       .hero-title { margin-bottom: 16px; }
       .hero-sub { font-size: 16px; margin-bottom: 20px; max-width: none; }
@@ -917,13 +806,12 @@
       #hero .hero-cta .btn-arrow svg { width: 13px; height: 13px; padding: 5px; }
     }
 
-    /* A short window has no room to stand the picture up under the copy, so
-       the band goes back to reading across: the copy takes the left, the
-       picture keeps the right, and the hero stays one screen tall.
+    /* A short window has no room for a foot under the copy, so the band goes
+       back to reading across: the copy takes the left, the runway keeps the
+       right, and the hero stays one screen tall.
        Landscape only. On height alone this also caught a small phone held
        upright — a 360x600 screen is under 620 too — and handed it a 60% copy
-       column and a full-height picture down one side, which is the one shape
-       that cannot work at that width. */
+       column, which is the one shape that cannot work at that width. */
     @media (max-width: 1040px) and (max-height: 620px) and (orientation: landscape) {
       #hero {
         padding-top: clamp(20px, 3vw, 40px);
@@ -936,20 +824,11 @@
       .hero-title { font-size: clamp(26px, 4.4vw, 40px); margin-bottom: 12px; }
       .hero-sub { font-size: 15px; margin-bottom: 18px; }
       .hero-proof { margin-top: 16px; padding-top: 12px; font-size: 12.5px; }
-      .hero-art::after {
-        top: 0; bottom: 0; right: 0; left: auto;
-        height: auto; transform: none;
-        width: clamp(340px, 40vw, 620px);
-        aspect-ratio: auto;
-        max-width: none;
-        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
-        -webkit-mask-composite: source-over;
-                mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
-                mask-composite: add;
+      .hero-art::before {
+        width: 132%; background-size: cover; background-position: 50% 60%;
       }
-      #hero::after {
-        background: linear-gradient(0deg, var(--paper) 0%, transparent 16%);
-      }
+      .hero-art::after { background: var(--scrim-across); }
+      #hero .hero-proof { text-shadow: none; }
     }
 
     /* ══════════════════════════════════════════
