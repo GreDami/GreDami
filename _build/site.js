@@ -128,15 +128,34 @@
   if (film && !reduced && !saving) {
     film.addEventListener('playing', function () { film.classList.add('on'); });
     film.muted = true;
-    film.src = film.getAttribute('data-src');
-    var run = function () { var p = film.play(); if (p && p.catch) p.catch(function () {}); };
-    if ('IntersectionObserver' in window) {
+    var filmReady = false, filmSeen = !('IntersectionObserver' in window);
+    var playFilm = function () {
+      if (!filmReady || !filmSeen) return;
+      var p = film.play(); if (p && p.catch) p.catch(function () {});
+    };
+    if (!filmSeen) {
       new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) run(); else film.pause();
+        filmSeen = entries[0].isIntersecting;
+        if (filmSeen) playFilm(); else film.pause();
       }, { threshold: 0.05 }).observe(film);
-    } else {
-      run();
     }
+    /* The file is fetched whole and handed to the player as a blob. The host
+       answers a Range request with the entire file, and Safari will not play
+       a video from a server that does that; from a blob it needs nothing of
+       the server. It is one megabyte, asked for after the page has loaded. */
+    var fetchFilm = function () {
+      if (!window.fetch || !window.URL || !URL.createObjectURL) return;
+      fetch(film.getAttribute('data-src')).then(function (r) {
+        if (!r.ok) throw new Error('film');
+        return r.blob();
+      }).then(function (b) {
+        film.src = URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }));
+        filmReady = true;
+        playFilm();
+      }).catch(function () {});
+    };
+    if (document.readyState === 'complete') fetchFilm();
+    else window.addEventListener('load', fetchFilm);
   }
 
   /* ── pointer spotlight on the tiled cards ──

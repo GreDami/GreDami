@@ -1757,6 +1757,8 @@ def headers_file():
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: " + GA_HOSTS,
         "font-src 'self'",
+        # the hero film is played from a blob: see site.js
+        "media-src 'self' blob:",
         "connect-src 'self' %s %s" % (FORM_ENDPOINT.rstrip("/"), GA_HOSTS),
         "frame-src " + TURNSTILE,
         "object-src 'none'",
