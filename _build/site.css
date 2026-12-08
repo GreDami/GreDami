@@ -458,8 +458,9 @@
         rgba(var(--shade), 0) 74%);
       --scrim-down: linear-gradient(180deg,
         rgba(var(--shade), 0.66) 0%,
-        rgba(var(--shade), 0.56) 55%,
-        rgba(var(--shade), 0.16) 88%,
+        rgba(var(--shade), 0.58) 55%,
+        rgba(var(--shade), 0.44) 76%,
+        rgba(var(--shade), 0.12) 92%,
         rgba(var(--shade), 0) 100%);
     }
     .hero-art {
@@ -479,6 +480,21 @@
          the band and the threshold stripes are still in it at the foot */
       background: var(--img-hero) 50% 60% / cover no-repeat;
     }
+    /* The same picture, taking off: hero.mp4, whose first frame is hero.webp.
+       It is given exactly the box the still has, so when it starts nothing
+       moves but the runway. Invisible until it is actually playing — a video
+       that never starts (no motion wanted, a phone saving power) leaves the
+       still, not a black rectangle. */
+    .hero-film {
+      position: absolute;
+      top: 0; left: 0;
+      width: 132%; height: 100%;
+      object-fit: cover; object-position: 50% 60%;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+    .hero-film.on { opacity: 1; }
     /* the shade the copy stands on */
     .hero-art::after {
       content: "";
@@ -692,6 +708,14 @@
         background-size: auto max(135%, 78vw);
         background-position: 50% 30%;
       }
+      /* the film takes the still's box: a third taller than the band, slid up
+         by three tenths of what hangs over */
+      .hero-film {
+        width: 100%;
+        height: max(135%, 78vw);
+        top: calc((100% - max(135%, 78vw)) * 0.3);
+        object-position: 50% 50%;
+      }
       .hero-art::after { background: var(--scrim-down); }
       #hero .hero-proof { text-shadow: 0 1px 2px rgba(var(--shade), 0.55); }
     }
@@ -751,6 +775,9 @@
       .hero-proof { margin-top: 16px; padding-top: 12px; font-size: 12.5px; }
       .hero-art::before {
         width: 132%; background-size: cover; background-position: 50% 60%;
+      }
+      .hero-film {
+        width: 132%; height: 100%; top: 0; object-position: 50% 60%;
       }
       .hero-art::after { background: var(--scrim-across); }
       #hero .hero-proof { text-shadow: none; }

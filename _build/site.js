@@ -119,6 +119,26 @@
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ── the hero takes off ──
+     The video has no src until here, so it costs nothing where it is not
+     wanted: reduced motion and Save-Data keep the still. It is shown only once
+     it is really playing, and it stops while the hero is off screen. */
+  var film = document.querySelector('.hero-film');
+  var saving = navigator.connection && navigator.connection.saveData;
+  if (film && !reduced && !saving) {
+    film.addEventListener('playing', function () { film.classList.add('on'); });
+    film.muted = true;
+    film.src = film.getAttribute('data-src');
+    var run = function () { var p = film.play(); if (p && p.catch) p.catch(function () {}); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) run(); else film.pause();
+      }, { threshold: 0.05 }).observe(film);
+    } else {
+      run();
+    }
+  }
+
   /* ── pointer spotlight on the tiled cards ──
      The pool of colour under the cursor is a CSS gradient centred on --mx/--my;
      all this does is keep those two numbers current. One listener per grid,
