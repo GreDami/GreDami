@@ -90,7 +90,7 @@
   </script>
 
   <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.b3573fe00e.css">
+  <link rel="stylesheet" href="../assets/site.493967b802.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
@@ -157,7 +157,7 @@
   <main id="main">
 
     <section id="hero">
-      <div class="hero-art" role="img" aria-label="Una ciruela rueda fuera de un cuenco de madera lleno de ciruelas, sobre una mesa"><div class="hero-frame"><video class="hero-film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture data-src="../hero.mp4?v=d8036cb3"></video></div></div>
+      <div class="hero-art" role="img" aria-label="Una persona descalza riega árboles jóvenes que crecen en montículos de tierra, en una sala blanca"><div class="hero-frame"><video class="hero-film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture data-src="../hero.mp4?v=fd8b8348" data-src-phone="../hero-phone.mp4?v=613bd1c1"></video></div></div>
       <div class="shell">
         <div class="hero-inner">
         <h1 class="hero-title">La simplicidad<br>que <em>hace<br>crecer</em></h1>
@@ -487,10 +487,14 @@
     /* The file is fetched whole and handed to the player as a blob. The host
        answers a Range request with the entire file, and Safari will not play
        a video from a server that does that; from a blob it needs nothing of
-       the server. It is under two megabytes, asked for after the page has loaded. */
+       the server. It is asked for after the page has loaded, and a narrow
+       screen, which only shows the middle of the frame, gets the smaller cut
+       (hero-phone.mp4, about 9 MB against 15). */
     var fetchFilm = function () {
       if (!window.fetch || !window.URL || !URL.createObjectURL) return;
-      fetch(film.getAttribute('data-src')).then(function (r) {
+      var narrow = window.matchMedia('(max-width: 1040px)').matches;
+      var url = film.getAttribute(narrow ? 'data-src-phone' : 'data-src');
+      fetch(url).then(function (r) {
         if (!r.ok) throw new Error('film');
         return r.blob();
       }).then(function (b) {
