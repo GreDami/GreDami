@@ -400,9 +400,8 @@
        Hero
        ══════════════════════════════════════════ */
     /* The hero is a band with a film in it: a plum rolling out of a wooden
-       bowl. The band is dark, so the copy is light, and a shade laid over the
-       picture — deepest where the words are, gone where the film is — is what
-       the words stand on. */
+       bowl. The copy is light, and a shade laid over the film — deepest where
+       the words are, gone where the plum rolls — is what the words stand on. */
     #hero {
       position: relative;
       /* the layers below stack against the band and not against the page */
@@ -443,22 +442,24 @@
     .hero-proof { max-width: min(56%, 760px); }
 
     /* ── the picture ──
-       A film, hero.mp4, upright (1080 x 1920): a plum rolls out of a bowl. It
-       is served as delivered, never re-encoded, and stretching it is the one
-       thing that would cost it quality — so it is never shown larger than it
-       is. Wide, it stands on the right of the band as an upright card at its
-       own proportions, and the band behind it is its own first frame
-       (hero.webp, _build/make_hero.py) blurred and darkened, so the copy has
-       the left to itself on the same colours. Narrow, where an upright film
-       fits the screen, it fills the band (see "narrow"). Until it plays, and
-       for anyone who asked for less motion, the card shows hero.webp, so when
-       it starts nothing moves but the plum. */
+       A film, hero.mp4, upright (1080 x 1920): a plum rolls out of a wooden
+       bowl. Served as delivered, never re-encoded, and never in a frame: it
+       runs the full height of the band and has no edge you can see.
+       Wide, filling the band's width would leave a strip a quarter of the
+       frame high, the plum half a screen across. So it is laid on the right,
+       a little wider than the band is high (the cqh units: its framing is the
+       same on every wide screen — the bowl, its plums, the one that rolls
+       out), and its left side dissolves into the dark the copy stands on.
+       Narrow, it is laid to the band's width and held by its foot.
+       Until it plays, and for anyone who asked for less motion, the same box
+       shows hero.webp (its first frame, _build/make_hero.py) framed the same
+       way, so when it starts nothing moves but the plum. */
     #hero {
       --shade: 8, 14, 26;
       --scrim-across: linear-gradient(90deg,
-        rgba(var(--shade), 0.80) 0%,
-        rgba(var(--shade), 0.62) 32%,
-        rgba(var(--shade), 0.18) 58%,
+        rgba(var(--shade), 0.84) 0%,
+        rgba(var(--shade), 0.70) 34%,
+        rgba(var(--shade), 0.24) 58%,
         rgba(var(--shade), 0) 74%);
       --scrim-down: linear-gradient(180deg,
         rgba(var(--shade), 0.66) 0%,
@@ -471,31 +472,24 @@
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      /* what shows while the picture is on its way: the table's brown */
-      background-color: #2A1E17;
+      /* the dark the film dissolves into, and what shows while it loads */
+      background-color: #14100E;
+      /* lets the film be sized by the band's height */
+      container-type: size;
     }
-    /* the band: the first frame, blurred past any need for sharpness. It is
-       laid wider than the band on every side so the blur has no pale rim. */
-    .hero-art::before {
-      content: "";
-      position: absolute;
-      inset: -60px;
-      background: var(--img-hero) 50% 60% / cover no-repeat;
-      filter: blur(40px) saturate(1.1) brightness(0.6);
-    }
-    /* the card: the film at its own proportions, on the same right edge the
-       copy's column keeps on the left, above the shade */
+    /* The film's box, on the right edge. --film-y is where down the frame
+       the band's strip of it is taken; the still and the film both read it,
+       so they are framed alike. 62% is the width for a browser without
+       container units. */
     .hero-frame {
+      --film-y: 88%;
       position: absolute;
-      z-index: 1;
-      top: 40px;
-      height: calc(100% - 80px);
-      aspect-ratio: 9 / 16;
-      right: max(var(--gut), calc((100% - var(--col)) / 2));
-      overflow: hidden;
-      border-radius: 22px;
-      background: var(--img-hero) 50% 50% / cover no-repeat;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      top: 0; bottom: 0; right: 0;
+      width: 62%;
+      width: min(100%, 118cqh);
+      background: var(--img-hero) 50% var(--film-y) / cover no-repeat;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 46%);
+              mask-image: linear-gradient(90deg, transparent 0%, #000 46%);
     }
     /* Invisible until it is actually playing — a film that never starts (no
        motion wanted, a phone saving power) leaves the still, not a black box. */
@@ -504,6 +498,7 @@
       inset: 0;
       width: 100%; height: 100%;
       object-fit: cover;
+      object-position: 50% var(--film-y);
       opacity: 0;
       transition: opacity 0.5s ease;
       pointer-events: none;
@@ -711,17 +706,12 @@
          fit inside one screen with the bowl still showing under it */
       .hero-proof { margin-top: 30px; padding-top: 20px; }
       .hero-inner, .hero-proof { max-width: none; }
-      .hero-art::before { display: none; }
       .hero-frame {
-        z-index: auto;
-        top: 0; right: 0;
-        width: 100%; height: 100%;
-        aspect-ratio: auto;
-        border-radius: 0;
-        box-shadow: none;
-        background-position: 50% 100%;
+        --film-y: 100%;
+        width: 100%;
+        -webkit-mask-image: none;
+                mask-image: none;
       }
-      .hero-film { object-position: 50% 100%; }
       .hero-art::after { background: var(--scrim-down); }
       #hero .hero-proof { text-shadow: 0 1px 2px rgba(var(--shade), 0.55); }
     }
@@ -762,7 +752,7 @@
     }
 
     /* A short window has no room for a foot under the copy, so the band goes
-       back to reading across: the copy takes the left, the film's card the
+       back to reading across: the copy takes the left, the plum the
        right, and the hero stays one screen tall.
        Landscape only. On height alone this also caught a small phone held
        upright — a 360x600 screen is under 620 too — and handed it a 60% copy
@@ -779,17 +769,13 @@
       .hero-title { font-size: clamp(26px, 4.4vw, 40px); margin-bottom: 12px; }
       .hero-sub { font-size: 15px; margin-bottom: 18px; }
       .hero-proof { margin-top: 16px; padding-top: 12px; font-size: 12.5px; }
-      .hero-art::before { display: block; }
       .hero-frame {
-        z-index: 1;
-        top: 20px; height: calc(100% - 40px); width: auto;
-        aspect-ratio: 9 / 16;
-        right: max(var(--gut), calc((100% - var(--col)) / 2));
-        border-radius: 16px;
-        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
-        background-position: 50% 50%;
+        --film-y: 88%;
+        width: 62%;
+        width: min(100%, 118cqh);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 46%);
+                mask-image: linear-gradient(90deg, transparent 0%, #000 46%);
       }
-      .hero-film { object-position: 50% 50%; }
       .hero-art::after { background: var(--scrim-across); }
       #hero .hero-proof { text-shadow: none; }
     }
