@@ -399,10 +399,10 @@
     /* ══════════════════════════════════════════
        Hero
        ══════════════════════════════════════════ */
-    /* The hero is a band with a picture under the whole of it: a runway drawn
-       in flat facets, running to the horizon. The picture is dark, so the copy
-       is light, and a shade laid over the picture — deepest where the words
-       are, gone where the runway is — is what the words stand on. */
+    /* The hero is a band with a film in it: a plum rolling out of a wooden
+       bowl. The band is dark, so the copy is light, and a shade laid over the
+       picture — deepest where the words are, gone where the film is — is what
+       the words stand on. */
     #hero {
       position: relative;
       /* the layers below stack against the band and not against the page */
@@ -443,12 +443,16 @@
     .hero-proof { max-width: min(56%, 760px); }
 
     /* ── the picture ──
-       One plate, hero.webp (_build/make_hero.py). The runway is dead centre in
-       it, which is where the copy would be, so on a wide band the picture is
-       laid a third wider than the band and held to the left edge: the
-       vanishing point lands about two thirds of the way across, and the copy
-       has the left to itself. What the band cannot show is taken off the far
-       right, where there is only mountain. */
+       A film, hero.mp4, upright (1080 x 1920): a plum rolls out of a bowl. It
+       is served as delivered, never re-encoded, and stretching it is the one
+       thing that would cost it quality — so it is never shown larger than it
+       is. Wide, it stands on the right of the band as an upright card at its
+       own proportions, and the band behind it is its own first frame
+       (hero.webp, _build/make_hero.py) blurred and darkened, so the copy has
+       the left to itself on the same colours. Narrow, where an upright film
+       fits the screen, it fills the band (see "narrow"). Until it plays, and
+       for anyone who asked for less motion, the card shows hero.webp, so when
+       it starts nothing moves but the plum. */
     #hero {
       --shade: 8, 14, 26;
       --scrim-across: linear-gradient(90deg,
@@ -467,18 +471,44 @@
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      /* what shows while the picture is on its way */
-      background-color: #1B2838;
+      /* what shows while the picture is on its way: the table's brown */
+      background-color: #2A1E17;
     }
+    /* the band: the first frame, blurred past any need for sharpness. It is
+       laid wider than the band on every side so the blur has no pale rim. */
     .hero-art::before {
       content: "";
       position: absolute;
-      top: 0; bottom: 0; left: 0;
-      width: 132%;
-      /* a little under the middle, so the horizon sits in the upper half of
-         the band and the threshold stripes are still in it at the foot */
+      inset: -60px;
       background: var(--img-hero) 50% 60% / cover no-repeat;
+      filter: blur(40px) saturate(1.1) brightness(0.6);
     }
+    /* the card: the film at its own proportions, on the same right edge the
+       copy's column keeps on the left, above the shade */
+    .hero-frame {
+      position: absolute;
+      z-index: 1;
+      top: 40px;
+      height: calc(100% - 80px);
+      aspect-ratio: 9 / 16;
+      right: max(var(--gut), calc((100% - var(--col)) / 2));
+      overflow: hidden;
+      border-radius: 22px;
+      background: var(--img-hero) 50% 50% / cover no-repeat;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    /* Invisible until it is actually playing — a film that never starts (no
+       motion wanted, a phone saving power) leaves the still, not a black box. */
+    .hero-film {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+    .hero-film.on { opacity: 1; }
     /* the shade the copy stands on */
     .hero-art::after {
       content: "";
@@ -666,10 +696,10 @@
 
     /* ── narrow ──
        Side by side stops working long before a phone: there is no left half
-       for the copy to have. So the picture goes back to its own centre and the
-       copy stands on the middle of it, under a shade that runs down the band
-       instead of across. The band is given more foot than the copy needs,
-       which is where the runway shows. */
+       for the copy to have. An upright film fits an upright screen, so here it
+       fills the band and the copy stands on it, under a shade that runs down
+       the band instead of across. The film is held by its foot, so the bowl
+       and the plum are at the bottom of the band, below the copy. */
     @media (max-width: 1040px) {
       #hero {
         align-items: flex-start;
@@ -678,20 +708,20 @@
         padding-bottom: clamp(120px, 24vw, 230px);
       }
       /* the rule over the proof line closes up: on a phone the copy has to
-         fit inside one screen with the runway still showing under it */
+         fit inside one screen with the bowl still showing under it */
       .hero-proof { margin-top: 30px; padding-top: 20px; }
       .hero-inner, .hero-proof { max-width: none; }
-      /* Fitted to the band's height the threshold stripes take the bottom
-         third of it, which is where the copy ends — white bars under small
-         white type. So the picture is shown a third taller than the band and
-         slid up: the stripes start below the last line of copy and only the
-         foot of the band has them. The vw term is the floor that keeps the
-         picture as wide as the screen when the band is short. */
-      .hero-art::before {
-        width: 100%;
-        background-size: auto max(135%, 78vw);
-        background-position: 50% 30%;
+      .hero-art::before { display: none; }
+      .hero-frame {
+        z-index: auto;
+        top: 0; right: 0;
+        width: 100%; height: 100%;
+        aspect-ratio: auto;
+        border-radius: 0;
+        box-shadow: none;
+        background-position: 50% 100%;
       }
+      .hero-film { object-position: 50% 100%; }
       .hero-art::after { background: var(--scrim-down); }
       #hero .hero-proof { text-shadow: 0 1px 2px rgba(var(--shade), 0.55); }
     }
@@ -699,7 +729,7 @@
     /* ── phones ──
        A phone screen has no slack in it. The copy is closed up — the two
        buttons share a row instead of stacking full width, and every gap in the
-       block comes in — so that the whole of it and a strip of runway fit on
+       block comes in — so that the whole of it and a strip of the film fit on
        the first screen. */
     @media (max-width: 560px) {
       #hero {
@@ -732,7 +762,7 @@
     }
 
     /* A short window has no room for a foot under the copy, so the band goes
-       back to reading across: the copy takes the left, the runway keeps the
+       back to reading across: the copy takes the left, the film's card the
        right, and the hero stays one screen tall.
        Landscape only. On height alone this also caught a small phone held
        upright — a 360x600 screen is under 620 too — and handed it a 60% copy
@@ -749,9 +779,17 @@
       .hero-title { font-size: clamp(26px, 4.4vw, 40px); margin-bottom: 12px; }
       .hero-sub { font-size: 15px; margin-bottom: 18px; }
       .hero-proof { margin-top: 16px; padding-top: 12px; font-size: 12.5px; }
-      .hero-art::before {
-        width: 132%; background-size: cover; background-position: 50% 60%;
+      .hero-art::before { display: block; }
+      .hero-frame {
+        z-index: 1;
+        top: 20px; height: calc(100% - 40px); width: auto;
+        aspect-ratio: 9 / 16;
+        right: max(var(--gut), calc((100% - var(--col)) / 2));
+        border-radius: 16px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+        background-position: 50% 50%;
       }
+      .hero-film { object-position: 50% 50%; }
       .hero-art::after { background: var(--scrim-across); }
       #hero .hero-proof { text-shadow: none; }
     }

@@ -9,8 +9,8 @@ All copy lives in _build/site.json. Edit that file, then run:
 Sources in _build/ : site.json (all copy), site.css, site.js, contact.js,
 fonts.css (written by fetch_fonts.py). The mark and the icon set are not built
 here: make_logo.py draws them and writes them to the root, make_hero.py writes
-the hero picture beside them from its source in _build/src, and this only
-points at all of them. Writes: index.html, services.html,
+the hero still (the first frame of hero.mp4, the hero film) beside them, and
+this only points at all of them. Writes: index.html, services.html,
 websites.html, apps.html, saas.html, methodology.html, about.html, start.html,
 privacy.html, legal.html, the same ten under {fr,ru,es}/, plus 404.html,
 sitemap.xml, robots.txt, site.webmanifest, assets/site.<hash>.css and _headers
@@ -82,6 +82,19 @@ def css_head(prefix):
             '  --ic-mark: url("%(p)smark.webp");\n'
             '  --ic-mark-light: url("%(p)smark-light.webp");\n'
             '  --img-hero: url("%(p)shero.webp");\n}\n\n' % {"p": prefix})
+
+
+# The hero film, hero.mp4, served exactly as delivered. It carries no src of
+# its own: site.js hands it one only where motion is welcome, so a visitor who
+# asked for less motion, or to save data, never downloads it and keeps the
+# still (hero.webp, its first frame). Standalone has no video at all — it
+# would be two megabytes of base64.
+def hero_video(lang):
+    if STANDALONE:
+        return ""
+    return ('<video class="hero-film" muted loop playsinline preload="none" aria-hidden="true" '
+            'tabindex="-1" disablepictureinpicture data-src="%s"></video>'
+            % asset(lang, ver("hero.mp4")))
 
 
 def stylesheet(prefix):
@@ -1115,7 +1128,7 @@ def home(lang):
   <main id="main">
 
     <section id="hero">
-      <div class="hero-art" role="img" aria-label="{e(t["hero.art.alt"])}"></div>
+      <div class="hero-art" role="img" aria-label="{e(t["hero.art.alt"])}"><div class="hero-frame">{hero_video(lang)}</div></div>
       <div class="shell">
         <div class="hero-inner">
         <h1 class="hero-title">{t["hero.title"]}</h1>
@@ -1745,6 +1758,8 @@ def headers_file():
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: " + GA_HOSTS,
         "font-src 'self'",
+        # the hero film is played from a blob: see site.js
+        "media-src 'self' blob:",
         "connect-src 'self' %s %s" % (FORM_ENDPOINT.rstrip("/"), GA_HOSTS),
         "frame-src " + TURNSTILE,
         "object-src 'none'",

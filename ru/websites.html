@@ -118,7 +118,7 @@
   </script>
 
   <link rel="preload" href="../fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.1a0af46dd3.css">
+  <link rel="stylesheet" href="../assets/site.08a98fa1ec.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
@@ -537,6 +537,45 @@
   });
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── the hero film ──
+     The video has no src until here, so it costs nothing where it is not
+     wanted: reduced motion and Save-Data keep the still. It is shown only once
+     it is really playing, and it stops while the hero is off screen. */
+  var film = document.querySelector('.hero-film');
+  var saving = navigator.connection && navigator.connection.saveData;
+  if (film && !reduced && !saving) {
+    film.addEventListener('playing', function () { film.classList.add('on'); });
+    film.muted = true;
+    var filmReady = false, filmSeen = !('IntersectionObserver' in window);
+    var playFilm = function () {
+      if (!filmReady || !filmSeen) return;
+      var p = film.play(); if (p && p.catch) p.catch(function () {});
+    };
+    if (!filmSeen) {
+      new IntersectionObserver(function (entries) {
+        filmSeen = entries[0].isIntersecting;
+        if (filmSeen) playFilm(); else film.pause();
+      }, { threshold: 0.05 }).observe(film);
+    }
+    /* The file is fetched whole and handed to the player as a blob. The host
+       answers a Range request with the entire file, and Safari will not play
+       a video from a server that does that; from a blob it needs nothing of
+       the server. It is under two megabytes, asked for after the page has loaded. */
+    var fetchFilm = function () {
+      if (!window.fetch || !window.URL || !URL.createObjectURL) return;
+      fetch(film.getAttribute('data-src')).then(function (r) {
+        if (!r.ok) throw new Error('film');
+        return r.blob();
+      }).then(function (b) {
+        film.src = URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }));
+        filmReady = true;
+        playFilm();
+      }).catch(function () {});
+    };
+    if (document.readyState === 'complete') fetchFilm();
+    else window.addEventListener('load', fetchFilm);
+  }
 
   /* ── pointer spotlight on the tiled cards ──
      The pool of colour under the cursor is a CSS gradient centred on --mx/--my;
