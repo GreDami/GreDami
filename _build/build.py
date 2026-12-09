@@ -554,7 +554,7 @@ def footer(lang, t, extra_js=""):
       <div class="footer-col footer-prods">
         <p class="footer-col-lbl">{e(t["footer.productsLabel"])}</p>
         <a href="{gobag_url(lang)}"><span class="pic pic-gobag footer-prod-ic" aria-hidden="true"></span><span>GoBag+</span></a>
-        <a href="{CABI_SITE}" hreflang="fr"><span class="pic pic-cabi footer-prod-ic" aria-hidden="true"></span><span>CabiStock</span>{fr_note(t, CABI_SITE)}</a>
+        <a href="{CABI_SITE}" hreflang="fr"><span class="pic pic-cabi footer-prod-ic" aria-hidden="true"></span><span>CabiStock</span></a>
       </div>
 
       <div class="footer-col">
@@ -1063,22 +1063,6 @@ SVC_DATA = [
 ]
 
 # ── home page ───────────────────────────────────────────────────────────
-# the card -> the product of ours it names, and where that product lives
-BUILD_EXAMPLE = {"app": gobag_url, "saas": CABI_SITE}
-
-
-def build_example(lang, t, k):
-    """The Apps and SaaS cards each name a product we ship, linked to its own
-    site in the reader's language where it has one: the studio's home page is
-    the strongest link either of them gets."""
-    if k not in BUILD_EXAMPLE:
-        return ""
-    u = resolve(BUILD_EXAMPLE[k], lang)
-    return (f'\n            <a class="build-link" href="{u}"{hreflang(u)}>'
-            f'<span>{e(t["build." + k + ".example"])}</span>{fr_note(t, u)} '
-            '<svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">'
-            '<path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" '
-            'stroke-linecap="round" stroke-linejoin="round"/></svg></a>')
 
 
 def home(lang):
@@ -1106,7 +1090,7 @@ def home(lang):
         build_cards += f"""          <article class="build">
             <p class="build-n">0{i + 1}</p>
             <h3>{e(t["build." + k + ".name"])}</h3>
-            <p>{e(t["build." + k + ".desc"])}</p>{build_example(lang, t, k)}
+            <p>{e(t["build." + k + ".desc"])}</p>
           </article>
 
 """
