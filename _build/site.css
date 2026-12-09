@@ -47,8 +47,8 @@
          into its ending over two steps instead of switching colour at the very
          last edge. Light enough that the ink, the mid grey and the faint grey
          all keep their contrast on it. */
-      --cta-top:    #F5F2FC;
-      --cta-ground: #E9E2F7;
+      --cta-top:    #F4F4F5;
+      --cta-ground: #EDEDEE;
       /* the travel from deep to light, reused by every moving edge */
       --sweep: linear-gradient(90deg, var(--accent-deep), var(--accent) 30%, var(--accent-lit) 62%, var(--accent2-lit) 100%);
       --shadow:      0 1px 2px rgba(15,14,19,0.05), 0 8px 24px rgba(15,14,19,0.05);
@@ -1221,7 +1221,7 @@
        the accent has to stay bright enough to carry buttons and links on
        paper, while down here it only has to be dark enough to sit still. */
     footer {
-      --f-ground: #36187C;
+      --f-ground: #322848;
       --f-ink:   #FFFFFF;
       --f-mid:   rgba(237,233,254,0.78);
       --f-faint: rgba(221,214,254,0.70);
@@ -2059,8 +2059,8 @@ nav.scrolled::after { opacity: 1; }
   content: ""; position: absolute; inset: -30% -12%; z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(42% 40% at 20% 12%, rgba(54,24,124,0.07), transparent 70%),
-    radial-gradient(40% 38% at 84% 88%, rgba(54,24,124,0.11), transparent 70%);
+    radial-gradient(42% 40% at 20% 12%, rgba(15,14,19,0.025), transparent 70%),
+    radial-gradient(40% 38% at 84% 88%, rgba(15,14,19,0.04), transparent 70%);
   animation: drift 28s ease-in-out infinite alternate;
 }
 
