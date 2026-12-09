@@ -19,7 +19,7 @@
       --accent:      #36187C;
       /* filled buttons wear the footer's muted violet rather than the bright
          accent: the accent stays on links, numbers and small marks */
-      --btn:         #322848;
+      --btn:         #3E3555;
       --accent-ink:  #FFFFFF;
       --accent-soft: rgba(54,24,124,0.07);
       --accent-line: rgba(54,24,124,0.22);
@@ -359,7 +359,7 @@
       font-size: 15.5px; font-weight: 600;
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.22),
                   0 4px 0 color-mix(in srgb, var(--btn) 60%, #000),
-                  0 12px 22px -12px rgba(50,40,72,0.6);
+                  0 12px 22px -12px rgba(62,53,85,0.6);
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
     .drawer-cta:active {
@@ -904,14 +904,6 @@
       transition: color 0.18s ease;
     }
     .footer-col a:hover { color: var(--accent); }
-    .footer-social { display: flex; gap: 8px; }
-    .footer-social a {
-      width: 40px; height: 40px; border-radius: 9px;
-      display: inline-flex; align-items: center; justify-content: center;
-      border: 1px solid var(--hair); color: var(--mid); padding: 0;
-      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-    }
-    .footer-social a:hover { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
 
     /* the rule over the bottom row is a short centred mark rather than a
        full-width border: it separates the two halves of the footer without
@@ -1009,7 +1001,7 @@
       font-size: 13.5px; font-weight: 600; white-space: nowrap;
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.24),
                   0 3px 0 color-mix(in srgb, var(--btn) 60%, #000),
-                  0 8px 16px -8px rgba(50,40,72,0.55);
+                  0 8px 16px -8px rgba(62,53,85,0.55);
       transition: background 0.18s ease, transform 0.14s ease, box-shadow 0.14s ease;
     }
     .nav-cta svg { transition: transform 0.2s cubic-bezier(0.2, 0.75, 0.25, 1); }
@@ -1018,7 +1010,7 @@
       transform: translateY(-2px);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.28),
                   0 5px 0 color-mix(in srgb, var(--btn) 56%, #000),
-                  0 13px 24px -10px rgba(50,40,72,0.6);
+                  0 13px 24px -10px rgba(62,53,85,0.6);
     }
     .nav-cta:hover svg { transform: translateX(3px); }
     .nav-cta:active {
@@ -1204,7 +1196,6 @@
       font-family: var(--f-display); font-style: italic; font-weight: 500;
       font-size: 13.5px; color: var(--faint); letter-spacing: -0.005em;
     }
-    .footer-social { margin-top: 18px; }
 
     /* ── our own products ──
        Each one goes by its icon as well as its name: the icon is what people
@@ -1256,10 +1247,6 @@
     footer .footer-col a { color: var(--f-mid); }
     footer .footer-col a:hover { color: var(--f-ink); }
 
-    footer .footer-social a { border-color: var(--f-hair); color: var(--f-mid); }
-    footer .footer-social a:hover {
-      color: var(--f-ground); border-color: var(--f-lit); background: var(--f-lit);
-    }
 
     footer .footer-bottom { color: var(--f-faint); }
     footer .footer-bottom::before { background: var(--f-hair); }
@@ -1414,7 +1401,23 @@ input:focus, select:focus, textarea:focus {
   font-family: var(--f-body); font-size: 15.5px; font-weight: 600; cursor: pointer;
   transition: background 0.18s ease, opacity 0.18s ease;
 }
-.submit-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--btn) 86%, var(--ink)); }
+/* the form's send button moves like every other primary button: it lifts
+   on hover with the same shadow, and settles when pressed */
+.submit-btn {
+  box-shadow: 0 1px 2px rgba(15,14,19,0.10);
+  transition: background 0.18s ease, opacity 0.18s ease, box-shadow 0.26s ease,
+              transform 0.26s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.submit-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--btn) 86%, var(--ink));
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -12px rgba(62,53,85,0.65),
+              0 6px 16px -10px rgba(62,53,85,0.45);
+}
+.submit-btn:active:not(:disabled) { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .submit-btn:hover:not(:disabled) { transform: none; }
+}
 .submit-btn:disabled { opacity: 0.6; cursor: default; }
 
 .privacy-note {
@@ -2035,8 +2038,8 @@ nav.scrolled::after { opacity: 1; }
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px -12px rgba(50,40,72,0.65),
-              0 6px 16px -10px rgba(50,40,72,0.45);
+  box-shadow: 0 12px 26px -12px rgba(62,53,85,0.65),
+              0 6px 16px -10px rgba(62,53,85,0.45);
 }
 .btn-primary:hover::after { opacity: 1; animation: sheen 0.8s ease-out; }
 .btn-primary:active { transform: translateY(0); }
@@ -2342,8 +2345,9 @@ nav.scrolled::after { opacity: 1; }
   box-shadow: 0 1px 2px rgba(15,14,19,0.04);
   text-align: left;
 }
-/* no light sweeping across the band's button */
-.au-band .btn-primary::after { display: none; }
+/* no light sweeping across the audit band's button nor the closing band's */
+.au-band .btn-primary::after,
+#contact .btn-primary::after { display: none; }
 .au-band-title {
   font-family: var(--f-display); font-weight: 800;
   font-size: clamp(22px, 2.6vw, 30px); line-height: 1.15;
