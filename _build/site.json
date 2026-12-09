@@ -634,9 +634,9 @@
     "au.final.title": "Want to know where your site stands?",
     "au.final.sub": "Send the address, we reply with a date",
     "au.final.body": "Tell us which site and which audit you would like. We confirm the price and the delivery date before anything starts",
-    "aub.label": "New · Website audit",
     "aub.title": "Already have a website?",
-    "aub.body": "Find out what to fix first: security, speed, search and design. An independent report your team can act on",
+    "aub.body": "Find out what to fix first: security, speed, search and design",
+    "aub.body2": "An independent report your team can act on",
     "aub.cta": "Audit my site",
     "c.o.audit": "Website audit"
   },
@@ -1275,9 +1275,9 @@
     "au.final.title": "Хотите узнать, в каком состоянии ваш сайт?",
     "au.final.sub": "Пришлите адрес, мы ответим датой",
     "au.final.body": "Напишите, какой сайт и какой аудит вам нужен. Мы подтвердим цену и дату готовности до начала работы",
-    "aub.label": "Новое · Аудит сайта",
     "aub.title": "У вас уже есть сайт?",
-    "aub.body": "Узнайте, что исправить в первую очередь: безопасность, скорость, поиск и дизайн. Независимый отчёт, по которому ваша команда сможет действовать",
+    "aub.body": "Узнайте, что исправить в первую очередь: безопасность, скорость, поиск и дизайн",
+    "aub.body2": "Независимый отчёт, по которому ваша команда сможет действовать",
     "aub.cta": "Проверить мой сайт",
     "c.o.audit": "Аудит сайта"
   },
@@ -1916,9 +1916,9 @@
     "au.final.title": "Envie de savoir où en est votre site ?",
     "au.final.sub": "Envoyez l'adresse, nous répondons avec une date",
     "au.final.body": "Dites-nous quel site et quel audit vous souhaitez. Nous confirmons le prix et la date de livraison avant de commencer",
-    "aub.label": "Nouveau · Audit de site",
     "aub.title": "Vous avez déjà un site ?",
-    "aub.body": "Sachez quoi corriger en premier : sécurité, vitesse, référencement et design. Un rapport indépendant sur lequel votre équipe peut agir",
+    "aub.body": "Sachez quoi corriger en premier : sécurité, vitesse, référencement et design",
+    "aub.body2": "Un rapport indépendant sur lequel votre équipe peut agir",
     "aub.cta": "Auditer mon site",
     "c.o.audit": "Audit de site web"
   },
@@ -2557,9 +2557,9 @@
     "au.final.title": "¿Quieres saber cómo está tu web?",
     "au.final.sub": "Envía la dirección, te respondemos con una fecha",
     "au.final.body": "Cuéntanos qué web y qué auditoría quieres. Confirmamos el precio y la fecha de entrega antes de empezar",
-    "aub.label": "Nuevo · Auditoría web",
     "aub.title": "¿Ya tienes una web?",
-    "aub.body": "Descubre qué corregir primero: seguridad, velocidad, búsqueda y diseño. Un informe independiente con el que tu equipo puede actuar",
+    "aub.body": "Descubre qué corregir primero: seguridad, velocidad, búsqueda y diseño",
+    "aub.body2": "Un informe independiente con el que tu equipo puede actuar",
     "aub.cta": "Auditar mi web",
     "c.o.audit": "Auditoría web"
   }

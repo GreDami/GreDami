@@ -2327,15 +2327,15 @@ nav.scrolled::after { opacity: 1; }
    ══════════════════════════════════════════ */
 
 /* the door for people who already have a site: one wide plate under the
-   cards, neutral — white with the cards' hairline, no violet wash — so it
-   reads as an offer of its own rather than a fourth thing to build */
+   cards, laid in the same ink tint as the middle « Apps » card so it sits
+   in the row's palette rather than as a fourth thing to build */
 .au-band {
   max-width: var(--col); margin: clamp(36px, 4.6vw, 60px) auto 0;
   display: grid; grid-template-columns: minmax(0, 1fr) auto;
   gap: clamp(20px, 3vw, 48px); align-items: center;
   padding: clamp(24px, 3vw, 40px) clamp(22px, 3.2vw, 44px);
-  border-radius: 20px; border: 1px solid var(--hair);
-  background: var(--surface);
+  border-radius: 20px; border: 1px solid rgba(15,14,19,0.13);
+  background: rgba(15,14,19,0.055);
   box-shadow: 0 1px 2px rgba(15,14,19,0.04);
   text-align: left;
 }
@@ -2344,9 +2344,11 @@ nav.scrolled::after { opacity: 1; }
 .au-band-title {
   font-family: var(--f-display); font-weight: 800;
   font-size: clamp(22px, 2.6vw, 30px); line-height: 1.15;
-  letter-spacing: -0.02em; margin: 10px 0 8px; text-wrap: balance;
+  letter-spacing: -0.02em; margin: 0 0 8px; text-wrap: balance;
 }
-.au-band p { font-size: 15.5px; line-height: 1.6; color: var(--mid); max-width: 60ch; }
+.au-band p { font-size: 15.5px; line-height: 1.6; color: var(--mid); max-width: 66ch; }
+/* the report line always starts on a line of its own */
+.au-band-line { display: block; }
 /* the price is left to the audit page: the band only opens the door */
 .au-band-act { display: flex; justify-content: flex-end; }
 

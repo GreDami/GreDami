@@ -1318,9 +1318,8 @@ def order_href(lang):
 def audit_band(lang, t):
     return f"""        <aside class="au-band" aria-labelledby="au-band-{lang}">
           <div class="au-band-copy">
-            <span class="eyebrow">{e(t["aub.label"])}</span>
             <h2 class="au-band-title" id="au-band-{lang}">{e(t["aub.title"])}</h2>
-            <p>{e(t["aub.body"])}</p>
+            <p>{e(t["aub.body"])}<span class="au-band-line">{e(t["aub.body2"])}</span></p>
           </div>
           <div class="au-band-act">
             <a href="{href(lang, lang, AUDIT)}" class="btn btn-primary"><span>{e(t["aub.cta"])}</span> {ARROW}</a>
