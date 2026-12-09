@@ -321,7 +321,7 @@
     "priv.label": "Privacy",
     "priv.title": "What we collect, and why",
     "priv.sub": "Short version: we keep what you send us so we can answer it, we count visits only if you say yes, and we sell nothing to anyone",
-    "priv.updated": "Last updated 3 November 2026",
+    "priv.updated": "Last updated 9 December 2026",
     "priv.sections": [
       {
         "h": "Who is responsible",
@@ -360,9 +360,8 @@
       {
         "h": "Who else sees it",
         "body": [
-          "- **Our host.** The site is served by GitHub Pages (GitHub, Inc., United States), which necessarily handles the request in order to answer it. Transfers outside the EU rest on the European Commission's standard contractual clauses.",
+          "- **Cloudflare, our host.** Cloudflare serves the site, and necessarily handles each request in order to answer it. The enquiry form posts to a Cloudflare Worker too, and Cloudflare Turnstile checks that a person and not a script is sending it — for which it sees your IP address and a few signals from your browser. Cloudflare, Inc. is established in the United States; transfers rest on the European Commission's standard contractual clauses.",
           "- **Google.** Only if you allowed measurement, and only the analytics data described above.",
-          "- **Cloudflare.** The enquiry form posts to a Cloudflare Worker, and Cloudflare Turnstile checks that a person and not a script is sending it — for which it sees your IP address and a few signals from your browser. Cloudflare, Inc. is established in the United States; transfers rest on the European Commission's standard contractual clauses.",
           "- **Resend.** Carries your enquiry to our mailbox as email. We send from Resend's European region, so the message itself is processed inside the European Union.",
           "- **Stripe.** Takes payments and issues invoices on our behalf. Stripe also processes some payment data for its own account, to prevent fraud and meet its legal obligations, under [its own privacy policy](https://stripe.com/privacy). Transfers outside the EU rest on the European Commission's standard contractual clauses.",
           "Nobody else. We do not sell, rent or trade what you send us, and we do not use it to advertise to you elsewhere."
@@ -396,7 +395,7 @@
     "legal.label": "Legal notice",
     "legal.title": "Legal notice",
     "legal.sub": "Who publishes this site, who hosts it, and what may be done with what is on it",
-    "legal.updated": "Last updated 3 November 2026",
+    "legal.updated": "Last updated 9 December 2026",
     "legal.sections": [
       {
         "h": "Publisher",
@@ -419,7 +418,7 @@
       {
         "h": "Host",
         "body": [
-          "The site is hosted by GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States — phone [+1 (877) 448-4820](tel:+18774484820) — [github.com](https://github.com)."
+          "The site is hosted by Cloudflare, Inc. (Cloudflare Workers), 101 Townsend Street, San Francisco, CA 94107, United States — phone [+1 (650) 319-8930](tel:+16503198930) — [cloudflare.com](https://www.cloudflare.com)."
         ]
       },
       {
@@ -962,7 +961,7 @@
     "priv.label": "Конфиденциальность",
     "priv.title": "Что мы собираем и зачем",
     "priv.sub": "Коротко: мы храним то, что вы нам присылаете, чтобы ответить, считаем визиты только с вашего согласия и ничего никому не продаём",
-    "priv.updated": "Обновлено 3 ноября 2026 года",
+    "priv.updated": "Обновлено 9 декабря 2026 года",
     "priv.sections": [
       {
         "h": "Кто отвечает за данные",
@@ -1001,9 +1000,8 @@
       {
         "h": "Кому ещё видны эти данные",
         "body": [
-          "- **Хостинг.** Сайт отдаётся через GitHub Pages (GitHub, Inc., США), который неизбежно обрабатывает запрос, чтобы на него ответить. Передача за пределы ЕС опирается на стандартные договорные условия Европейской комиссии.",
+          "- **Cloudflare, наш хостинг.** Сайт отдаётся через Cloudflare, который неизбежно обрабатывает каждый запрос, чтобы на него ответить. Заявку тоже принимает Cloudflare Worker, а Cloudflare Turnstile проверяет, что её отправил человек, а не скрипт, — для этого он видит ваш IP-адрес и несколько признаков браузера. Компания Cloudflare, Inc. находится в США; передача опирается на стандартные договорные условия Европейской комиссии.",
           "- **Google.** Только если вы разрешили измерение, и только в объёме, описанном выше.",
-          "- **Cloudflare.** Заявку принимает Cloudflare Worker, а Cloudflare Turnstile проверяет, что её отправил человек, а не скрипт, — для этого он видит ваш IP-адрес и несколько признаков браузера. Компания Cloudflare, Inc. находится в США; передача опирается на стандартные договорные условия Европейской комиссии.",
           "- **Resend.** Доставляет вашу заявку в наш почтовый ящик письмом. Отправка идёт через европейский регион Resend, поэтому само письмо обрабатывается в Европейском союзе.",
           "- **Stripe.** Принимает платежи и выставляет счета от нашего имени. Часть платёжных данных Stripe обрабатывает и для себя — чтобы бороться с мошенничеством и выполнять свои юридические обязанности — по [собственной политике конфиденциальности](https://stripe.com/privacy). Передача за пределы ЕС опирается на стандартные договорные условия Европейской комиссии.",
           "Больше никому. Мы не продаём, не сдаём в аренду и не обмениваем то, что вы нам присылаете, и не используем это для рекламы вам где-либо ещё."
@@ -1037,7 +1035,7 @@
     "legal.label": "Правовая информация",
     "legal.title": "Правовая информация",
     "legal.sub": "Кто издаёт этот сайт, кто его размещает и что можно делать с его содержимым",
-    "legal.updated": "Обновлено 3 ноября 2026 года",
+    "legal.updated": "Обновлено 9 декабря 2026 года",
     "legal.sections": [
       {
         "h": "Издатель сайта",
@@ -1060,7 +1058,7 @@
       {
         "h": "Хостинг",
         "body": [
-          "Сайт размещён на GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, США — телефон [+1 (877) 448-4820](tel:+18774484820) — [github.com](https://github.com)."
+          "Сайт размещён на Cloudflare, Inc. (Cloudflare Workers), 101 Townsend Street, San Francisco, CA 94107, США — телефон [+1 (650) 319-8930](tel:+16503198930) — [cloudflare.com](https://www.cloudflare.com)."
         ]
       },
       {
@@ -1603,7 +1601,7 @@
     "priv.label": "Confidentialité",
     "priv.title": "Ce que nous collectons, et pourquoi",
     "priv.sub": "En résumé : nous conservons ce que vous nous envoyez pour pouvoir y répondre, nous comptons les visites uniquement si vous l'acceptez, et nous ne vendons rien à personne",
-    "priv.updated": "Dernière mise à jour le 3 novembre 2026",
+    "priv.updated": "Dernière mise à jour le 9 décembre 2026",
     "priv.sections": [
       {
         "h": "Responsable du traitement",
@@ -1642,9 +1640,8 @@
       {
         "h": "Destinataires",
         "body": [
-          "- **Notre hébergeur.** Le site est servi par GitHub Pages (GitHub, Inc., États-Unis), qui traite nécessairement la requête pour y répondre. Les transferts hors Union européenne reposent sur les clauses contractuelles types de la Commission européenne.",
+          "- **Cloudflare, notre hébergeur.** Cloudflare sert le site, et traite nécessairement chaque requête pour y répondre. Le formulaire est reçu, lui aussi, par un Worker Cloudflare, et Cloudflare Turnstile vérifie qu'il est envoyé par une personne et non par un script — ce pour quoi il voit votre adresse IP et quelques signaux de votre navigateur. Cloudflare, Inc. est établie aux États-Unis ; les transferts reposent sur les clauses contractuelles types de la Commission européenne.",
           "- **Google.** Uniquement si vous avez autorisé la mesure d'audience, et uniquement pour les données décrites ci-dessus.",
-          "- **Cloudflare.** Le formulaire est reçu par un Worker Cloudflare, et Cloudflare Turnstile vérifie qu'il est envoyé par une personne et non par un script — ce pour quoi il voit votre adresse IP et quelques signaux de votre navigateur. Cloudflare, Inc. est établie aux États-Unis ; les transferts reposent sur les clauses contractuelles types de la Commission européenne.",
           "- **Resend.** Achemine votre demande jusqu'à notre boîte mail. Nous émettons depuis la région européenne de Resend : le message lui-même est donc traité dans l'Union européenne.",
           "- **Stripe.** Encaisse les paiements et émet les factures pour notre compte. Stripe traite aussi certaines données de paiement pour son propre compte, pour lutter contre la fraude et respecter ses obligations légales, selon [sa propre politique de confidentialité](https://stripe.com/fr/privacy). Les transferts hors Union européenne reposent sur les clauses contractuelles types de la Commission européenne.",
           "Personne d'autre. Nous ne vendons, ne louons ni n'échangeons ce que vous nous envoyez, et nous ne l'utilisons pas pour vous adresser de la publicité ailleurs."
@@ -1678,7 +1675,7 @@
     "legal.label": "Mentions légales",
     "legal.title": "Mentions légales",
     "legal.sub": "Qui édite ce site, qui l'héberge, et ce qui peut être fait de son contenu",
-    "legal.updated": "Dernière mise à jour le 3 novembre 2026",
+    "legal.updated": "Dernière mise à jour le 9 décembre 2026",
     "legal.sections": [
       {
         "h": "Éditeur du site",
@@ -1701,7 +1698,7 @@
       {
         "h": "Hébergeur",
         "body": [
-          "Le site est hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — téléphone : [+1 (877) 448-4820](tel:+18774484820) — [github.com](https://github.com)."
+          "Le site est hébergé par Cloudflare, Inc. (Cloudflare Workers), 101 Townsend Street, San Francisco, CA 94107, États-Unis — téléphone : [+1 (650) 319-8930](tel:+16503198930) — [cloudflare.com](https://www.cloudflare.com)."
         ]
       },
       {
@@ -2244,7 +2241,7 @@
     "priv.label": "Privacidad",
     "priv.title": "Qué recogemos, y por qué",
     "priv.sub": "En resumen: guardamos lo que usted nos envía para poder responderle, contamos las visitas solo si nos da permiso, y no vendemos nada a nadie",
-    "priv.updated": "Última actualización: 3 de noviembre de 2026",
+    "priv.updated": "Última actualización: 9 de diciembre de 2026",
     "priv.sections": [
       {
         "h": "Quién es el responsable",
@@ -2283,9 +2280,8 @@
       {
         "h": "Quién más lo ve",
         "body": [
-          "- **Nuestro alojamiento.** El sitio se sirve mediante GitHub Pages (GitHub, Inc., Estados Unidos), que necesariamente trata la petición para poder responderla. Las transferencias fuera de la Unión Europea se amparan en las cláusulas contractuales tipo de la Comisión Europea.",
+          "- **Cloudflare, nuestro alojamiento.** Cloudflare sirve el sitio, y necesariamente trata cada petición para poder responderla. El formulario también lo recibe un Worker de Cloudflare, y Cloudflare Turnstile comprueba que lo envía una persona y no un script, para lo cual ve su dirección IP y algunas señales de su navegador. Cloudflare, Inc. tiene su sede en Estados Unidos; las transferencias se amparan en las cláusulas contractuales tipo de la Comisión Europea.",
           "- **Google.** Solo si ha autorizado la medición, y solo con los datos descritos más arriba.",
-          "- **Cloudflare.** El formulario lo recibe un Worker de Cloudflare, y Cloudflare Turnstile comprueba que lo envía una persona y no un script, para lo cual ve su dirección IP y algunas señales de su navegador. Cloudflare, Inc. tiene su sede en Estados Unidos; las transferencias se amparan en las cláusulas contractuales tipo de la Comisión Europea.",
           "- **Resend.** Lleva su consulta hasta nuestro buzón en forma de correo electrónico. Enviamos desde la región europea de Resend, de modo que el mensaje se trata dentro de la Unión Europea.",
           "- **Stripe.** Cobra los pagos y emite las facturas en nuestro nombre. Stripe también trata algunos datos de pago por su propia cuenta, para prevenir el fraude y cumplir sus obligaciones legales, según [su propia política de privacidad](https://stripe.com/es/privacy). Las transferencias fuera de la Unión Europea se amparan en las cláusulas contractuales tipo de la Comisión Europea.",
           "Nadie más. No vendemos, alquilamos ni intercambiamos lo que usted nos envía, ni lo usamos para dirigirle publicidad en otros sitios."
@@ -2319,7 +2315,7 @@
     "legal.label": "Aviso legal",
     "legal.title": "Aviso legal",
     "legal.sub": "Quién edita este sitio, quién lo aloja y qué puede hacerse con su contenido",
-    "legal.updated": "Última actualización: 3 de noviembre de 2026",
+    "legal.updated": "Última actualización: 9 de diciembre de 2026",
     "legal.sections": [
       {
         "h": "Editor del sitio",
@@ -2342,7 +2338,7 @@
       {
         "h": "Alojamiento",
         "body": [
-          "El sitio está alojado por GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos — teléfono [+1 (877) 448-4820](tel:+18774484820) — [github.com](https://github.com)."
+          "El sitio está alojado por Cloudflare, Inc. (Cloudflare Workers), 101 Townsend Street, San Francisco, CA 94107, Estados Unidos — teléfono [+1 (650) 319-8930](tel:+16503198930) — [cloudflare.com](https://www.cloudflare.com)."
         ]
       },
       {
