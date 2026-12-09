@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en" data-ga="G-HCXQ2KD3SZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Audit — Security, Speed, SEO and Design | GreDami</title>
+  <script>
+    (function () {
+      if (location.protocol.indexOf('http') !== 0) return;
+      var p = location.pathname, ref = document.referrer, to = null;
+      var go = {"fr": "fr/audit", "ru": "ru/audit", "es": "es/audit"}, want = null;
+      if (!ref || ref.split('/')[2] !== location.host) {
+        try { want = localStorage.getItem('gredami-lang'); } catch (e) {}
+        if (want !== 'en' && !go.hasOwnProperty(want)) {
+          want = null;
+          var prefs = navigator.languages && navigator.languages.length
+            ? navigator.languages : [navigator.language];
+          for (var i = 0; i < prefs.length && !want; i++) {
+            var l = String(prefs[i]).toLowerCase().split(/[-_]/)[0];
+            if (l === 'en' || go.hasOwnProperty(l)) want = l;
+          }
+        }
+        if (want && want !== 'en') to = go[want];
+      }
+      if (!to) {
+        if (p.slice(-11) === '/index.html') to = p.slice(0, -10);
+        else if (p.slice(-5) === '.html') to = p.slice(0, -5);
+      }
+      if (!to) return;
+      var root = document.documentElement;
+      root.style.visibility = 'hidden';
+      setTimeout(function () { root.style.visibility = ''; }, 3000);
+      root.removeAttribute('data-ga');
+      if (ref) { try { sessionStorage.setItem('gd-ref', ref); } catch (e) {} }
+      var m = document.createElement('meta');
+      m.name = 'referrer'; m.content = 'no-referrer';
+      document.head.appendChild(m);
+      location.replace(to + location.search + location.hash);
+    })();
+  </script>
+
+  <link rel="icon" href="favicon.ico?v=08ef1eb4" sizes="32x32">
+  <link rel="icon" type="image/png" href="favicon.png?v=cfb9ccbd" sizes="192x192">
+  <link rel="mask-icon" href="favicon.svg?v=18b6ed3a" color="#36187C">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=7787b289">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#FAFAFB">
+
+  <meta name="description" content="An independent website audit: security and privacy, speed, search and AI visibility, design and accessibility. A clear report with priorities, no access to your systems needed. From €190" />
+  <meta name="author" content="GreDami" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://gredami.com/audit" />
+  <link rel="alternate" hreflang="en" href="https://gredami.com/audit" />
+  <link rel="alternate" hreflang="fr" href="https://gredami.com/fr/audit" />
+  <link rel="alternate" hreflang="ru" href="https://gredami.com/ru/audit" />
+  <link rel="alternate" hreflang="es" href="https://gredami.com/es/audit" />
+  <link rel="alternate" hreflang="x-default" href="https://gredami.com/audit" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gredami.com/audit" />
+  <meta property="og:site_name" content="GreDami" />
+  <meta property="og:title" content="Website Audit — Security, Speed, SEO and Design | GreDami" />
+  <meta property="og:description" content="An independent website audit: security and privacy, speed, search and AI visibility, design and accessibility. A clear report with priorities, no access to your systems needed. From €190" />
+  <meta property="og:image" content="https://gredami.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Website Audit — Security, Speed, SEO and Design | GreDami" />
+  <meta name="twitter:description" content="An independent website audit: security and privacy, speed, search and AI visibility, design and accessibility. A clear report with priorities, no access to your systems needed. From €190" />
+  <meta name="twitter:image" content="https://gredami.com/og-image.png" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Website audit",
+  "serviceType": "Website audit",
+  "url": "https://gredami.com/audit",
+  "description": "An independent website audit: security and privacy, speed, search and AI visibility, design and accessibility. A clear report with priorities, no access to your systems needed. From €190",
+  "areaServed": "FR",
+  "availableLanguage": [
+    "en",
+    "fr",
+    "ru",
+    "es"
+  ],
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "GreDami",
+    "url": "https://gredami.com/",
+    "email": "contact@gredami.com"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Audit Essentiel",
+      "price": "190",
+      "priceCurrency": "EUR",
+      "url": "https://gredami.com/audit#prices"
+    },
+    {
+      "@type": "Offer",
+      "name": "Audit Complet",
+      "price": "450",
+      "priceCurrency": "EUR",
+      "url": "https://gredami.com/audit#prices"
+    },
+    {
+      "@type": "Offer",
+      "name": "Re-check",
+      "price": "90",
+      "priceCurrency": "EUR",
+      "url": "https://gredami.com/audit#prices"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do you need access to my site?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. No password, no admin account, no code. We only look at what any visitor or search engine can see"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you fix the problems you find?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, by choice. Fixing means working inside your systems, and your webmaster or agency knows them better. Every finding says exactly what to change and who should do it"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Audit Essentiel arrives within 5 working days, the Audit Complet within 10, counted from the day we confirm your order"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which sites can you audit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any public site: WordPress, Wix, Webflow, Shopify, Squarespace or custom code. Only sites you own or manage"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "In which language is the report?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "French, English, Russian or Spanish: you choose when ordering"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it a certificate of legal compliance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. We point out the risks we see, for example around cookies or the privacy policy, and how to reduce them. It is not legal advice, and no audit can guarantee that a site will never be attacked"
+      }
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.2625b14399.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav id="nav">
+    <div class="nav-in">
+      <a href="./" class="nav-logo"><span class="nav-mark" aria-hidden="true"></span><span>Gre<em>Dami</em></span></a>
+
+      <ul class="nav-links">
+        <li><a href="./">Home</a></li>
+        <li><a href="./#build">What we build</a></li>
+        <li><a href="services">Services</a></li>
+        <li><a href="about">About</a></li>
+      </ul>
+
+      <div class="nav-tools">
+        <a href="start" class="nav-cta">Get started <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+        <div class="lang" id="lang">
+          <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Change language">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            <span>EN</span>
+          </button>
+          <div class="lang-menu" id="langMenu">
+            <a href="audit" hreflang="en" lang="en" aria-current="true">English</a>
+            <a href="fr/audit" hreflang="fr" lang="fr">Français</a>
+            <a href="ru/audit" hreflang="ru" lang="ru">Русский</a>
+            <a href="es/audit" hreflang="es" lang="es">Español</a>
+          </div>
+        </div>
+
+        <button class="icon-btn burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-spacer"></div>
+
+  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Open menu">
+    <div class="drawer-top">
+      <span class="nav-logo"><span class="nav-mark" aria-hidden="true"></span><span>Gre<em>Dami</em></span></span>
+      <button class="icon-btn" id="drawerClose" aria-label="Close menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="./">Home</a></li>
+      <li><a href="./#build">What we build</a></li>
+      <li><a href="services">Services</a></li>
+      <li><a href="about">About</a></li>
+    </ul>
+    <a href="start" class="drawer-cta">Get started</a>
+    <div class="drawer-langs">
+      <a href="audit" hreflang="en" lang="en" aria-current="true">English</a>
+      <a href="fr/audit" hreflang="fr" lang="fr">Français</a>
+      <a href="ru/audit" hreflang="ru" lang="ru">Русский</a>
+      <a href="es/audit" hreflang="es" lang="es">Español</a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <section class="au-hero">
+      <div class="shell">
+        <div class="page-head">
+          <span class="eyebrow" style="display:block;margin-bottom:16px;">Website audit</span>
+          <h1 class="page-title">Is your website safe, fast and easy to find?</h1>
+          <p class="sp-sub">An independent audit, a clear report, a plan your team can follow</p>
+          <p class="page-sub">We check your site page by page, on a computer and on a phone: security and privacy, speed, search, design and accessibility. You get a report that says what to fix first, why it matters and who should do it</p>
+          <div class="sp-actions">
+            <a href="start?service=audit" class="btn btn-primary">
+              <span>Order an audit</span> <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#prices" class="btn btn-ghost">See prices</a>
+          </div>
+          <ul class="au-facts">
+            <li>Report in 5 to 10 working days</li>
+            <li>No access to your systems</li>
+            <li>Fixed price, from €190</li>
+          </ul>
+        </div>
+
+        <div class="sec-head" id="checks">
+          <span class="eyebrow">What we check</span>
+          <h2 class="sec-title">Six areas, one careful look</h2>
+          <p class="sec-desc">Each area is checked the way visitors and search engines meet it: on real pages, on a computer and on a phone</p>
+        </div>
+        <div class="line-grid">
+          <article class="line">
+            <p class="line-cat">Security</p>
+            <h3>Security &amp; privacy</h3>
+            <p class="line-desc">The protections every site should have, and what it does with its visitors&#x27; data</p>
+            <ul class="line-list">
+              <li>HTTPS and security headers</li>
+              <li>Cookies and the consent banner</li>
+              <li>Privacy policy against what the site really loads</li>
+              <li>Forms and where their data goes</li>
+            </ul>
+          </article>
+
+          <article class="line">
+            <p class="line-cat">Speed</p>
+            <h3>Speed on a phone</h3>
+            <p class="line-desc">How long a visitor on mobile data actually waits before the page is usable</p>
+            <ul class="line-list">
+              <li>Load time on 4G</li>
+              <li>Core Web Vitals</li>
+              <li>Weight of images and video</li>
+              <li>Third-party scripts</li>
+            </ul>
+          </article>
+
+          <article class="line">
+            <p class="line-cat">Search</p>
+            <h3>Search &amp; AI visibility</h3>
+            <p class="line-desc">Whether Google and AI assistants understand who you are and what you offer</p>
+            <ul class="line-list">
+              <li>Titles, descriptions and headings</li>
+              <li>Sitemap, robots and canonical</li>
+              <li>Structured data</li>
+              <li>Broken links and empty pages</li>
+            </ul>
+          </article>
+
+          <article class="line">
+            <p class="line-cat">Design</p>
+            <h3>Design &amp; usability</h3>
+            <p class="line-desc">What a first-time visitor understands in five seconds, and what gets in their way</p>
+            <ul class="line-list">
+              <li>First screen and main button</li>
+              <li>Mobile layout and menus</li>
+              <li>Forms and pop-ups</li>
+              <li>Facts and figures that agree</li>
+            </ul>
+          </article>
+
+          <article class="line">
+            <p class="line-cat">Accessibility</p>
+            <h3>Accessibility</h3>
+            <p class="line-desc">Whether everyone can use the site, including with a screen reader or a keyboard</p>
+            <ul class="line-list">
+              <li>Image descriptions (alt)</li>
+              <li>Heading structure</li>
+              <li>Contrast and text size</li>
+              <li>Keyboard navigation</li>
+            </ul>
+          </article>
+
+          <article class="line">
+            <p class="line-cat">Audit Complet</p>
+            <h3>Email &amp; domain</h3>
+            <p class="line-desc">Whether someone can send email pretending to be you, and what your domain gives away</p>
+            <ul class="line-list">
+              <li>SPF, DKIM and DMARC</li>
+              <li>Domain and DNS setup</li>
+              <li>Technical details left visible</li>
+              <li>Addresses and IDs in the code</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="blueprint">
+      <div class="shell">
+        <div class="au-how">
+          <div>
+            <div class="sec-head">
+              <span class="eyebrow">How it works</span>
+              <h2 class="sec-title">Three steps, no meeting needed</h2>
+              <p class="sec-desc">Everything happens by email. You never install anything and never give us a password</p>
+            </div>
+            <div class="stages">
+          <article class="stage">
+            <p class="stage-n">01</p>
+            <div>
+              <h3>You send the address</h3>
+              <p>Through the form, with the audit you want. You confirm the site is yours or that you manage it, and we reply with the delivery date</p>
+            </div>
+          </article>
+
+          <article class="stage">
+            <p class="stage-n">02</p>
+            <div>
+              <h3>We check the site</h3>
+              <p>The way a visitor and a search engine see it: page by page, on a computer and on a phone. Every finding is checked twice before it goes into the report</p>
+            </div>
+          </article>
+
+          <article class="stage">
+            <p class="stage-n">03</p>
+            <div>
+              <h3>You receive the report</h3>
+              <p>One page for the manager with the biggest risks, then every finding in detail. Ready to forward to your webmaster or your agency</p>
+            </div>
+          </article>
+            </div>
+          </div>
+
+          <figure class="finding">
+            <figcaption class="finding-cap">One finding, as it appears in the report</figcaption>
+            <div class="finding-card">
+              <div class="finding-head">
+                <span class="finding-sev">Critical</span>
+                <span class="finding-area">Security &amp; privacy</span>
+              </div>
+              <p class="finding-title">Analytics cookies are set before the visitor agrees</p>
+              <dl class="finding-rows">
+              <div class="finding-row">
+                <dt>What we saw</dt>
+                <dd>Google Analytics places its cookies the moment the home page opens. There is no consent banner</dd>
+              </div>
+              <div class="finding-row">
+                <dt>Why it matters</dt>
+                <dd>In France the CNIL can sanction this, and it is one of the first things it checks</dd>
+              </div>
+              <div class="finding-row">
+                <dt>How to fix it</dt>
+                <dd>Add a consent banner, switch on Google Consent Mode, and list every tool in the privacy policy</dd>
+              </div>
+              <div class="finding-row">
+                <dt>Who does it</dt>
+                <dd>Your webmaster</dd>
+              </div>
+              <div class="finding-row">
+                <dt>Effort</dt>
+                <dd>About half a day</dd>
+              </div>
+              </dl>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices">
+      <div class="shell">
+        <div class="sec-head au-center">
+          <span class="eyebrow">Prices</span>
+          <h2 class="sec-title">Two audits, one fixed price each</h2>
+          <p class="sec-desc">Agreed before we start, per site. No subscription, no surprise at the end</p>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <div class="plan-top">
+              <h3 class="plan-name">Audit Essentiel</h3>
+            </div>
+            <p class="plan-for">For a small site, or a first honest look</p>
+            <p class="plan-price">€190</p>
+            <ul class="line-list plan-list">
+              <li>Up to 20 pages</li>
+              <li>Security, speed, search, design and accessibility</li>
+              <li>A summary for the manager and a detailed list for the webmaster</li>
+              <li>What, why, how and who for every finding</li>
+              <li>Report within 5 working days</li>
+            </ul>
+            <a href="start?service=audit" class="btn btn-ghost"><span>Order this audit</span> <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+          <article class="plan plan-featured">
+            <div class="plan-top">
+              <h3 class="plan-name">Audit Complet</h3>
+              <span class="plan-badge">Most complete</span>
+            </div>
+            <p class="plan-for">For a site that carries the business</p>
+            <p class="plan-price">€450</p>
+            <ul class="line-list plan-list">
+              <li>The whole site, in every language</li>
+              <li>Forms tested on iPhone and Android</li>
+              <li>Email and domain protection (SPF, DKIM, DMARC)</li>
+              <li>Visibility in AI assistants</li>
+              <li>One re-check after your fixes, included</li>
+              <li>14 days of questions by email</li>
+              <li>Report within 10 working days</li>
+            </ul>
+            <a href="start?service=audit" class="btn btn-primary"><span>Order this audit</span> <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+        </div>
+        <div class="plan-opt">
+          <p class="plan-opt-name">Re-check <b>€90</b></p>
+          <p class="plan-opt-desc">For the Essentiel: once your team has made the fixes, we go through every finding again and mark what is done</p>
+        </div>
+
+        <div class="au-rule">
+          <div>
+            <span class="eyebrow" style="display:block;margin-bottom:14px;">Our rule</span>
+            <h2 class="sec-title">We audit, your team fixes</h2>
+            <p class="au-rule-body">Fixing a site means working inside its systems: the hosting, the DNS, the mail server, the CMS. Your webmaster or agency knows them, and an outsider with a temporary password is a risk. So we do one thing and do it carefully: an independent look, and a report precise enough to act on</p>
+          </div>
+          <ul class="line-list au-rule-list">
+            <li>No password or access needed</li>
+            <li>Non-intrusive checks only: we see what any visitor sees</li>
+            <li>Only sites you own or manage: you confirm it when ordering</li>
+            <li>A list of risks and fixes, not legal advice or a security guarantee</li>
+          </ul>
+        </div>
+
+        <div class="faq">
+          <h2 class="sec-title">Questions before ordering</h2>
+          <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do you need access to my site?</summary>
+            <p>No. No password, no admin account, no code. We only look at what any visitor or search engine can see</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you fix the problems you find?</summary>
+            <p>No, by choice. Fixing means working inside your systems, and your webmaster or agency knows them better. Every finding says exactly what to change and who should do it</p>
+          </details>
+          <details class="faq-item">
+            <summary>How long does it take?</summary>
+            <p>The Audit Essentiel arrives within 5 working days, the Audit Complet within 10, counted from the day we confirm your order</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which sites can you audit?</summary>
+            <p>Any public site: WordPress, Wix, Webflow, Shopify, Squarespace or custom code. Only sites you own or manage</p>
+          </details>
+          <details class="faq-item">
+            <summary>In which language is the report?</summary>
+            <p>French, English, Russian or Spanish: you choose when ordering</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is it a certificate of legal compliance?</summary>
+            <p>No. We point out the risks we see, for example around cookies or the privacy policy, and how to reduce them. It is not legal advice, and no audit can guarantee that a site will never be attacked</p>
+          </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="shell">
+        <div class="final-cta">
+          <h2 class="final-title">Want to know where your site stands?</h2>
+          <p class="final-sub">Send the address, we reply with a date</p>
+          <p class="final-body">Tell us which site and which audit you would like. We confirm the price and the delivery date before anything starts</p>
+          <div class="final-actions">
+            <a href="start?service=audit" class="btn btn-primary">
+              <span>Order an audit</span> <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#prices" class="btn btn-ghost">See prices</a>
+          </div>
+          <p class="final-note">We reply by email, usually within a day or two</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-in">
+      <div>
+        <span class="footer-logo"><span class="nav-mark" aria-hidden="true"></span><span>Gre<em>Dami</em></span></span>
+        <p class="footer-tagline">An independent studio building websites, apps and SaaS products that help a business grow</p>
+        <div class="footer-social">
+          <a href="https://www.youtube.com/@GreDami" aria-label="GreDami · YouTube" target="_blank" rel="noopener"><svg width="17" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://www.instagram.com/gredami/" aria-label="GreDami · Instagram" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col footer-prods">
+        <p class="footer-col-lbl">Products</p>
+        <a href="https://gobag.gredami.com/"><span class="pic pic-gobag footer-prod-ic" aria-hidden="true"></span><span>GoBag+</span></a>
+        <a href="https://cabistock.com/" hreflang="fr"><span class="pic pic-cabi footer-prod-ic" aria-hidden="true"></span><span>CabiStock</span> <span class="lang-note">in French</span></a>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-lbl">Services</p>
+        <a href="services">Websites</a>
+        <a href="services">iOS &amp; macOS</a>
+        <a href="services">SaaS platforms</a>
+        <a href="services">Product design</a>
+        <a href="services">Growth &amp; visibility</a>
+        <a href="audit">Website audit</a>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-lbl">Company</p>
+        <a href="about">About</a>
+        <a href="methodology">Process</a>
+        <a href="start">Start a project</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 GreDami. All rights reserved</span>
+      <div class="footer-legal">
+        <a href="privacy">Privacy</a>
+        <a href="legal">Legal notice</a>
+        <button type="button" data-consent-reopen>Cookie choice</button>
+      </div>
+      <span class="footer-tag">Everyday tools, built to grow</span>
+    </div>
+  </footer>
+
+  <button id="back-top" aria-label="Back to top">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 12.5V4M3.5 8.5 8 4l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div class="consent" id="consent" role="region"
+       aria-label="Cookies" hidden>
+    <p class="consent-body">This site uses cookies. <a href="privacy">Privacy</a></p>
+    <div class="consent-actions">
+      <button type="button" class="consent-accept" id="consentAccept">Allow</button>
+      <button type="button" class="consent-decline" id="consentDecline">No thanks</button>
+    </div>
+  </div>
+
+  <script>
+(function () {
+  'use strict';
+  document.documentElement.classList.add('js');
+
+  /* ── mobile drawer ── */
+  var drawer = document.getElementById('drawer');
+  var burger = document.getElementById('burger');
+  var drawerClose = document.getElementById('drawerClose');
+  var lastFocus = null;
+
+  function openDrawer() {
+    lastFocus = document.activeElement;
+    drawer.classList.add('open');
+    document.body.classList.add('nav-open');
+    burger.setAttribute('aria-expanded', 'true');
+    drawerClose.focus();
+  }
+  function closeDrawer() {
+    if (!drawer || !drawer.classList.contains('open')) return;
+    drawer.classList.remove('open');
+    document.body.classList.remove('nav-open');
+    burger.setAttribute('aria-expanded', 'false');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  if (burger) burger.addEventListener('click', openDrawer);
+  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+  if (drawer) {
+    drawer.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', closeDrawer);
+    });
+    drawer.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var items = drawer.querySelectorAll('a[href], button:not([disabled])');
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
+  /* ── language dropdown ── */
+  var lang = document.getElementById('lang');
+  var langBtn = document.getElementById('langBtn');
+  function closeLang() {
+    if (!lang) return;
+    lang.classList.remove('open');
+    langBtn.setAttribute('aria-expanded', 'false');
+  }
+  if (langBtn) {
+    langBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = lang.classList.toggle('open');
+      langBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function (e) {
+      if (lang && !lang.contains(e.target)) closeLang();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeDrawer(); closeLang(); }
+  });
+
+  /* a language picked here is remembered, and outranks the system's when an
+     English page sends a newcomer on to their own (build.py) */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('#langMenu a[hreflang], .drawer-langs a[hreflang]') : null;
+    if (!a) return;
+    try { localStorage.setItem('gredami-lang', a.getAttribute('hreflang')); } catch (err) { /* private mode */ }
+  });
+
+  /* ── scroll state ── */
+  var nav = document.getElementById('nav');
+  var backTop = document.getElementById('back-top');
+  var docEl = document.documentElement;
+  var ticking = false;
+
+  /* Each in-page nav link paired with the section it points at. Resolved once:
+     the scroll handler used to run a querySelector per link per frame. */
+  var navAnchors = [];
+  Array.prototype.forEach.call(
+    document.querySelectorAll('.nav-links a[href^="#"]'), function (a) {
+      var sec = document.querySelector(a.getAttribute('href'));
+      if (sec) navAnchors.push({ a: a, sec: sec, top: 0 });
+    });
+
+  /* Reading offsetTop or scrollHeight forces the browser to lay the page out.
+     Neither changes while the page merely scrolls, so both are taken here and
+     not in the frame. */
+  var run = 0;
+  function measure() {
+    run = docEl.scrollHeight - window.innerHeight;
+    navAnchors.forEach(function (n) { n.top = n.sec.offsetTop; });
+  }
+
+  function onScroll() {
+    var y = window.scrollY;
+    if (nav) nav.classList.toggle('scrolled', y > 8);
+    /* how far down the page we are, 0 to 1 — the nav's bottom edge is scaled
+       by this, so the bar doubles as the progress indicator */
+    docEl.style.setProperty('--scroll', run > 0 ? (y / run).toFixed(4) : '0');
+    if (backTop) backTop.classList.toggle('visible', y > 600);
+    var current = null;
+    navAnchors.forEach(function (n) { if (y >= n.top - 140) current = n; });
+    navAnchors.forEach(function (n) { n.a.classList.toggle('active', n === current); });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  /* The page grows as the fonts land and images settle, so the measurement is
+     taken again on resize and once the load is done. */
+  window.addEventListener('resize', function () { measure(); onScroll(); });
+  window.addEventListener('load', function () { measure(); onScroll(); });
+  measure();
+  onScroll();
+  if (backTop) backTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── the hero film ──
+     The video has no src until here, so it costs nothing where it is not
+     wanted: reduced motion and Save-Data keep the still. It is shown only once
+     it is really playing, and it stops while the hero is off screen. */
+  var film = document.querySelector('.hero-film');
+  var saving = navigator.connection && navigator.connection.saveData;
+  if (film && !reduced && !saving) {
+    film.addEventListener('playing', function () { film.classList.add('on'); });
+    film.muted = true;
+    var filmReady = false, filmSeen = !('IntersectionObserver' in window);
+    var playFilm = function () {
+      if (!filmReady || !filmSeen) return;
+      var p = film.play(); if (p && p.catch) p.catch(function () {});
+    };
+    if (!filmSeen) {
+      new IntersectionObserver(function (entries) {
+        filmSeen = entries[0].isIntersecting;
+        if (filmSeen) playFilm(); else film.pause();
+      }, { threshold: 0.05 }).observe(film);
+    }
+    /* The file is fetched whole and handed to the player as a blob. The host
+       answers a Range request with the entire file, and Safari will not play
+       a video from a server that does that; from a blob it needs nothing of
+       the server. It is asked for after the page has loaded, and a narrow
+       screen, which only shows the middle of the frame, gets the smaller cut
+       (hero-phone.mp4, about 9 MB against 15). */
+    var fetchFilm = function () {
+      if (!window.fetch || !window.URL || !URL.createObjectURL) return;
+      var narrow = window.matchMedia('(max-width: 1040px)').matches;
+      var url = film.getAttribute(narrow ? 'data-src-phone' : 'data-src');
+      fetch(url).then(function (r) {
+        if (!r.ok) throw new Error('film');
+        return r.blob();
+      }).then(function (b) {
+        film.src = URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }));
+        filmReady = true;
+        playFilm();
+      }).catch(function () {});
+    };
+    if (document.readyState === 'complete') fetchFilm();
+    else window.addEventListener('load', fetchFilm);
+  }
+
+  /* ── pointer spotlight on the tiled cards ──
+     The pool of colour under the cursor is a CSS gradient centred on --mx/--my;
+     all this does is keep those two numbers current. One listener per grid,
+     coalesced into a frame, and only where there is a real pointer to follow. */
+  if (!reduced && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.line-grid').forEach(function (grid) {
+      var frame = null;
+      grid.addEventListener('pointermove', function (e) {
+        if (frame) return;
+        var card = e.target.closest ? e.target.closest('.line') : null;
+        if (!card) return;
+        var x = e.clientX, y = e.clientY;
+        frame = requestAnimationFrame(function () {
+          frame = null;
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', ((x - r.left) / r.width * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', ((y - r.top) / r.height * 100).toFixed(1) + '%');
+        });
+      }, { passive: true });
+    });
+  }
+
+  /* ── the build panels turn toward the pointer ──
+     A panel tips away from wherever the pointer is on it: across the panel
+     turns it about its vertical axis, down the panel about its horizontal
+     one. Both are folded into the single axis-and-angle the CSS `rotate`
+     property takes — at these angles the difference between that and two
+     stacked rotations is not visible, and one property is one thing to
+     transition. The turn is offered only where there is a pointer to
+     follow and motion is welcome — a touch screen gets nothing. The
+     capability wall is the same panel in another row, so it turns too. */
+  var panels = document.querySelectorAll('.build, .svc');
+  var canTurn = !reduced && window.matchMedia('(hover: hover)').matches;
+
+  panels.forEach(function (card) {
+    var frame = null;
+
+    if (canTurn) {
+      card.addEventListener('pointermove', function (e) {
+        if (frame) return;
+        var x = e.clientX, y = e.clientY;
+        frame = requestAnimationFrame(function () {
+          frame = null;
+          var r = card.getBoundingClientRect();
+          var ax = -((y - r.top) / r.height - 0.5) * 3;    /* rotation about x */
+          var ay = ((x - r.left) / r.width - 0.5) * 4.5;  /* rotation about y */
+          var ang = Math.sqrt(ax * ax + ay * ay);
+          if (ang < 0.01) return;
+          card.style.setProperty('--ax', ax.toFixed(3));
+          card.style.setProperty('--ay', ay.toFixed(3));
+          card.style.setProperty('--ang', ang.toFixed(2) + 'deg');
+        });
+      }, { passive: true });
+
+      /* it settles back flat rather than snapping from wherever it was */
+      card.addEventListener('pointerleave', function () {
+        if (frame) { cancelAnimationFrame(frame); frame = null; }
+        card.style.setProperty('--ang', '0deg');
+      }, { passive: true });
+    }
+
+  });
+
+  /* ── analytics, and the consent it waits for ──
+     Nothing is loaded from Google until someone says yes: no tag, no cookie,
+     no request carrying an IP address. The answer is kept per browser, the
+     banner is only built for a visitor who has not given one, and the footer
+     link reopens it so a yes can be taken back. */
+  var CONSENT_KEY = 'gd-consent';
+  var GA_ID = document.documentElement.getAttribute('data-ga');
+
+  /* A page that sent the visitor on here before it was drawn (build.py) left
+     behind the referrer it was reached from: that is where this visit came
+     from, not the page that did the sending. The page doing the sending has
+     no id by now, so it never takes what it left for the next one. */
+  var arrivedFrom = null;
+  if (GA_ID) {
+    try {
+      arrivedFrom = sessionStorage.getItem('gd-ref');
+      sessionStorage.removeItem('gd-ref');
+    } catch (err) { /* private mode */ }
+  }
+
+  function remember(value) {
+    try { localStorage.setItem(CONSENT_KEY, value); } catch (err) { /* private mode */ }
+  }
+  function recall() {
+    try { return localStorage.getItem(CONSENT_KEY); } catch (err) { return null; }
+  }
+
+  var loaded = false;
+  function loadAnalytics() {
+    if (loaded || !GA_ID) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    var config = { anonymize_ip: true };
+    if (arrivedFrom) config.page_referrer = arrivedFrom;
+    gtag('config', GA_ID, config);
+  }
+
+  var banner = document.getElementById('consent');
+  var reopener = null;
+
+  /* Focus moves only when the notice was asked for. On first load it appears
+     without taking the caret: it is a region, not a modal, and a page that
+     grabs focus as it opens is a page a keyboard has to climb back out of. */
+  function showBanner(from) {
+    if (!banner) return;
+    reopener = from || null;
+    banner.hidden = false;
+    if (from) document.getElementById('consentAccept').focus();
+  }
+  function answer(value) {
+    remember(value);
+    if (banner) banner.hidden = true;
+    if (value === 'granted') loadAnalytics();
+    /* hand the caret back to whatever opened this, rather than to the top */
+    if (reopener && reopener.focus) reopener.focus();
+    reopener = null;
+  }
+
+  if (banner) {
+    document.getElementById('consentAccept')
+      .addEventListener('click', function () { answer('granted'); });
+    document.getElementById('consentDecline')
+      .addEventListener('click', function () { answer('denied'); });
+  }
+  Array.prototype.forEach.call(
+    document.querySelectorAll('[data-consent-reopen]'), function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); showBanner(b); });
+    });
+
+  var answered = recall();
+  if (answered === 'granted') loadAnalytics();
+  else if (answered !== 'denied') showBanner();
+})();
+
+  </script>
+</body>
+</html>

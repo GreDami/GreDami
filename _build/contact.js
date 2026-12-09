@@ -9,6 +9,18 @@
   // parse time, which is as close to "the page appeared" as this script gets.
   var OPENED = Date.now();
 
+  /* ── a service chosen before arriving ────────────────────── */
+  // The audit page links here as start?service=audit, so the picker opens on
+  // the service the visitor already chose. Anything that is not one of the
+  // options is ignored and the picker stays on its placeholder.
+  try {
+    var want = new URLSearchParams(location.search).get('service');
+    var sel = form.elements.service;
+    if (want && sel && sel.querySelector('option[value="' + want.replace(/[^a-z]/g, '') + '"]')) {
+      sel.value = want;
+    }
+  } catch (e) { /* an old browser keeps the placeholder */ }
+
   /* ── dictation ───────────────────────────────────────────── */
   // Wrapped: dictation is a nicety, sending the form is not. If speech
   // recognition throws on some browser we have not seen, the submit handler

@@ -2394,3 +2394,178 @@ nav.scrolled::after { opacity: 1; }
   .build, .svc { transition: none; }
   nav::after { transition: none; }
 }
+
+/* ══════════════════════════════════════════
+   Website audit — the band that points at it
+   from the home and services pages, and the
+   page itself
+   ══════════════════════════════════════════ */
+
+/* the door for people who already have a site: one wide plate under the
+   cards, on the same wash the closing band uses, so it reads as an offer of
+   its own rather than a fourth thing to build */
+.au-band {
+  max-width: var(--col); margin: clamp(36px, 4.6vw, 60px) auto 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(20px, 3vw, 48px); align-items: center;
+  padding: clamp(24px, 3vw, 40px) clamp(22px, 3.2vw, 44px);
+  border-radius: 20px; border: 1px solid var(--accent-line);
+  background: linear-gradient(120deg, var(--cta-top), var(--cta-ground));
+  text-align: left;
+}
+.au-band-title {
+  font-family: var(--f-display); font-weight: 800;
+  font-size: clamp(22px, 2.6vw, 30px); line-height: 1.15;
+  letter-spacing: -0.02em; margin: 10px 0 8px; text-wrap: balance;
+}
+.au-band p { font-size: 15.5px; line-height: 1.6; color: var(--mid); max-width: 60ch; }
+/* the price is left to the audit page: the band only opens the door */
+.au-band-act { display: flex; justify-content: flex-end; }
+
+/* the three facts under the lead: what every visitor asks first */
+.au-facts {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px;
+  margin-top: 26px;
+}
+.au-facts li {
+  position: relative; padding-left: 22px;
+  font-size: 14px; font-weight: 500; color: var(--ink);
+}
+.au-facts li::before {
+  content: ""; position: absolute; left: 1px; top: 5px;
+  width: 11px; height: 6px;
+  border-left: 1.7px solid var(--accent); border-bottom: 1.7px solid var(--accent);
+  transform: rotate(-45deg);
+}
+.au-hero #checks { margin-top: clamp(64px, 8vw, 104px); }
+
+/* how it works beside one finding set the way the report sets it */
+.au-how {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px); align-items: start;
+}
+.au-how .stage { grid-template-columns: clamp(56px, 6vw, 84px) minmax(0, 1fr); }
+.au-how .stage .stage-n { font-size: clamp(28px, 3.4vw, 42px); }
+.finding { position: sticky; top: calc(var(--nav-h) + 24px); }
+.finding-cap {
+  font-size: 12.5px; font-weight: 600; color: var(--faint);
+  margin-bottom: 12px; letter-spacing: 0.01em;
+}
+.finding-card {
+  background: var(--surface); border: 1px solid var(--hair);
+  border-left: 4px solid #B42318;
+  border-radius: 16px; padding: clamp(20px, 2.4vw, 28px);
+  box-shadow: var(--shadow-lift);
+}
+.finding-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.finding-sev {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #B42318; background: rgba(180,35,24,0.08);
+  padding: 4px 9px; border-radius: 6px;
+}
+.finding-area { font-size: 12.5px; color: var(--faint); }
+.finding-title {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: clamp(18px, 2vw, 21px); line-height: 1.25;
+  letter-spacing: -0.014em; color: var(--ink); margin-bottom: 16px; text-wrap: balance;
+}
+.finding-rows { display: flex; flex-direction: column; }
+.finding-row {
+  display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 14px;
+  padding: 11px 0; border-top: 1px solid var(--hair-soft);
+}
+.finding-row dt { font-size: 12.5px; font-weight: 600; color: var(--accent); padding-top: 1px; }
+.finding-row dd { font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+
+/* prices: two plates, the complete one carrying the accent */
+.au-center { text-align: center; }
+.au-center .sec-desc { margin-inline: auto; }
+.plans {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px); max-width: 940px; margin: 0 auto;
+  align-items: stretch;
+}
+.plan {
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--hair);
+  border-radius: 20px; padding: clamp(24px, 3vw, 36px);
+  box-shadow: var(--shadow);
+}
+.plan-featured { border: 2px solid var(--accent); box-shadow: var(--shadow-lift); }
+.plan-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.plan-name {
+  font-family: var(--f-display); font-weight: 800;
+  font-size: clamp(21px, 2.3vw, 25px); letter-spacing: -0.018em;
+}
+.plan-badge {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent-ink); background: var(--accent);
+  padding: 5px 10px; border-radius: 999px;
+}
+.plan-for { font-size: 14.5px; color: var(--mid); margin-top: 6px; }
+.plan-price {
+  font-family: var(--f-display); font-weight: 800;
+  font-size: clamp(40px, 5vw, 54px); line-height: 1; letter-spacing: -0.03em;
+  color: var(--ink); margin: 22px 0 22px;
+  font-variant-numeric: tabular-nums;
+}
+.plan-list { margin-bottom: 26px; gap: 10px; }
+.plan .btn { margin-top: auto; justify-content: center; }
+.plan-opt {
+  max-width: 940px; margin: clamp(14px, 1.8vw, 22px) auto 0;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 26px; align-items: baseline;
+  padding: 18px clamp(22px, 3vw, 36px);
+  border: 1px dashed var(--accent-line); border-radius: 16px;
+}
+.plan-opt-name { font-family: var(--f-display); font-weight: 700; font-size: 17px; white-space: nowrap; }
+.plan-opt-name b { color: var(--accent); margin-left: 6px; }
+.plan-opt-desc { font-size: 14.5px; line-height: 1.55; color: var(--mid); }
+
+/* the rule: we audit, the client's team fixes */
+.au-rule {
+  max-width: 940px; margin: clamp(56px, 7vw, 92px) auto 0;
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(26px, 4vw, 56px); align-items: center;
+  padding: clamp(26px, 3.4vw, 44px);
+  background: var(--sunken); border-radius: 20px;
+}
+.au-rule-body { font-size: 15.5px; line-height: 1.65; color: var(--mid); margin-top: 14px; }
+.au-rule-list { margin: 0; gap: 12px; }
+.au-rule-list li { font-size: 14.5px; }
+
+/* questions: native disclosure, so it opens without script */
+.faq { max-width: 940px; margin: clamp(56px, 7vw, 92px) auto 0; }
+.faq .sec-title { margin-bottom: clamp(18px, 2.4vw, 28px); }
+.faq-list { border-top: 1px solid var(--hair); }
+.faq-item { border-bottom: 1px solid var(--hair); }
+.faq-item summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 18px;
+  padding: 18px 2px;
+  font-family: var(--f-display); font-weight: 700; font-size: clamp(16px, 1.8vw, 18px);
+  color: var(--ink);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: ""; flex-shrink: 0; width: 9px; height: 9px;
+  border-right: 1.8px solid var(--accent); border-bottom: 1.8px solid var(--accent);
+  transform: rotate(45deg) translateY(-3px); transition: transform 0.2s ease;
+}
+.faq-item[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.faq-item p { font-size: 15.5px; line-height: 1.65; color: var(--mid); padding: 0 2px 20px; max-width: 70ch; }
+
+@media (max-width: 960px) {
+  .au-how { grid-template-columns: 1fr; }
+  .finding { position: static; }
+  .au-rule { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .au-band { grid-template-columns: 1fr; }
+  .au-band-act .btn { flex: 1; justify-content: center; }
+  .plans { grid-template-columns: 1fr; }
+  .plan-opt { grid-template-columns: 1fr; }
+  .finding-row { grid-template-columns: 1fr; gap: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-item summary::after { transition: none; }
+}

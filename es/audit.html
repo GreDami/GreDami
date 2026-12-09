@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es" data-ga="G-HCXQ2KD3SZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auditoría web — seguridad, velocidad, SEO y diseño | GreDami</title>
+  <script>
+    (function () {
+      if (location.protocol.indexOf('http') !== 0) return;
+      var p = location.pathname, ref = document.referrer, to = null;
+      if (!to) {
+        if (p.slice(-11) === '/index.html') to = p.slice(0, -10);
+        else if (p.slice(-5) === '.html') to = p.slice(0, -5);
+      }
+      if (!to) return;
+      var root = document.documentElement;
+      root.style.visibility = 'hidden';
+      setTimeout(function () { root.style.visibility = ''; }, 3000);
+      root.removeAttribute('data-ga');
+      if (ref) { try { sessionStorage.setItem('gd-ref', ref); } catch (e) {} }
+      var m = document.createElement('meta');
+      m.name = 'referrer'; m.content = 'no-referrer';
+      document.head.appendChild(m);
+      location.replace(to + location.search + location.hash);
+    })();
+  </script>
+
+  <link rel="icon" href="../favicon.ico?v=08ef1eb4" sizes="32x32">
+  <link rel="icon" type="image/png" href="../favicon.png?v=cfb9ccbd" sizes="192x192">
+  <link rel="mask-icon" href="../favicon.svg?v=18b6ed3a" color="#36187C">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=7787b289">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="theme-color" content="#FAFAFB">
+
+  <meta name="description" content="Una auditoría independiente de tu web: seguridad y privacidad, velocidad, búsqueda y visibilidad en la IA, diseño y accesibilidad. Un informe claro con prioridades, sin acceso a tus sistemas. Desde 190 €" />
+  <meta name="author" content="GreDami" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://gredami.com/es/audit" />
+  <link rel="alternate" hreflang="en" href="https://gredami.com/audit" />
+  <link rel="alternate" hreflang="fr" href="https://gredami.com/fr/audit" />
+  <link rel="alternate" hreflang="ru" href="https://gredami.com/ru/audit" />
+  <link rel="alternate" hreflang="es" href="https://gredami.com/es/audit" />
+  <link rel="alternate" hreflang="x-default" href="https://gredami.com/audit" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gredami.com/es/audit" />
+  <meta property="og:site_name" content="GreDami" />
+  <meta property="og:title" content="Auditoría web — seguridad, velocidad, SEO y diseño | GreDami" />
+  <meta property="og:description" content="Una auditoría independiente de tu web: seguridad y privacidad, velocidad, búsqueda y visibilidad en la IA, diseño y accesibilidad. Un informe claro con prioridades, sin acceso a tus sistemas. Desde 190 €" />
+  <meta property="og:image" content="https://gredami.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Auditoría web — seguridad, velocidad, SEO y diseño | GreDami" />
+  <meta name="twitter:description" content="Una auditoría independiente de tu web: seguridad y privacidad, velocidad, búsqueda y visibilidad en la IA, diseño y accesibilidad. Un informe claro con prioridades, sin acceso a tus sistemas. Desde 190 €" />
+  <meta name="twitter:image" content="https://gredami.com/og-image.png" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Auditoría web",
+  "serviceType": "Auditoría web",
+  "url": "https://gredami.com/es/audit",
+  "description": "Una auditoría independiente de tu web: seguridad y privacidad, velocidad, búsqueda y visibilidad en la IA, diseño y accesibilidad. Un informe claro con prioridades, sin acceso a tus sistemas. Desde 190 €",
+  "areaServed": "FR",
+  "availableLanguage": [
+    "en",
+    "fr",
+    "ru",
+    "es"
+  ],
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "GreDami",
+    "url": "https://gredami.com/es/",
+    "email": "contact@gredami.com"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Audit Essentiel",
+      "price": "190",
+      "priceCurrency": "EUR",
+      "url": "https://gredami.com/es/audit#prices"
+    },
+    {
+      "@type": "Offer",
+      "name": "Audit Complet",
+      "price": "450",
+      "priceCurrency": "EUR",
+      "url": "https://gredami.com/es/audit#prices"
+    },
+    {
+      "@type": "Offer",
+      "name": "Segunda revisión",
+      "price": "90",
+      "priceCurrency": "EUR",
+      "url": "https://gredami.com/es/audit#prices"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Necesitáis acceso a mi web?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Ni contraseña, ni cuenta de administrador, ni código. Solo miramos lo que puede ver cualquier visitante o buscador"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Corregís los problemas que encontráis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, por decisión propia. Corregir exige trabajar dentro de tus sistemas, y tu webmaster o tu agencia los conoce mejor. Cada hallazgo dice exactamente qué cambiar y quién debe hacerlo"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto tarda?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La auditoría Essentiel llega en 5 días laborables y la Complet en 10, contando desde que confirmamos tu pedido"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué webs podéis auditar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cualquier web pública: WordPress, Wix, Webflow, Shopify, Squarespace o desarrollo a medida. Solo webs que posees o gestionas"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿En qué idioma está el informe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En francés, inglés, ruso o español: eliges al hacer el pedido"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Es un certificado de cumplimiento legal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Señalamos los riesgos que vemos, por ejemplo con las cookies o la política de privacidad, y cómo reducirlos. No es asesoría legal, y ninguna auditoría puede garantizar que una web nunca sea atacada"
+      }
+    }
+  ]
+}
+  </script>
+
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.2625b14399.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Ir al contenido</a>
+
+  <nav id="nav">
+    <div class="nav-in">
+      <a href="../es/" class="nav-logo"><span class="nav-mark" aria-hidden="true"></span><span>Gre<em>Dami</em></span></a>
+
+      <ul class="nav-links">
+        <li><a href="../es/">Inicio</a></li>
+        <li><a href="../es/#build">Qué creamos</a></li>
+        <li><a href="../es/services">Servicios</a></li>
+        <li><a href="../es/about">Estudio</a></li>
+      </ul>
+
+      <div class="nav-tools">
+        <a href="../es/start" class="nav-cta">Empezar <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+        <div class="lang" id="lang">
+          <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Cambiar idioma">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            <span>ES</span>
+          </button>
+          <div class="lang-menu" id="langMenu">
+            <a href="../audit" hreflang="en" lang="en">English</a>
+            <a href="../fr/audit" hreflang="fr" lang="fr">Français</a>
+            <a href="../ru/audit" hreflang="ru" lang="ru">Русский</a>
+            <a href="../es/audit" hreflang="es" lang="es" aria-current="true">Español</a>
+          </div>
+        </div>
+
+        <button class="icon-btn burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-spacer"></div>
+
+  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Abrir menú">
+    <div class="drawer-top">
+      <span class="nav-logo"><span class="nav-mark" aria-hidden="true"></span><span>Gre<em>Dami</em></span></span>
+      <button class="icon-btn" id="drawerClose" aria-label="Cerrar menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="../es/">Inicio</a></li>
+      <li><a href="../es/#build">Qué creamos</a></li>
+      <li><a href="../es/services">Servicios</a></li>
+      <li><a href="../es/about">Estudio</a></li>
+    </ul>
+    <a href="../es/start" class="drawer-cta">Empezar</a>
+    <div class="drawer-langs">
+      <a href="../audit" hreflang="en" lang="en">English</a>
+      <a href="../fr/audit" hreflang="fr" lang="fr">Français</a>
+      <a href="../ru/audit" hreflang="ru" lang="ru">Русский</a>
+      <a href="../es/audit" hreflang="es" lang="es" aria-current="true">Español</a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <section class="au-hero">
+      <div class="shell">
+        <div class="page-head">
+          <span class="eyebrow" style="display:block;margin-bottom:16px;">Auditoría web</span>
+          <h1 class="page-title">¿Tu web es segura, rápida y fácil de encontrar?</h1>
+          <p class="sp-sub">Una auditoría independiente, un informe claro, un plan que tu equipo puede seguir</p>
+          <p class="page-sub">Revisamos tu web página por página, en ordenador y en móvil: seguridad y privacidad, velocidad, búsqueda, diseño y accesibilidad. Recibes un informe que dice qué corregir primero, por qué importa y quién debe hacerlo</p>
+          <div class="sp-actions">
+            <a href="../es/start?service=audit" class="btn btn-primary">
+              <span>Pedir una auditoría</span> <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#prices" class="btn btn-ghost">Ver precios</a>
+          </div>
+          <ul class="au-facts">
+            <li>Informe en 5 a 10 días laborables</li>
+            <li>Sin acceso a tus sistemas</li>
+            <li>Precio cerrado, desde 190 €</li>
+          </ul>
+        </div>
+
+        <div class="sec-head" id="checks">
+          <span class="eyebrow">Qué revisamos</span>
+          <h2 class="sec-title">Seis áreas, una mirada atenta</h2>
+          <p class="sec-desc">Cada área se revisa tal como la ven tus visitantes y los buscadores: en páginas reales, en ordenador y en móvil</p>
+        </div>
+        <div class="line-grid">
+          <article class="line">
+            <p class="line-cat">Seguridad</p>
+            <h3>Seguridad y privacidad</h3>
+            <p class="line-desc">Las protecciones que toda web debería tener, y qué hace con los datos de sus visitantes</p>
+            <ul class="line-list">
+              <li>HTTPS y cabeceras de seguridad</li>
+              <li>Cookies y banner de consentimiento</li>
+              <li>Política de privacidad frente a lo que la web carga de verdad</li>
+              <li>Formularios y a dónde van sus datos</li>
+            </ul>
+          </article>
+
+          <article class="line">
+            <p class="line-cat">Velocidad</p>
+            <h3>Velocidad en el móvil</h3>
+            <p class="line-desc">Cuánto espera de verdad un visitante con datos móviles antes de poder usar la página</p>
+            <ul class="line-list">
+              <li>Tiempo de carga en 4G</li>
+              <li>Core Web Vitals</li>
+              <li>Peso de imágenes y vídeo</li>
+              <li>Scripts de terceros</li>
+            </ul>
+          </article>
+
+          <article class="line">
+            <p class="line-cat">Búsqueda</p>
+            <h3>Búsqueda y visibilidad en IA</h3>
+            <p class="line-desc">Si Google y los asistentes de IA entienden quién eres y qué ofreces</p>
+            <ul class="line-list">
+              <li>Títulos, descripciones y encabezados</li>
+              <li>Sitemap, robots y canonical</li>
+              <li>Datos estructurados</li>
+              <li>Enlaces rotos y páginas vacías</li>
+            </ul>
+          </article>
+
+          <article class="line">
+            <p class="line-cat">Diseño</p>
+            <h3>Diseño y usabilidad</h3>
+            <p class="line-desc">Lo que un visitante nuevo entiende en cinco segundos, y lo que le estorba</p>
+            <ul class="line-list">
+              <li>Primera pantalla y botón principal</li>
+              <li>Diseño móvil y menús</li>
+              <li>Formularios y ventanas emergentes</li>
+              <li>Cifras y datos que coinciden</li>
+            </ul>
+          </article>
+
+          <article class="line">
+            <p class="line-cat">Accesibilidad</p>
+            <h3>Accesibilidad</h3>
+            <p class="line-desc">Si todo el mundo puede usar la web, también con un lector de pantalla o con el teclado</p>
+            <ul class="line-list">
+              <li>Descripciones de imágenes (alt)</li>
+              <li>Estructura de encabezados</li>
+              <li>Contraste y tamaño del texto</li>
+              <li>Navegación con teclado</li>
+            </ul>
+          </article>
+
+          <article class="line">
+            <p class="line-cat">Audit Complet</p>
+            <h3>Correo y dominio</h3>
+            <p class="line-desc">Si alguien puede enviar correos haciéndose pasar por ti, y qué deja ver tu dominio</p>
+            <ul class="line-list">
+              <li>SPF, DKIM y DMARC</li>
+              <li>Configuración del dominio y DNS</li>
+              <li>Detalles técnicos a la vista</li>
+              <li>Direcciones e identificadores en el código</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="blueprint">
+      <div class="shell">
+        <div class="au-how">
+          <div>
+            <div class="sec-head">
+              <span class="eyebrow">Cómo funciona</span>
+              <h2 class="sec-title">Tres pasos, sin reuniones</h2>
+              <p class="sec-desc">Todo se hace por correo. No instalas nada y nunca nos das una contraseña</p>
+            </div>
+            <div class="stages">
+          <article class="stage">
+            <p class="stage-n">01</p>
+            <div>
+              <h3>Nos envías la dirección</h3>
+              <p>Desde el formulario, con la auditoría que quieres. Confirmas que la web es tuya o que la gestionas, y te respondemos con la fecha de entrega</p>
+            </div>
+          </article>
+
+          <article class="stage">
+            <p class="stage-n">02</p>
+            <div>
+              <h3>Revisamos la web</h3>
+              <p>Como la ven un visitante y un buscador: página por página, en ordenador y en móvil. Cada hallazgo se comprueba dos veces antes de entrar en el informe</p>
+            </div>
+          </article>
+
+          <article class="stage">
+            <p class="stage-n">03</p>
+            <div>
+              <h3>Recibes el informe</h3>
+              <p>Una página para la dirección con los riesgos principales y después cada hallazgo en detalle. Listo para reenviar a tu webmaster o a tu agencia</p>
+            </div>
+          </article>
+            </div>
+          </div>
+
+          <figure class="finding">
+            <figcaption class="finding-cap">Un hallazgo, tal como aparece en el informe</figcaption>
+            <div class="finding-card">
+              <div class="finding-head">
+                <span class="finding-sev">Crítico</span>
+                <span class="finding-area">Seguridad y privacidad</span>
+              </div>
+              <p class="finding-title">Las cookies de analítica se instalan antes del consentimiento</p>
+              <dl class="finding-rows">
+              <div class="finding-row">
+                <dt>Lo que vimos</dt>
+                <dd>Google Analytics instala sus cookies en cuanto se abre la página de inicio. No hay banner de consentimiento</dd>
+              </div>
+              <div class="finding-row">
+                <dt>Por qué importa</dt>
+                <dd>En Francia la CNIL puede sancionarlo, y es de lo primero que revisa</dd>
+              </div>
+              <div class="finding-row">
+                <dt>Cómo corregirlo</dt>
+                <dd>Añadir un banner de consentimiento, activar Google Consent Mode y citar cada herramienta en la política de privacidad</dd>
+              </div>
+              <div class="finding-row">
+                <dt>Quién lo hace</dt>
+                <dd>Tu webmaster</dd>
+              </div>
+              <div class="finding-row">
+                <dt>Esfuerzo</dt>
+                <dd>Medio día aproximadamente</dd>
+              </div>
+              </dl>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices">
+      <div class="shell">
+        <div class="sec-head au-center">
+          <span class="eyebrow">Precios</span>
+          <h2 class="sec-title">Dos auditorías, un precio cerrado cada una</h2>
+          <p class="sec-desc">Acordado antes de empezar, por web. Sin suscripción y sin sorpresas al final</p>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <div class="plan-top">
+              <h3 class="plan-name">Audit Essentiel</h3>
+            </div>
+            <p class="plan-for">Para una web pequeña o una primera mirada honesta</p>
+            <p class="plan-price">190 €</p>
+            <ul class="line-list plan-list">
+              <li>Hasta 20 páginas</li>
+              <li>Seguridad, velocidad, búsqueda, diseño y accesibilidad</li>
+              <li>Un resumen para la dirección y una lista detallada para el webmaster</li>
+              <li>Qué, por qué, cómo y quién en cada hallazgo</li>
+              <li>Informe en 5 días laborables</li>
+            </ul>
+            <a href="../es/start?service=audit" class="btn btn-ghost"><span>Pedir esta auditoría</span> <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+          <article class="plan plan-featured">
+            <div class="plan-top">
+              <h3 class="plan-name">Audit Complet</h3>
+              <span class="plan-badge">La más completa</span>
+            </div>
+            <p class="plan-for">Para una web que sostiene el negocio</p>
+            <p class="plan-price">450 €</p>
+            <ul class="line-list plan-list">
+              <li>Toda la web, en todos sus idiomas</li>
+              <li>Formularios probados en iPhone y Android</li>
+              <li>Protección del correo y del dominio (SPF, DKIM, DMARC)</li>
+              <li>Visibilidad en asistentes de IA</li>
+              <li>Una segunda revisión tras tus correcciones, incluida</li>
+              <li>14 días de preguntas por correo</li>
+              <li>Informe en 10 días laborables</li>
+            </ul>
+            <a href="../es/start?service=audit" class="btn btn-primary"><span>Pedir esta auditoría</span> <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+        </div>
+        <div class="plan-opt">
+          <p class="plan-opt-name">Segunda revisión <b>90 €</b></p>
+          <p class="plan-opt-desc">Para la auditoría Essentiel: cuando tu equipo haya hecho las correcciones, repasamos cada hallazgo y marcamos lo que está resuelto</p>
+        </div>
+
+        <div class="au-rule">
+          <div>
+            <span class="eyebrow" style="display:block;margin-bottom:14px;">Nuestra regla</span>
+            <h2 class="sec-title">Nosotros auditamos, tu equipo corrige</h2>
+            <p class="au-rule-body">Corregir una web es trabajar dentro de sus sistemas: el hosting, las DNS, el servidor de correo, el CMS. Tu webmaster o tu agencia los conoce, y alguien de fuera con una contraseña temporal es un riesgo. Por eso hacemos una sola cosa, con cuidado: una mirada independiente y un informe lo bastante preciso para actuar</p>
+          </div>
+          <ul class="line-list au-rule-list">
+            <li>Sin contraseñas ni accesos</li>
+            <li>Solo comprobaciones no intrusivas: vemos lo que ve cualquier visitante</li>
+            <li>Solo webs que posees o gestionas: lo confirmas al hacer el pedido</li>
+            <li>Una lista de riesgos y correcciones, no asesoría legal ni garantía de seguridad</li>
+          </ul>
+        </div>
+
+        <div class="faq">
+          <h2 class="sec-title">Preguntas antes de pedir</h2>
+          <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Necesitáis acceso a mi web?</summary>
+            <p>No. Ni contraseña, ni cuenta de administrador, ni código. Solo miramos lo que puede ver cualquier visitante o buscador</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Corregís los problemas que encontráis?</summary>
+            <p>No, por decisión propia. Corregir exige trabajar dentro de tus sistemas, y tu webmaster o tu agencia los conoce mejor. Cada hallazgo dice exactamente qué cambiar y quién debe hacerlo</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cuánto tarda?</summary>
+            <p>La auditoría Essentiel llega en 5 días laborables y la Complet en 10, contando desde que confirmamos tu pedido</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué webs podéis auditar?</summary>
+            <p>Cualquier web pública: WordPress, Wix, Webflow, Shopify, Squarespace o desarrollo a medida. Solo webs que posees o gestionas</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿En qué idioma está el informe?</summary>
+            <p>En francés, inglés, ruso o español: eliges al hacer el pedido</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Es un certificado de cumplimiento legal?</summary>
+            <p>No. Señalamos los riesgos que vemos, por ejemplo con las cookies o la política de privacidad, y cómo reducirlos. No es asesoría legal, y ninguna auditoría puede garantizar que una web nunca sea atacada</p>
+          </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="shell">
+        <div class="final-cta">
+          <h2 class="final-title">¿Quieres saber cómo está tu web?</h2>
+          <p class="final-sub">Envía la dirección, te respondemos con una fecha</p>
+          <p class="final-body">Cuéntanos qué web y qué auditoría quieres. Confirmamos el precio y la fecha de entrega antes de empezar</p>
+          <div class="final-actions">
+            <a href="../es/start?service=audit" class="btn btn-primary">
+              <span>Pedir una auditoría</span> <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#prices" class="btn btn-ghost">Ver precios</a>
+          </div>
+          <p class="final-note">Respondemos por correo, normalmente en uno o dos días</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-in">
+      <div>
+        <span class="footer-logo"><span class="nav-mark" aria-hidden="true"></span><span>Gre<em>Dami</em></span></span>
+        <p class="footer-tagline">Un estudio independiente que crea sitios, apps y productos SaaS para hacer crecer un negocio</p>
+        <div class="footer-social">
+          <a href="https://www.youtube.com/@GreDami" aria-label="GreDami · YouTube" target="_blank" rel="noopener"><svg width="17" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://www.instagram.com/gredami/" aria-label="GreDami · Instagram" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col footer-prods">
+        <p class="footer-col-lbl">Productos</p>
+        <a href="https://gobag.gredami.com/es/"><span class="pic pic-gobag footer-prod-ic" aria-hidden="true"></span><span>GoBag+</span></a>
+        <a href="https://cabistock.com/" hreflang="fr"><span class="pic pic-cabi footer-prod-ic" aria-hidden="true"></span><span>CabiStock</span> <span class="lang-note">en francés</span></a>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-lbl">Servicios</p>
+        <a href="../es/services">Sitios web</a>
+        <a href="../es/services">iOS y macOS</a>
+        <a href="../es/services">Plataformas SaaS</a>
+        <a href="../es/services">Diseño de producto</a>
+        <a href="../es/services">Crecimiento y visibilidad</a>
+        <a href="../es/audit">Auditoría web</a>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-lbl">Estudio</p>
+        <a href="../es/about">Estudio</a>
+        <a href="../es/methodology">Proceso</a>
+        <a href="../es/start">Empezar un proyecto</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 GreDami. Todos los derechos reservados</span>
+      <div class="footer-legal">
+        <a href="../es/privacy">Privacidad</a>
+        <a href="../es/legal">Aviso legal</a>
+        <button type="button" data-consent-reopen>Elección de cookies</button>
+      </div>
+      <span class="footer-tag">Herramientas cotidianas, creadas para crecer</span>
+    </div>
+  </footer>
+
+  <button id="back-top" aria-label="Volver arriba">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 12.5V4M3.5 8.5 8 4l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div class="consent" id="consent" role="region"
+       aria-label="Cookies" hidden>
+    <p class="consent-body">Este sitio utiliza cookies. <a href="../es/privacy">Privacidad</a></p>
+    <div class="consent-actions">
+      <button type="button" class="consent-accept" id="consentAccept">Permitir</button>
+      <button type="button" class="consent-decline" id="consentDecline">No, gracias</button>
+    </div>
+  </div>
+
+  <script>
+(function () {
+  'use strict';
+  document.documentElement.classList.add('js');
+
+  /* ── mobile drawer ── */
+  var drawer = document.getElementById('drawer');
+  var burger = document.getElementById('burger');
+  var drawerClose = document.getElementById('drawerClose');
+  var lastFocus = null;
+
+  function openDrawer() {
+    lastFocus = document.activeElement;
+    drawer.classList.add('open');
+    document.body.classList.add('nav-open');
+    burger.setAttribute('aria-expanded', 'true');
+    drawerClose.focus();
+  }
+  function closeDrawer() {
+    if (!drawer || !drawer.classList.contains('open')) return;
+    drawer.classList.remove('open');
+    document.body.classList.remove('nav-open');
+    burger.setAttribute('aria-expanded', 'false');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  if (burger) burger.addEventListener('click', openDrawer);
+  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+  if (drawer) {
+    drawer.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', closeDrawer);
+    });
+    drawer.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var items = drawer.querySelectorAll('a[href], button:not([disabled])');
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
+  /* ── language dropdown ── */
+  var lang = document.getElementById('lang');
+  var langBtn = document.getElementById('langBtn');
+  function closeLang() {
+    if (!lang) return;
+    lang.classList.remove('open');
+    langBtn.setAttribute('aria-expanded', 'false');
+  }
+  if (langBtn) {
+    langBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = lang.classList.toggle('open');
+      langBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function (e) {
+      if (lang && !lang.contains(e.target)) closeLang();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeDrawer(); closeLang(); }
+  });
+
+  /* a language picked here is remembered, and outranks the system's when an
+     English page sends a newcomer on to their own (build.py) */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('#langMenu a[hreflang], .drawer-langs a[hreflang]') : null;
+    if (!a) return;
+    try { localStorage.setItem('gredami-lang', a.getAttribute('hreflang')); } catch (err) { /* private mode */ }
+  });
+
+  /* ── scroll state ── */
+  var nav = document.getElementById('nav');
+  var backTop = document.getElementById('back-top');
+  var docEl = document.documentElement;
+  var ticking = false;
+
+  /* Each in-page nav link paired with the section it points at. Resolved once:
+     the scroll handler used to run a querySelector per link per frame. */
+  var navAnchors = [];
+  Array.prototype.forEach.call(
+    document.querySelectorAll('.nav-links a[href^="#"]'), function (a) {
+      var sec = document.querySelector(a.getAttribute('href'));
+      if (sec) navAnchors.push({ a: a, sec: sec, top: 0 });
+    });
+
+  /* Reading offsetTop or scrollHeight forces the browser to lay the page out.
+     Neither changes while the page merely scrolls, so both are taken here and
+     not in the frame. */
+  var run = 0;
+  function measure() {
+    run = docEl.scrollHeight - window.innerHeight;
+    navAnchors.forEach(function (n) { n.top = n.sec.offsetTop; });
+  }
+
+  function onScroll() {
+    var y = window.scrollY;
+    if (nav) nav.classList.toggle('scrolled', y > 8);
+    /* how far down the page we are, 0 to 1 — the nav's bottom edge is scaled
+       by this, so the bar doubles as the progress indicator */
+    docEl.style.setProperty('--scroll', run > 0 ? (y / run).toFixed(4) : '0');
+    if (backTop) backTop.classList.toggle('visible', y > 600);
+    var current = null;
+    navAnchors.forEach(function (n) { if (y >= n.top - 140) current = n; });
+    navAnchors.forEach(function (n) { n.a.classList.toggle('active', n === current); });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  /* The page grows as the fonts land and images settle, so the measurement is
+     taken again on resize and once the load is done. */
+  window.addEventListener('resize', function () { measure(); onScroll(); });
+  window.addEventListener('load', function () { measure(); onScroll(); });
+  measure();
+  onScroll();
+  if (backTop) backTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── the hero film ──
+     The video has no src until here, so it costs nothing where it is not
+     wanted: reduced motion and Save-Data keep the still. It is shown only once
+     it is really playing, and it stops while the hero is off screen. */
+  var film = document.querySelector('.hero-film');
+  var saving = navigator.connection && navigator.connection.saveData;
+  if (film && !reduced && !saving) {
+    film.addEventListener('playing', function () { film.classList.add('on'); });
+    film.muted = true;
+    var filmReady = false, filmSeen = !('IntersectionObserver' in window);
+    var playFilm = function () {
+      if (!filmReady || !filmSeen) return;
+      var p = film.play(); if (p && p.catch) p.catch(function () {});
+    };
+    if (!filmSeen) {
+      new IntersectionObserver(function (entries) {
+        filmSeen = entries[0].isIntersecting;
+        if (filmSeen) playFilm(); else film.pause();
+      }, { threshold: 0.05 }).observe(film);
+    }
+    /* The file is fetched whole and handed to the player as a blob. The host
+       answers a Range request with the entire file, and Safari will not play
+       a video from a server that does that; from a blob it needs nothing of
+       the server. It is asked for after the page has loaded, and a narrow
+       screen, which only shows the middle of the frame, gets the smaller cut
+       (hero-phone.mp4, about 9 MB against 15). */
+    var fetchFilm = function () {
+      if (!window.fetch || !window.URL || !URL.createObjectURL) return;
+      var narrow = window.matchMedia('(max-width: 1040px)').matches;
+      var url = film.getAttribute(narrow ? 'data-src-phone' : 'data-src');
+      fetch(url).then(function (r) {
+        if (!r.ok) throw new Error('film');
+        return r.blob();
+      }).then(function (b) {
+        film.src = URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }));
+        filmReady = true;
+        playFilm();
+      }).catch(function () {});
+    };
+    if (document.readyState === 'complete') fetchFilm();
+    else window.addEventListener('load', fetchFilm);
+  }
+
+  /* ── pointer spotlight on the tiled cards ──
+     The pool of colour under the cursor is a CSS gradient centred on --mx/--my;
+     all this does is keep those two numbers current. One listener per grid,
+     coalesced into a frame, and only where there is a real pointer to follow. */
+  if (!reduced && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.line-grid').forEach(function (grid) {
+      var frame = null;
+      grid.addEventListener('pointermove', function (e) {
+        if (frame) return;
+        var card = e.target.closest ? e.target.closest('.line') : null;
+        if (!card) return;
+        var x = e.clientX, y = e.clientY;
+        frame = requestAnimationFrame(function () {
+          frame = null;
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', ((x - r.left) / r.width * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', ((y - r.top) / r.height * 100).toFixed(1) + '%');
+        });
+      }, { passive: true });
+    });
+  }
+
+  /* ── the build panels turn toward the pointer ──
+     A panel tips away from wherever the pointer is on it: across the panel
+     turns it about its vertical axis, down the panel about its horizontal
+     one. Both are folded into the single axis-and-angle the CSS `rotate`
+     property takes — at these angles the difference between that and two
+     stacked rotations is not visible, and one property is one thing to
+     transition. The turn is offered only where there is a pointer to
+     follow and motion is welcome — a touch screen gets nothing. The
+     capability wall is the same panel in another row, so it turns too. */
+  var panels = document.querySelectorAll('.build, .svc');
+  var canTurn = !reduced && window.matchMedia('(hover: hover)').matches;
+
+  panels.forEach(function (card) {
+    var frame = null;
+
+    if (canTurn) {
+      card.addEventListener('pointermove', function (e) {
+        if (frame) return;
+        var x = e.clientX, y = e.clientY;
+        frame = requestAnimationFrame(function () {
+          frame = null;
+          var r = card.getBoundingClientRect();
+          var ax = -((y - r.top) / r.height - 0.5) * 3;    /* rotation about x */
+          var ay = ((x - r.left) / r.width - 0.5) * 4.5;  /* rotation about y */
+          var ang = Math.sqrt(ax * ax + ay * ay);
+          if (ang < 0.01) return;
+          card.style.setProperty('--ax', ax.toFixed(3));
+          card.style.setProperty('--ay', ay.toFixed(3));
+          card.style.setProperty('--ang', ang.toFixed(2) + 'deg');
+        });
+      }, { passive: true });
+
+      /* it settles back flat rather than snapping from wherever it was */
+      card.addEventListener('pointerleave', function () {
+        if (frame) { cancelAnimationFrame(frame); frame = null; }
+        card.style.setProperty('--ang', '0deg');
+      }, { passive: true });
+    }
+
+  });
+
+  /* ── analytics, and the consent it waits for ──
+     Nothing is loaded from Google until someone says yes: no tag, no cookie,
+     no request carrying an IP address. The answer is kept per browser, the
+     banner is only built for a visitor who has not given one, and the footer
+     link reopens it so a yes can be taken back. */
+  var CONSENT_KEY = 'gd-consent';
+  var GA_ID = document.documentElement.getAttribute('data-ga');
+
+  /* A page that sent the visitor on here before it was drawn (build.py) left
+     behind the referrer it was reached from: that is where this visit came
+     from, not the page that did the sending. The page doing the sending has
+     no id by now, so it never takes what it left for the next one. */
+  var arrivedFrom = null;
+  if (GA_ID) {
+    try {
+      arrivedFrom = sessionStorage.getItem('gd-ref');
+      sessionStorage.removeItem('gd-ref');
+    } catch (err) { /* private mode */ }
+  }
+
+  function remember(value) {
+    try { localStorage.setItem(CONSENT_KEY, value); } catch (err) { /* private mode */ }
+  }
+  function recall() {
+    try { return localStorage.getItem(CONSENT_KEY); } catch (err) { return null; }
+  }
+
+  var loaded = false;
+  function loadAnalytics() {
+    if (loaded || !GA_ID) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    var config = { anonymize_ip: true };
+    if (arrivedFrom) config.page_referrer = arrivedFrom;
+    gtag('config', GA_ID, config);
+  }
+
+  var banner = document.getElementById('consent');
+  var reopener = null;
+
+  /* Focus moves only when the notice was asked for. On first load it appears
+     without taking the caret: it is a region, not a modal, and a page that
+     grabs focus as it opens is a page a keyboard has to climb back out of. */
+  function showBanner(from) {
+    if (!banner) return;
+    reopener = from || null;
+    banner.hidden = false;
+    if (from) document.getElementById('consentAccept').focus();
+  }
+  function answer(value) {
+    remember(value);
+    if (banner) banner.hidden = true;
+    if (value === 'granted') loadAnalytics();
+    /* hand the caret back to whatever opened this, rather than to the top */
+    if (reopener && reopener.focus) reopener.focus();
+    reopener = null;
+  }
+
+  if (banner) {
+    document.getElementById('consentAccept')
+      .addEventListener('click', function () { answer('granted'); });
+    document.getElementById('consentDecline')
+      .addEventListener('click', function () { answer('denied'); });
+  }
+  Array.prototype.forEach.call(
+    document.querySelectorAll('[data-consent-reopen]'), function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); showBanner(b); });
+    });
+
+  var answered = recall();
+  if (answered === 'granted') loadAnalytics();
+  else if (answered !== 'denied') showBanner();
+})();
+
+  </script>
+</body>
+</html>

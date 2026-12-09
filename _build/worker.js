@@ -30,12 +30,12 @@ const ORIGINS = [
   'https://cabistock.gredami.workers.dev',
 ];
 
-/* The values the forms send. The first six are the options on gredami.com,
+/* The values the forms send. The first seven are the options on gredami.com,
    deliberately untranslated in build.py so a Spanish and a Russian enquiry
    arrive under the same name. `cabistock` is sent by the CabiStock form, which
    has no service picker, so its messages are recognisable in the subject line.
    Anything else means the payload was not built by one of our forms. */
-const SERVICES = ['web', 'app', 'saas', 'design', 'growth', 'unsure', 'cabistock'];
+const SERVICES = ['web', 'app', 'saas', 'design', 'growth', 'audit', 'unsure', 'cabistock'];
 const LANGS = ['en', 'fr', 'ru', 'es'];
 
 const MAX = { name: 120, email: 200, company: 160, phone: 60, details: 8000 };

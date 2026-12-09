@@ -140,6 +140,10 @@ METHOD = "methodology.html"
 ABOUT = "about.html"
 PRIVACY = "privacy.html"
 LEGAL = "legal.html"
+# The website audit: sold on its own, to people who already have a site, so it
+# gets a page of its own and a band on the home and services pages pointing at
+# it rather than a place in the menu.
+AUDIT = "audit.html"
 # The work is not one shelf but three, because websites, apps and SaaS are
 # three different things to commission: each kind gets its own page, reached
 # from the card on the home page that offers to build that kind of thing.
@@ -566,6 +570,7 @@ def footer(lang, t, extra_js=""):
         <a href="{svc}">{e(t["sp.4.name"])}</a>
         <a href="{svc}">{e(t["sp.1.name"])}</a>
         <a href="{svc}">{e(t["sp.5.name"])}</a>
+        <a href="{href(lang, lang, AUDIT)}">{e(t["au.label"])}</a>
       </div>
 
       <div class="footer-col">
@@ -1008,6 +1013,8 @@ def services_page(lang):
         <div class="line-grid">
 {svc_cards.rstrip()}
         </div>
+
+{audit_band(lang, t)}
       </div>
     </section>
 
@@ -1161,6 +1168,8 @@ def home(lang):
         <div class="build-grid">
 {build_cards.rstrip()}
         </div>
+
+{audit_band(lang, t)}
       </div>
     </section>
 
@@ -1293,6 +1302,247 @@ def method_page(lang):
                     ("proc.label", "proc.title", "proc.desc",
                      "proc.meta.title", "proc.meta.desc"),
                     inner, SERVICES, "cta.allServices")
+
+
+# ── website audit ───────────────────────────────────────────────────────
+# Sold to people who already have a site, which is everyone the three "what we
+# build" cards are not talking to. The band is the door from the home and
+# services pages; the page behind it says what is checked, shows one finding
+# the way the report sets it, then the prices and the rule that we audit and
+# the client's own team fixes.
+def order_href(lang):
+    """The contact form with the audit already chosen (contact.js reads it)."""
+    return href(lang, lang, CONTACT) + "?service=audit"
+
+
+def audit_band(lang, t):
+    return f"""        <aside class="au-band" aria-labelledby="au-band-{lang}">
+          <div class="au-band-copy">
+            <span class="eyebrow">{e(t["aub.label"])}</span>
+            <h2 class="au-band-title" id="au-band-{lang}">{e(t["aub.title"])}</h2>
+            <p>{e(t["aub.body"])}</p>
+          </div>
+          <div class="au-band-act">
+            <a href="{href(lang, lang, AUDIT)}" class="btn btn-primary"><span>{e(t["aub.cta"])}</span> {ARROW}</a>
+          </div>
+        </aside>"""
+
+
+def ticks(items, indent):
+    return "\n".join(indent + "<li>" + e(i) + "</li>" for i in items)
+
+
+def audit_page(lang):
+    t = T[lang]
+    order = order_href(lang)
+
+    ld_service = {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": t["au.label"],
+        "serviceType": t["au.label"],
+        "url": url(lang, AUDIT),
+        "description": t["au.meta.desc"],
+        "areaServed": "FR",
+        "availableLanguage": LANGS,
+        "provider": {"@type": "ProfessionalService", "name": "GreDami",
+                     "url": url(lang, ""), "email": EMAIL},
+        "offers": [
+            {"@type": "Offer", "name": t["au.p." + k + ".name"],
+             "price": re.sub(r"\D", "", t["au.p." + k + ".price"]),
+             "priceCurrency": "EUR", "url": url(lang, AUDIT) + "#prices"}
+            for k in ["ess", "full", "opt"]],
+    }
+    ld_faq = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": f["q"],
+                        "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+                       for f in t["au.faq"]],
+    }
+
+    facts = "\n".join('            <li>' + e(f) + "</li>" for f in t["au.facts"])
+
+    checks = ""
+    for n in ["1", "2", "3", "4", "5", "6"]:
+        k = "au.chk." + n + "."
+        checks += f"""          <article class="line">
+            <p class="line-cat">{e(t[k + "cat"])}</p>
+            <h3>{e(t[k + "name"])}</h3>
+            <p class="line-desc">{e(t[k + "desc"])}</p>
+            <ul class="line-list">
+{ticks(t[k + "items"], "              ")}
+            </ul>
+          </article>
+
+"""
+
+    steps = ""
+    for n in ["1", "2", "3"]:
+        steps += f"""          <article class="stage">
+            <p class="stage-n">0{n}</p>
+            <div>
+              <h3>{e(t["au.how." + n + ".title"])}</h3>
+              <p>{e(t["au.how." + n + ".desc"])}</p>
+            </div>
+          </article>
+
+"""
+
+    rows = "\n".join(
+        f"""              <div class="finding-row">
+                <dt>{e(t["au.ex." + k + ".l"])}</dt>
+                <dd>{e(t["au.ex." + k])}</dd>
+              </div>""" for k in ["what", "why", "fix", "who", "eff"])
+
+    def plan(k, featured=False):
+        p = "au.p." + k + "."
+        badge = (f'\n              <span class="plan-badge">{e(t[p + "badge"])}</span>'
+                 if featured else "")
+        cls = "plan plan-featured" if featured else "plan"
+        btn = "btn btn-primary" if featured else "btn btn-ghost"
+        return f"""          <article class="{cls}">
+            <div class="plan-top">
+              <h3 class="plan-name">{e(t[p + "name"])}</h3>{badge}
+            </div>
+            <p class="plan-for">{e(t[p + "for"])}</p>
+            <p class="plan-price">{e(t[p + "price"])}</p>
+            <ul class="line-list plan-list">
+{ticks(t[p + "items"], "              ")}
+            </ul>
+            <a href="{order}" class="{btn}"><span>{e(t["au.p.choose"])}</span> {ARROW}</a>
+          </article>"""
+
+    faq = "\n".join(
+        f"""          <details class="faq-item">
+            <summary>{e(f["q"])}</summary>
+            <p>{e(f["a"])}</p>
+          </details>""" for f in t["au.faq"])
+
+    body = f"""
+  <main id="main">
+
+    <section class="au-hero">
+      <div class="shell">
+        <div class="page-head">
+          <span class="eyebrow" style="display:block;margin-bottom:16px;">{e(t["au.label"])}</span>
+          <h1 class="page-title">{e(t["au.title"])}</h1>
+          <p class="sp-sub">{e(t["au.sub"])}</p>
+          <p class="page-sub">{e(t["au.desc"])}</p>
+          <div class="sp-actions">
+            <a href="{order}" class="btn btn-primary">
+              <span>{e(t["au.cta"])}</span> {ARROW}
+            </a>
+            <a href="#prices" class="btn btn-ghost">{e(t["au.cta2"])}</a>
+          </div>
+          <ul class="au-facts">
+{facts}
+          </ul>
+        </div>
+
+        <div class="sec-head" id="checks">
+          <span class="eyebrow">{e(t["au.chk.label"])}</span>
+          <h2 class="sec-title">{e(t["au.chk.title"])}</h2>
+          <p class="sec-desc">{e(t["au.chk.desc"])}</p>
+        </div>
+        <div class="line-grid">
+{checks.rstrip()}
+        </div>
+      </div>
+    </section>
+
+    <section id="blueprint">
+      <div class="shell">
+        <div class="au-how">
+          <div>
+            <div class="sec-head">
+              <span class="eyebrow">{e(t["au.how.label"])}</span>
+              <h2 class="sec-title">{e(t["au.how.title"])}</h2>
+              <p class="sec-desc">{e(t["au.how.desc"])}</p>
+            </div>
+            <div class="stages">
+{steps.rstrip()}
+            </div>
+          </div>
+
+          <figure class="finding">
+            <figcaption class="finding-cap">{e(t["au.ex.label"])}</figcaption>
+            <div class="finding-card">
+              <div class="finding-head">
+                <span class="finding-sev">{e(t["au.ex.sev"])}</span>
+                <span class="finding-area">{e(t["au.ex.area"])}</span>
+              </div>
+              <p class="finding-title">{e(t["au.ex.title"])}</p>
+              <dl class="finding-rows">
+{rows}
+              </dl>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices">
+      <div class="shell">
+        <div class="sec-head au-center">
+          <span class="eyebrow">{e(t["au.price.label"])}</span>
+          <h2 class="sec-title">{e(t["au.price.title"])}</h2>
+          <p class="sec-desc">{e(t["au.price.desc"])}</p>
+        </div>
+        <div class="plans">
+{plan("ess")}
+{plan("full", featured=True)}
+        </div>
+        <div class="plan-opt">
+          <p class="plan-opt-name">{e(t["au.p.opt.name"])} <b>{e(t["au.p.opt.price"])}</b></p>
+          <p class="plan-opt-desc">{e(t["au.p.opt.desc"])}</p>
+        </div>
+
+        <div class="au-rule">
+          <div>
+            <span class="eyebrow" style="display:block;margin-bottom:14px;">{e(t["au.rule.label"])}</span>
+            <h2 class="sec-title">{e(t["au.rule.title"])}</h2>
+            <p class="au-rule-body">{e(t["au.rule.body"])}</p>
+          </div>
+          <ul class="line-list au-rule-list">
+{ticks(t["au.rule.items"], "            ")}
+          </ul>
+        </div>
+
+        <div class="faq">
+          <h2 class="sec-title">{e(t["au.faq.title"])}</h2>
+          <div class="faq-list">
+{faq}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="shell">
+        <div class="final-cta">
+          <h2 class="final-title">{e(t["au.final.title"])}</h2>
+          <p class="final-sub">{e(t["au.final.sub"])}</p>
+          <p class="final-body">{e(t["au.final.body"])}</p>
+          <div class="final-actions">
+            <a href="{order}" class="btn btn-primary">
+              <span>{e(t["au.cta"])}</span> {ARROW}
+            </a>
+            <a href="#prices" class="btn btn-ghost">{e(t["au.cta2"])}</a>
+          </div>
+          <p class="final-note">{e(t["contact.note"])}</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+"""
+    extra = ''.join('\n  <script type="application/ld+json">\n'
+                    + json.dumps(d, ensure_ascii=False, indent=2) + "\n  </script>\n"
+                    for d in (ld_service, ld_faq))
+    return (head(lang, AUDIT, t["au.meta.title"], t["au.meta.desc"], extra)
+            + nav(lang, AUDIT, t) + body + footer(lang, t))
 
 
 # ── about page ──────────────────────────────────────────────────────────
@@ -1445,6 +1695,8 @@ def not_found():
                            "plateforme"],
         METHOD: ["process", "method", "methode", "howwework", "approach",
                  "metodologia", "protsess"],
+        AUDIT: ["audit", "audits", "siteaudit", "websiteaudit", "review",
+                "check", "seoaudit", "securityaudit", "auditoria", "auditweb"],
         ABOUT: ["about", "team", "studio", "whoweare", "company", "aboutus",
                 "apropos", "sobrenosotros", "equipo", "equipe", "onas", "kompaniya"],
         CONTACT: ["contact", "contacts", "kontakt", "kontakty", "contacto",
@@ -1466,7 +1718,8 @@ def not_found():
                           (CAT_PAGE["sites"], "cat.sites.label"),
                           (CAT_PAGE["apps"], "cat.apps.label"),
                           (CAT_PAGE["saas"], "cat.saas.label"),
-                          (METHOD, "nav.process"), (ABOUT, "nav.about"),
+                          (METHOD, "nav.process"), (AUDIT, "au.label"),
+                          (ABOUT, "nav.about"),
                           (CONTACT, "cta.start"), (PRIVACY, "footer.privacy"),
                           (LEGAL, "footer.legal")]:
             index.append({"p": href(lang, l, page), "l": tl[key], "g": l,
@@ -1548,7 +1801,7 @@ def contact(lang):
     # version of the site the enquiry came from, and could not be grouped.
     options = "\n".join(
         '            <option value="' + k + '">' + e(t["c.o." + k]) + "</option>"
-        for k in ["web", "app", "saas", "design", "growth", "unsure"])
+        for k in ["web", "app", "saas", "design", "growth", "audit", "unsure"])
 
     mic_langs = "\n".join(
         '              <button type="button" class="mic-lang-btn" data-lang="' + l + '">'
@@ -1801,7 +2054,8 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         pages = [("index.html", home(lang)), (SERVICES, services_page(lang))]
         pages += [(CAT_PAGE[k], cat_page(lang, k)) for k in CATS]
-        pages += [(METHOD, method_page(lang)), (ABOUT, about_page(lang)),
+        pages += [(METHOD, method_page(lang)), (AUDIT, audit_page(lang)),
+                  (ABOUT, about_page(lang)),
                   (CONTACT, contact(lang)),
                   (PRIVACY, legal_page(lang, "priv")),
                   (LEGAL, legal_page(lang, "legal"))]
@@ -1815,7 +2069,7 @@ def main():
     # Every page but the legal notice, which is noindex (see legal_page).
     rows = []
     for page in (["", SERVICES] + [CAT_PAGE[k] for k in CATS]
-                 + [METHOD, ABOUT, CONTACT, PRIVACY]):
+                 + [METHOD, AUDIT, ABOUT, CONTACT, PRIVACY]):
         for lang in LANGS:
             # x-default names the version to serve a visitor whose language the
             # site does not speak. The pages have carried it since they were
