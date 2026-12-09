@@ -189,12 +189,12 @@
       color: var(--ink); flex-shrink: 0;
     }
     .nav-mark {
-      width: 20px; height: 44px; flex-shrink: 0;
+      width: 23px; height: 51px; flex-shrink: 0;
       background: var(--ic-mark) center / contain no-repeat;
     }
     @media (max-width: 420px) {
       .nav-logo { gap: 7px; }
-      .nav-mark { width: 17px; height: 38px; }
+      .nav-mark { width: 20px; height: 44px; }
     }
     .nav-logo em {
       font-style: normal; color: var(--accent);

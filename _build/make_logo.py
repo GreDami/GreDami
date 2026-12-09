@@ -21,7 +21,8 @@ the size and brought down, so the script needs Pillow and nothing else.
 
 Files, because the places an icon lands do not agree on what they want:
 
-    mark.webp             the block, alpha kept — the stylesheet's mark
+    mark.webp             the block in bright purple and lilac, alpha kept —
+                          the nav's mark, on the white bar
     mark-light.webp       the same in white and lilac, for the purple footer
     favicon.ico           16/32/48, a purple tile with the mark flat and
                           heavier: under 40 pixels the side faces are noise
@@ -55,6 +56,11 @@ PURPLE = ("#4A27A6", "#2E1470", "#1F0D52", "#12062F", "#8A6BF0")
 INK = ("#403C4E", "#1D1A26", "#0F0D16", "#000000", "#7C7890")
 WHITE = ("#FFFFFF", "#E4E1EE", "#B4AFC6", "#7C7692", "#FFFFFF")
 LILAC = ("#C4B4FF", "#9A82F0", "#6B52CC", "#3E2A92", "#EDE7FF")
+# The nav's pair, on the white bar. Purple and ink read as one dark blot at
+# nav size (user, 2026-12-09: « слишком темное »), so the d is a brighter
+# purple and the tail lilac, as in the footer.
+NAV_D = ("#7A55F0", "#5530D0", "#3A1A9C", "#24106A", "#B9A6FF")
+NAV_G = ("#C9BAFF", "#9F86F4", "#6C52CF", "#45309A", "#F0EBFF")
 TILE = ("#4B28A8", "#2B1269")            # the tile, top and bottom
 
 
@@ -203,9 +209,10 @@ def save(name, im, **kw):
 
 
 if __name__ == "__main__":
-    # The nav shows it 44px tall and the footer 54, so 330 covers a 3x screen
-    # with room over.
-    save("mark.webp", draw(330), format="WEBP", quality=92, method=6, exact=True)
+    # The nav and the footer show it 51 and 54px tall, so 330 covers a 3x
+    # screen with room over. Shallower sides in the nav: deep, they darken it.
+    save("mark.webp", draw(330, d_tone=NAV_D, g_tone=NAV_G, depth=14.0),
+         format="WEBP", quality=92, method=6, exact=True)
     # the footer stands on the accent colour, where purple and ink would sink
     save("mark-light.webp", draw(330, d_tone=WHITE, g_tone=LILAC),
          format="WEBP", quality=92, method=6, exact=True)
