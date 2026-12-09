@@ -2327,17 +2327,20 @@ nav.scrolled::after { opacity: 1; }
    ══════════════════════════════════════════ */
 
 /* the door for people who already have a site: one wide plate under the
-   cards, on the same wash the closing band uses, so it reads as an offer of
-   its own rather than a fourth thing to build */
+   cards, neutral — white with the cards' hairline, no violet wash — so it
+   reads as an offer of its own rather than a fourth thing to build */
 .au-band {
   max-width: var(--col); margin: clamp(36px, 4.6vw, 60px) auto 0;
   display: grid; grid-template-columns: minmax(0, 1fr) auto;
   gap: clamp(20px, 3vw, 48px); align-items: center;
   padding: clamp(24px, 3vw, 40px) clamp(22px, 3.2vw, 44px);
-  border-radius: 20px; border: 1px solid var(--accent-line);
-  background: linear-gradient(120deg, var(--cta-top), var(--cta-ground));
+  border-radius: 20px; border: 1px solid var(--hair);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(15,14,19,0.04);
   text-align: left;
 }
+/* no light sweeping across the band's button */
+.au-band .btn-primary::after { display: none; }
 .au-band-title {
   font-family: var(--f-display); font-weight: 800;
   font-size: clamp(22px, 2.6vw, 30px); line-height: 1.15;
