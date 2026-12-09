@@ -9,19 +9,19 @@
   "theme_color": "#FAFAFB",
   "icons": [
     {
-      "src": "/favicon.png?v=cfb9ccbd",
+      "src": "/favicon.png?v=b60fe678",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "any"
     },
     {
-      "src": "/apple-touch-icon.png?v=7787b289",
+      "src": "/apple-touch-icon.png?v=a182c662",
       "type": "image/png",
       "sizes": "180x180",
       "purpose": "any"
     },
     {
-      "src": "/icon-maskable.webp?v=c1d543aa",
+      "src": "/icon-maskable.webp?v=9be34f68",
       "type": "image/webp",
       "sizes": "512x512",
       "purpose": "maskable"

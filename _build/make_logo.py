@@ -61,7 +61,11 @@ LILAC = ("#C4B4FF", "#9A82F0", "#6B52CC", "#3E2A92", "#EDE7FF")
 # purple and the tail lilac, as in the footer.
 NAV_D = ("#7A55F0", "#5530D0", "#3A1A9C", "#24106A", "#B9A6FF")
 NAV_G = ("#C9BAFF", "#9F86F4", "#6C52CF", "#45309A", "#F0EBFF")
-TILE = ("#4B28A8", "#2B1269")            # the tile, top and bottom
+# The icons' tile, top and bottom: the nav's bright purple. The deep purple it
+# replaced (2026-12-09) all but vanished in a dark browser's tab strip.
+TILE = ("#7A55F0", "#4A27C0")
+# on the brighter tile the tail goes paler, or lilac on purple is lost
+PALE = ("#E6DEFF", "#CFC2FF", "#9C86F0", "#6E58C8", "#FFFFFF")
 
 
 def rgb(h):
@@ -218,21 +222,21 @@ if __name__ == "__main__":
          format="WEBP", quality=92, method=6, exact=True)
 
     # A tab strip: each frame drawn for its own size, not shrunk from the next.
-    frames = {n: tile(n, draw(round(n * 0.80), SMALL, WHITE, LILAC, flat=True))
+    frames = {n: tile(n, draw(round(n * 0.84), SMALL, WHITE, PALE, flat=True))
               for n in (48, 32, 16)}
     ico = ROOT / "favicon.ico"
     frames[48].save(ico, format="ICO", sizes=[(16, 16), (32, 32), (48, 48)],
                     append_images=[frames[32], frames[16]])
     written.append(("favicon.ico", (48, 48), ico.stat().st_size))
 
-    on_tile = dict(d_tone=WHITE, g_tone=LILAC, depth=11.0)
-    save("favicon.png", tile(192, draw(132, **on_tile)),
+    on_tile = dict(d_tone=WHITE, g_tone=PALE, depth=11.0)
+    save("favicon.png", tile(192, draw(138, **on_tile)),
          format="PNG", optimize=True)
     save("apple-touch-icon.png",
-         tile(180, draw(118, **on_tile), opaque=True).convert("RGB"),
+         tile(180, draw(124, **on_tile), opaque=True).convert("RGB"),
          format="PNG", optimize=True)
     save("icon-maskable.webp",
-         tile(512, draw(276, **on_tile), opaque=True).convert("RGB"),
+         tile(512, draw(290, **on_tile), opaque=True).convert("RGB"),
          format="WEBP", quality=90, method=6)
 
     svg = ROOT / "mark.svg"
