@@ -693,7 +693,7 @@ SITES_DATA = [
     # slug, address-bar markup (the bold run is the name), url, mark, chips
     ("gobag", "<b>gobag</b>.gredami.com", gobag_url,
      "gobag-icon", ["chip.responsive", "SEO", "chip.ownDomain"]),
-    ("finwall", "gredami.github.io/<b>FinWall</b>", "https://gredami.github.io/FinWall",
+    ("finwall", "<b>finwall</b>.gredami.com", "https://finwall.gredami.com/",
      "FW", ["chip.responsive", "SEO", "chip.staticHost"]),
     # last, and alone on its row: the grid lays an odd last site out wide
     ("cabistock", "<b>cabistock</b>.com", CABI_SITE,
@@ -1125,8 +1125,10 @@ def home(lang):
       <div class="hero-art" role="img" aria-label="{e(t["hero.art.alt"])}"><div class="hero-frame">{hero_video(lang)}</div></div>
       <div class="shell">
         <div class="hero-inner">
-        <h1 class="eyebrow hero-kicker">{e(t["home.h1"])}</h1>
-        <p class="hero-title">{t["hero.title"]}</p>
+        <div class="hero-headline">
+          <h1 class="hero-kicker"><span class="kick-rule" aria-hidden="true"></span><span>{e(t["home.h1"])}</span><span class="kick-rule" aria-hidden="true"></span></h1>
+          <p class="hero-title">{t["hero.title"]}</p>
+        </div>
 
         <div class="hero-body">
           <p class="hero-sub">{e(t["hero.sub"])}</p>

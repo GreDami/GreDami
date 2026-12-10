@@ -583,10 +583,35 @@
     #hero .hero-title { color: #FFFFFF; }
     #hero .hero-title em { color: #B9A6FF; }
     /* The page's H1: what the studio does, in the words a client searches
-       for, set small over the slogan, which stays the big line. */
-    .hero-kicker { margin-bottom: 18px; line-height: 1.6; }
-    #hero .hero-kicker { color: #B9A6FF; text-shadow: 0 1px 2px rgba(var(--shade), 0.45); }
-    #hero .hero-kicker::before { background: #B9A6FF; }
+       for, over the slogan, which stays the big line. Set as cabistock.com
+       sets its own (user, 2026-12-10): white on the film, sentence case, a
+       short rule either side, centred over the slogan where the band has room
+       for it to reach out past the slogan's edge (1400px up), aligned left
+       with it below that, and with no rule at all on a narrow screen. */
+    .hero-headline {
+      display: grid; justify-items: start;
+      width: fit-content; max-width: 100%;
+    }
+    .hero-kicker {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin: 0 0 16px;
+      font-size: 14px; font-weight: 600; letter-spacing: 0; line-height: 1.45;
+    }
+    #hero .hero-kicker { color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 2px rgba(var(--shade), 0.45); }
+    .kick-rule {
+      flex: none; width: 26px; height: 1px; margin-top: 0.72em;
+      background: currentColor;
+    }
+    @media (min-width: 1400px) {
+      .hero-headline .hero-kicker {
+        justify-self: center;
+        width: max-content; max-width: none;
+        margin-inline: -50vw;
+      }
+    }
+    @media (max-width: 1040px) {
+      .kick-rule { display: none; }
+    }
     #hero .hero-sub { color: rgba(255, 255, 255, 0.88); }
     #hero .hero-proof {
       color: rgba(255, 255, 255, 0.80);
