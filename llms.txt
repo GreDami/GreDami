@@ -1,0 +1,40 @@
+# GreDami
+
+> GreDami is an independent studio in the Paris region building websites, iOS and macOS apps and SaaS products: simple, beautiful tools that help a business grow.
+
+GreDami is the trading name of Grégory Dementev, entrepreneur individuel (a French sole proprietorship), based in the Paris region, France. The site is in English, French, Russian and Spanish. Contact: contact@gredami.com or the form at https://gredami.com/start.
+
+## Pages
+
+- [GreDami](https://gredami.com/): GreDami is an independent studio in the Paris region building websites, iOS and macOS apps and SaaS products: simple, beautiful tools that help a business grow
+- [Services](https://gredami.com/services): Six service lines under one roof: product design, iOS and macOS apps, websites, SaaS platforms, growth and visibility, and care after launch, by one small team
+- [Website Audit](https://gredami.com/audit): An independent website audit: security and privacy, speed, search and AI visibility, design and accessibility. A clear report with priorities, no access to your systems needed. From €190
+- [Website Projects](https://gredami.com/websites): The GoBag+, FinWall and CabiStock product sites built by GreDami: what each one is for, what it runs on, and the job it does for its product in a single scroll
+- [App Projects](https://gredami.com/apps): GoBag+, CabiStock and FinWall on the App Store: what each native app does, what it runs on, and what GreDami designed, built and shipped in-house, icon to code
+- [SaaS Projects](https://gredami.com/saas): CabiStock, stock management for dental and health practices, and LokalShot, screenshot localization: two platforms with accounts and cloud sync, built in-house
+- [Our Methodology](https://gredami.com/methodology): How a GreDami project runs, from the structural audit to scaling: what happens at each of the five steps, what it costs, and what you keep when the work is done
+- [About GreDami](https://gredami.com/about): Who builds your product: a small studio in the Paris region where the people who design the work are the people who ship it, with no handoffs and nothing lost
+- [Contact](https://gredami.com/start): Tell GreDami about your website, app or SaaS project. We read every brief, usually the same day, and reply with a plan: what we would build and what it costs
+
+## Services
+
+- **Product design.** Identity, interface systems and the store assets people judge long before they read a word. You see real screens before a line of code is written.
+- **iOS & macOS.** SwiftUI apps that feel at home on the platform — taken from the first sketch to a listing that passes review.
+- **Websites.** Fast static sites that make a business easy to find, easy to trust and easy to buy from. No CMS to babysit, no page that takes four seconds to paint.
+- **SaaS platforms.** Web tools with accounts, billing and sync — the point where a side project stops being one and starts being a product.
+- **Growth & visibility.** Store optimisation, localization and measurement, so the thing you paid to build actually gets found, downloaded and bought.
+- **Care & upkeep.** Launch day is the middle of a project, not the end. We stay on for the OS releases, the small fixes and the next version.
+- **Website audit.** An independent website audit: security and privacy, speed, search and AI visibility, design and accessibility. A clear report with priorities, no access to your systems needed. Audit Essentiel €190, Audit Complet €450, Re-check €90.
+
+## Products built and run by GreDami
+
+- [GoBag+](https://gobag.gredami.com/): Preparedness app. App Store: https://apps.apple.com/app/id6760232332
+- [CabiStock](https://cabistock.com/): Stock management platform. App Store: https://apps.apple.com/app/id6816231288
+- [FinWall](https://finwall.gredami.com/): Personal finance app. App Store: https://apps.apple.com/app/id6767314346
+- [LokalShot](https://lokalshot.com/): Developer tool.
+
+## Other languages
+
+- [Français](https://gredami.com/fr/)
+- [Русский](https://gredami.com/ru/)
+- [Español](https://gredami.com/es/)

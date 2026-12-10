@@ -317,7 +317,7 @@
     "priv.label": "Privacy",
     "priv.title": "What we collect, and why",
     "priv.sub": "Short version: we keep what you send us so we can answer it, we count visits only if you say yes, and we sell nothing to anyone",
-    "priv.updated": "Last updated 9 December 2026",
+    "priv.updated": "Last updated 10 December 2026",
     "priv.sections": [
       {
         "h": "Who is responsible",
@@ -358,6 +358,7 @@
         "body": [
           "- **Cloudflare, our host.** Cloudflare serves the site, and necessarily handles each request in order to answer it. The enquiry form posts to a Cloudflare Worker too, and Cloudflare Turnstile checks that a person and not a script is sending it — for which it sees your IP address and a few signals from your browser. Cloudflare, Inc. is established in the United States; transfers rest on the European Commission's standard contractual clauses.",
           "- **Google.** Only if you allowed measurement, and only the analytics data described above.",
+          "- **Your browser's speech service, if you dictate.** The microphone button on the enquiry form is optional, listens only after you press it, and your browser asks you before it opens the microphone. It is your browser, not us, that turns speech into text: depending on the browser, the audio may be sent to its maker to be transcribed (Google for Chrome, Apple for Safari, Microsoft for Edge). We never receive the sound, only the text that appears in the form.",
           "- **Resend.** Carries your enquiry to our mailbox as email. We send from Resend's European region, so the message itself is processed inside the European Union.",
           "- **Stripe.** Takes payments and issues invoices on our behalf. Stripe also processes some payment data for its own account, to prevent fraud and meet its legal obligations, under [its own privacy policy](https://stripe.com/privacy). Transfers outside the EU rest on the European Commission's standard contractual clauses.",
           "Nobody else. We do not sell, rent or trade what you send us, and we do not use it to advertise to you elsewhere."
@@ -633,7 +634,14 @@
     "aub.body": "Find out what to fix first: security, speed, search and design",
     "aub.body2": "An independent report your team can act on",
     "aub.cta": "Audit my site",
-    "c.o.audit": "Website audit"
+    "c.o.audit": "Website audit",
+    "home.h1": "Website, iOS app and SaaS development studio — Paris region",
+    "cat.sites.h1": "Website design and development — our work",
+    "cat.apps.h1": "iOS and macOS app development — our work",
+    "cat.saas.h1": "SaaS platform development — our work",
+    "sp.h1": "Services: website, app and SaaS development",
+    "c.micDenied": "The microphone is blocked. Allow it for this site in your browser settings, or type your message.",
+    "c.micError": "Dictation is not working right now. Please type your message."
   },
   "ru": {
     "meta.title": "GreDami — сайты, приложения и SaaS-продукты, которые помогают расти",
@@ -953,7 +961,7 @@
     "priv.label": "Конфиденциальность",
     "priv.title": "Что мы собираем и зачем",
     "priv.sub": "Коротко: мы храним то, что вы нам присылаете, чтобы ответить, считаем визиты только с вашего согласия и ничего никому не продаём",
-    "priv.updated": "Обновлено 9 декабря 2026 года",
+    "priv.updated": "Обновлено 10 декабря 2026 года",
     "priv.sections": [
       {
         "h": "Кто отвечает за данные",
@@ -994,6 +1002,7 @@
         "body": [
           "- **Cloudflare, наш хостинг.** Сайт отдаётся через Cloudflare, который неизбежно обрабатывает каждый запрос, чтобы на него ответить. Заявку тоже принимает Cloudflare Worker, а Cloudflare Turnstile проверяет, что её отправил человек, а не скрипт, — для этого он видит ваш IP-адрес и несколько признаков браузера. Компания Cloudflare, Inc. находится в США; передача опирается на стандартные договорные условия Европейской комиссии.",
           "- **Google.** Только если вы разрешили измерение, и только в объёме, описанном выше.",
+          "- **Служба распознавания речи вашего браузера, если вы диктуете.** Кнопка микрофона в форме заявки необязательна и слушает только после нажатия, а доступ к микрофону браузер сначала спрашивает у вас. Речь в текст превращает браузер, а не мы: в зависимости от браузера звук может передаваться его разработчику для распознавания (Google для Chrome, Apple для Safari, Microsoft для Edge). Звук к нам не попадает — только текст, который появляется в форме.",
           "- **Resend.** Доставляет вашу заявку в наш почтовый ящик письмом. Отправка идёт через европейский регион Resend, поэтому само письмо обрабатывается в Европейском союзе.",
           "- **Stripe.** Принимает платежи и выставляет счета от нашего имени. Часть платёжных данных Stripe обрабатывает и для себя — чтобы бороться с мошенничеством и выполнять свои юридические обязанности — по [собственной политике конфиденциальности](https://stripe.com/privacy). Передача за пределы ЕС опирается на стандартные договорные условия Европейской комиссии.",
           "Больше никому. Мы не продаём, не сдаём в аренду и не обмениваем то, что вы нам присылаете, и не используем это для рекламы вам где-либо ещё."
@@ -1269,7 +1278,14 @@
     "aub.body": "Узнайте, что исправить в первую очередь: безопасность, скорость, поиск и дизайн",
     "aub.body2": "Независимый отчёт, по которому ваша команда сможет действовать",
     "aub.cta": "Проверить мой сайт",
-    "c.o.audit": "Аудит сайта"
+    "c.o.audit": "Аудит сайта",
+    "home.h1": "Разработка сайтов, iOS-приложений и SaaS — студия под Парижем",
+    "cat.sites.h1": "Разработка сайтов — наши работы",
+    "cat.apps.h1": "Разработка приложений для iOS и macOS — наши работы",
+    "cat.saas.h1": "Разработка SaaS-платформ — наши работы",
+    "sp.h1": "Услуги: разработка сайтов, приложений и SaaS",
+    "c.micDenied": "Микрофон заблокирован. Разрешите его для этого сайта в настройках браузера или напишите сообщение вручную.",
+    "c.micError": "Диктовка сейчас не работает. Пожалуйста, напишите сообщение вручную."
   },
   "fr": {
     "meta.title": "GreDami — Sites, applications et produits SaaS conçus pour faire grandir",
@@ -1589,7 +1605,7 @@
     "priv.label": "Confidentialité",
     "priv.title": "Ce que nous collectons, et pourquoi",
     "priv.sub": "En résumé : nous conservons ce que vous nous envoyez pour pouvoir y répondre, nous comptons les visites uniquement si vous l'acceptez, et nous ne vendons rien à personne",
-    "priv.updated": "Dernière mise à jour le 9 décembre 2026",
+    "priv.updated": "Dernière mise à jour le 10 décembre 2026",
     "priv.sections": [
       {
         "h": "Responsable du traitement",
@@ -1630,6 +1646,7 @@
         "body": [
           "- **Cloudflare, notre hébergeur.** Cloudflare sert le site, et traite nécessairement chaque requête pour y répondre. Le formulaire est reçu, lui aussi, par un Worker Cloudflare, et Cloudflare Turnstile vérifie qu'il est envoyé par une personne et non par un script — ce pour quoi il voit votre adresse IP et quelques signaux de votre navigateur. Cloudflare, Inc. est établie aux États-Unis ; les transferts reposent sur les clauses contractuelles types de la Commission européenne.",
           "- **Google.** Uniquement si vous avez autorisé la mesure d'audience, et uniquement pour les données décrites ci-dessus.",
+          "- **Le service vocal de votre navigateur, si vous dictez.** Le bouton micro du formulaire est facultatif, n'écoute qu'après que vous l'avez pressé, et votre navigateur vous demande d'abord l'accès au micro. C'est le navigateur, et non nous, qui transforme la voix en texte : selon le navigateur, le son peut être envoyé à son éditeur pour être transcrit (Google pour Chrome, Apple pour Safari, Microsoft pour Edge). Nous ne recevons jamais le son, seulement le texte qui s'inscrit dans le formulaire.",
           "- **Resend.** Achemine votre demande jusqu'à notre boîte mail. Nous émettons depuis la région européenne de Resend : le message lui-même est donc traité dans l'Union européenne.",
           "- **Stripe.** Encaisse les paiements et émet les factures pour notre compte. Stripe traite aussi certaines données de paiement pour son propre compte, pour lutter contre la fraude et respecter ses obligations légales, selon [sa propre politique de confidentialité](https://stripe.com/fr/privacy). Les transferts hors Union européenne reposent sur les clauses contractuelles types de la Commission européenne.",
           "Personne d'autre. Nous ne vendons, ne louons ni n'échangeons ce que vous nous envoyez, et nous ne l'utilisons pas pour vous adresser de la publicité ailleurs."
@@ -1905,7 +1922,14 @@
     "aub.body": "Sachez quoi corriger en premier : sécurité, vitesse, référencement et design",
     "aub.body2": "Un rapport indépendant sur lequel votre équipe peut agir",
     "aub.cta": "Auditer mon site",
-    "c.o.audit": "Audit de site web"
+    "c.o.audit": "Audit de site web",
+    "home.h1": "Création de sites web, d'applications iOS et de SaaS — région parisienne",
+    "cat.sites.h1": "Création de sites web — nos réalisations",
+    "cat.apps.h1": "Développement d'applications iOS et macOS — nos réalisations",
+    "cat.saas.h1": "Développement de logiciels SaaS — nos réalisations",
+    "sp.h1": "Nos services : création de sites web, d'applications et de SaaS",
+    "c.micDenied": "Le micro est bloqué. Autorisez-le pour ce site dans les réglages du navigateur, ou tapez votre message.",
+    "c.micError": "La dictée ne fonctionne pas pour le moment. Tapez votre message, s'il vous plaît."
   },
   "es": {
     "meta.title": "GreDami — Sitios, apps y productos SaaS creados para crecer",
@@ -2225,7 +2249,7 @@
     "priv.label": "Privacidad",
     "priv.title": "Qué recogemos, y por qué",
     "priv.sub": "En resumen: guardamos lo que usted nos envía para poder responderle, contamos las visitas solo si nos da permiso, y no vendemos nada a nadie",
-    "priv.updated": "Última actualización: 9 de diciembre de 2026",
+    "priv.updated": "Última actualización: 10 de diciembre de 2026",
     "priv.sections": [
       {
         "h": "Quién es el responsable",
@@ -2266,6 +2290,7 @@
         "body": [
           "- **Cloudflare, nuestro alojamiento.** Cloudflare sirve el sitio, y necesariamente trata cada petición para poder responderla. El formulario también lo recibe un Worker de Cloudflare, y Cloudflare Turnstile comprueba que lo envía una persona y no un script, para lo cual ve su dirección IP y algunas señales de su navegador. Cloudflare, Inc. tiene su sede en Estados Unidos; las transferencias se amparan en las cláusulas contractuales tipo de la Comisión Europea.",
           "- **Google.** Solo si ha autorizado la medición, y solo con los datos descritos más arriba.",
+          "- **El servicio de voz de su navegador, si dicta.** El botón del micrófono del formulario es opcional, solo escucha después de pulsarlo, y su navegador le pide antes acceso al micrófono. Es el navegador, y no nosotros, quien convierte la voz en texto: según el navegador, el audio puede enviarse a su fabricante para transcribirlo (Google para Chrome, Apple para Safari, Microsoft para Edge). Nunca recibimos el sonido, solo el texto que aparece en el formulario.",
           "- **Resend.** Lleva su consulta hasta nuestro buzón en forma de correo electrónico. Enviamos desde la región europea de Resend, de modo que el mensaje se trata dentro de la Unión Europea.",
           "- **Stripe.** Cobra los pagos y emite las facturas en nuestro nombre. Stripe también trata algunos datos de pago por su propia cuenta, para prevenir el fraude y cumplir sus obligaciones legales, según [su propia política de privacidad](https://stripe.com/es/privacy). Las transferencias fuera de la Unión Europea se amparan en las cláusulas contractuales tipo de la Comisión Europea.",
           "Nadie más. No vendemos, alquilamos ni intercambiamos lo que usted nos envía, ni lo usamos para dirigirle publicidad en otros sitios."
@@ -2541,6 +2566,13 @@
     "aub.body": "Descubre qué corregir primero: seguridad, velocidad, búsqueda y diseño",
     "aub.body2": "Un informe independiente con el que tu equipo puede actuar",
     "aub.cta": "Auditar mi web",
-    "c.o.audit": "Auditoría web"
+    "c.o.audit": "Auditoría web",
+    "home.h1": "Desarrollo de sitios web, apps iOS y SaaS — región de París",
+    "cat.sites.h1": "Diseño y desarrollo de sitios web — nuestros proyectos",
+    "cat.apps.h1": "Desarrollo de apps para iOS y macOS — nuestros proyectos",
+    "cat.saas.h1": "Desarrollo de plataformas SaaS — nuestros proyectos",
+    "sp.h1": "Servicios: desarrollo de sitios web, apps y SaaS",
+    "c.micDenied": "El micrófono está bloqueado. Permítelo para este sitio en los ajustes del navegador, o escribe tu mensaje.",
+    "c.micError": "El dictado no funciona ahora mismo. Escribe tu mensaje, por favor."
   }
 }

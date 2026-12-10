@@ -85,16 +85,25 @@ def css_head(prefix):
 
 
 # The hero film (_build/make_hero.py): hero.mp4 for a computer, hero-phone.mp4
-# for a narrow screen. It carries no src of its own: site.js picks one and hands
-# it over only where motion is welcome, so a visitor who asked for less motion,
+# for a narrow screen, and hero-tall.mp4 for an upright one — a phone held
+# upright shows only a third of the width of the frame, so that cut is the
+# strip it shows (same height in pixels, 768 wide) and nothing round it.
+# data-tall-max is the widest band, as width over height, the strip still
+# covers. The video carries no src of its own: site.js picks one and hands it
+# over only where motion is welcome, so a visitor who asked for less motion,
 # or to save data, never downloads it and keeps the still (hero.webp, its first
 # frame). Standalone has no video at all — it would be megabytes of base64.
+TALL_W, TALL_H = 768, 1012
+
+
 def hero_video(lang):
     if STANDALONE:
         return ""
     return ('<video class="hero-film" muted loop playsinline preload="none" aria-hidden="true" '
-            'tabindex="-1" disablepictureinpicture data-src="%s" data-src-phone="%s"></video>'
-            % (asset(lang, ver("hero.mp4")), asset(lang, ver("hero-phone.mp4"))))
+            'tabindex="-1" disablepictureinpicture data-src="%s" data-src-phone="%s" '
+            'data-src-tall="%s" data-tall-max="%.3f"></video>'
+            % (asset(lang, ver("hero.mp4")), asset(lang, ver("hero-phone.mp4")),
+               asset(lang, ver("hero-tall.mp4")), TALL_W / TALL_H))
 
 
 def stylesheet(prefix):
@@ -992,8 +1001,8 @@ def services_page(lang):
     <section>
       <div class="shell">
         <div class="page-head">
-          <span class="eyebrow" style="display:block;margin-bottom:16px;">{e(t["sp.label"])}</span>
-          <h1 class="page-title">{e(t["sp.title"])}</h1>
+          <h1 class="eyebrow" style="margin-bottom:16px;">{e(t["sp.h1"])}</h1>
+          <p class="page-title">{e(t["sp.title"])}</p>
           <p class="sp-sub">{e(t["sp.sub"])}</p>
           <p class="page-sub">{e(t["sp.desc"])}</p>
           <div class="sp-actions">
@@ -1116,7 +1125,8 @@ def home(lang):
       <div class="hero-art" role="img" aria-label="{e(t["hero.art.alt"])}"><div class="hero-frame">{hero_video(lang)}</div></div>
       <div class="shell">
         <div class="hero-inner">
-        <h1 class="hero-title">{t["hero.title"]}</h1>
+        <h1 class="eyebrow hero-kicker">{e(t["home.h1"])}</h1>
+        <p class="hero-title">{t["hero.title"]}</p>
 
         <div class="hero-body">
           <p class="hero-sub">{e(t["hero.sub"])}</p>
@@ -1232,10 +1242,10 @@ def cat_page(lang, key):
       <div class="shell">
         <div class="page-head">
           <div class="group-kind" style="margin-bottom:16px;">
-            <span class="eyebrow">{e(t[k + "label"])}</span>
+            <h1 class="eyebrow">{e(t[k + "h1"])}</h1>
             <span class="group-count">{e(count)}</span>
           </div>
-          <h1 class="page-title">{e(t[k + "title"])}</h1>
+          <p class="page-title">{e(t[k + "title"])}</p>
           <p class="sp-sub">{e(t[k + "sub"])}</p>
           <p class="page-sub">{e(t["proj.g." + key + ".desc"])}</p>
 
@@ -1815,6 +1825,8 @@ def contact(lang):
                   data-sending="{e(t["c.sending"])}"
                   data-send="{e(t["c.submit"])}"
                   data-listening="{e(t["c.listening"])}"
+                  data-mic-denied="{e(t["c.micDenied"])}"
+                  data-mic-error="{e(t["c.micError"])}"
                   data-lang-en="{e(T["en"]["lang.name"])}"
                   data-lang-ru="{e(T["ru"]["lang.name"])}"
                   data-lang-fr="{e(T["fr"]["lang.name"])}"
@@ -1997,10 +2009,66 @@ def headers_file():
             "  Content-Security-Policy: %s\n"
             "  X-Frame-Options: DENY\n"
             "  Referrer-Policy: strict-origin-when-cross-origin\n"
-            "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n"
+            "  Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=()\n"
             "\n"
             "/assets/*\n"
             "  Cache-Control: public, max-age=31536000, immutable\n" % csp)
+
+
+
+# ── llms.txt ────────────────────────────────────────────────────────────
+# A plain summary for AI assistants (llmstxt.org): who the studio is, what it
+# does, and where each page is, built from the same copy as the pages so the
+# two cannot drift apart. In English, with the other three languages listed
+# at the end, as gobag.gredami.com and cabistock.com do.
+LLMS_PAGES = [("", "meta.title", "home.meta.desc"),
+              (SERVICES, "sp.meta.title", "sp.meta.desc"),
+              (AUDIT, "au.meta.title", "au.meta.desc"),
+              (CAT_PAGE["sites"], "cat.sites.meta.title", "cat.sites.meta.desc"),
+              (CAT_PAGE["apps"], "cat.apps.meta.title", "cat.apps.meta.desc"),
+              (CAT_PAGE["saas"], "cat.saas.meta.title", "cat.saas.meta.desc"),
+              (METHOD, "proc.meta.title", "proc.meta.desc"),
+              (ABOUT, "about.meta.title", "about.meta.desc"),
+              (CONTACT, "c.meta.title", "c.meta.desc")]
+LLMS_PRODUCTS = [
+    ("GoBag+", "proj.gobag.cat", GOBAG_SITE, "https://apps.apple.com/app/id6760232332"),
+    ("CabiStock", "proj.cabistock.cat", CABI_SITE, CABI_APP_STORE),
+    ("FinWall", "proj.finwall.cat", "https://finwall.gredami.com/",
+     "https://apps.apple.com/app/id6767314346"),
+    ("LokalShot", "proj.lokalshot.cat", "https://lokalshot.com/", None),
+]
+
+
+def llms_txt():
+    t = T["en"]
+    plain = lambda s: re.sub(r"<[^>]+>", "", s).strip()
+    out = ["# GreDami", "",
+           "> " + t["home.meta.desc"] + ".", "",
+           "GreDami is the trading name of Grégory Dementev, entrepreneur individuel "
+           "(a French sole proprietorship), based in the Paris region, France. "
+           "The site is in English, French, Russian and Spanish. Contact: " + EMAIL
+           + " or the form at " + url("en", CONTACT) + ".", "",
+           "## Pages", ""]
+    for page, title, desc in LLMS_PAGES:
+        out.append("- [%s](%s): %s" % (plain(t[title]).split(" — ")[0].split(" | ")[0],
+                                       url("en", page), plain(t[desc])))
+    out += ["", "## Services", ""]
+    for n in "123456":
+        out.append("- **%s.** %s." % (t["sp.%s.name" % n], t["sp.%s.desc" % n]))
+    out += ["- **%s.** %s. %s %s, %s %s, %s %s." % (
+        t["au.label"], plain(t["au.meta.desc"]).split(". From")[0],
+        t["au.p.ess.name"], t["au.p.ess.price"], t["au.p.full.name"], t["au.p.full.price"],
+        t["au.p.opt.name"], t["au.p.opt.price"])]
+    out += ["", "## Products built and run by GreDami", ""]
+    for name, cat, site, store in LLMS_PRODUCTS:
+        line = "- [%s](%s): %s." % (name, site, t[cat])
+        if store:
+            line += " App Store: " + store
+        out.append(line)
+    out += ["", "## Other languages", ""]
+    for lang in LANGS[1:]:
+        out.append("- [%s](%s)" % (T[lang]["lang.name"], url(lang, "")))
+    return "\n".join(out) + "\n"
 
 
 def main():
@@ -2059,6 +2127,9 @@ def main():
         '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + "\n".join(rows) + "\n</urlset>\n", encoding="utf-8")
     written.append("sitemap.xml")
+
+    (ROOT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
+    written.append("llms.txt")
 
     (ROOT / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
     written.append("favicon.svg")

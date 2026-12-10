@@ -57,7 +57,7 @@
   <meta name="twitter:image" content="https://gredami.com/og-image.png" />
 
   <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.e9d982b640.css">
+  <link rel="stylesheet" href="../assets/site.a149056d9d.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
@@ -155,6 +155,7 @@
           <ul>
             <li><b>Cloudflare, nuestro alojamiento.</b> Cloudflare sirve el sitio, y necesariamente trata cada petición para poder responderla. El formulario también lo recibe un Worker de Cloudflare, y Cloudflare Turnstile comprueba que lo envía una persona y no un script, para lo cual ve su dirección IP y algunas señales de su navegador. Cloudflare, Inc. tiene su sede en Estados Unidos; las transferencias se amparan en las cláusulas contractuales tipo de la Comisión Europea.</li>
             <li><b>Google.</b> Solo si ha autorizado la medición, y solo con los datos descritos más arriba.</li>
+            <li><b>El servicio de voz de su navegador, si dicta.</b> El botón del micrófono del formulario es opcional, solo escucha después de pulsarlo, y su navegador le pide antes acceso al micrófono. Es el navegador, y no nosotros, quien convierte la voz en texto: según el navegador, el audio puede enviarse a su fabricante para transcribirlo (Google para Chrome, Apple para Safari, Microsoft para Edge). Nunca recibimos el sonido, solo el texto que aparece en el formulario.</li>
             <li><b>Resend.</b> Lleva su consulta hasta nuestro buzón en forma de correo electrónico. Enviamos desde la región europea de Resend, de modo que el mensaje se trata dentro de la Unión Europea.</li>
             <li><b>Stripe.</b> Cobra los pagos y emite las facturas en nuestro nombre. Stripe también trata algunos datos de pago por su propia cuenta, para prevenir el fraude y cumplir sus obligaciones legales, según <a href="https://stripe.com/es/privacy" target="_blank" rel="noopener">su propia política de privacidad</a>. Las transferencias fuera de la Unión Europea se amparan en las cláusulas contractuales tipo de la Comisión Europea.</li>
           </ul>
@@ -171,7 +172,7 @@
           <p>Escriba a <a href="mailto:contact@gredami.com">contact@gredami.com</a> y responderemos en el plazo de un mes. Si nuestra respuesta no le satisface, puede reclamar ante la autoridad de control francesa, la <a href="https://www.cnil.fr/en/plaintes" target="_blank" rel="noopener">CNIL</a>, o ante la autoridad de su país de residencia.</p>
           <h2>Cambios en este aviso</h2>
           <p>Si nuestras prácticas cambian, esta página cambia con ellas y la fecha de abajo se actualiza. Nada se aplica retroactivamente a datos ya recogidos bajo una versión anterior.</p>
-          <p class="prose-updated">Última actualización: 9 de diciembre de 2026</p>
+          <p class="prose-updated">Última actualización: 10 de diciembre de 2026</p>
         </div>
       </div>
     </section>
@@ -364,8 +365,19 @@
     film.addEventListener('playing', function () { film.classList.add('on'); });
     film.muted = true;
     var filmReady = false, filmSeen = !('IntersectionObserver' in window);
+    /* The upright cut (hero-tall.mp4) is only the strip of the frame an
+       upright phone shows. Turned on its side the band is wider than the
+       strip, so rather than blow the strip up the film steps aside and the
+       still, which is the whole frame, shows until the phone is upright. */
+    var tallMax = parseFloat(film.getAttribute('data-tall-max')) || 0;
+    var isTall = false;
+    var tallFits = function () {
+      var r = film.getBoundingClientRect();
+      return r.height > 0 && r.width / r.height <= tallMax;
+    };
     var playFilm = function () {
       if (!filmReady || !filmSeen) return;
+      if (isTall && !tallFits()) return;
       var p = film.play(); if (p && p.catch) p.catch(function () {});
     };
     if (!filmSeen) {
@@ -378,12 +390,27 @@
        answers a Range request with the entire file, and Safari will not play
        a video from a server that does that; from a blob it needs nothing of
        the server. It is asked for after the page has loaded, and a narrow
-       screen, which only shows the middle of the frame, gets the smaller cut
-       (hero-phone.mp4, about 9 MB against 15). */
+       screen, which only shows the middle of the frame, gets a smaller cut:
+       hero-phone.mp4 (about 9 MB against 15), or hero-tall.mp4 (about 3 MB)
+       where the band is upright enough for the strip to cover it. */
     var fetchFilm = function () {
       if (!window.fetch || !window.URL || !URL.createObjectURL) return;
       var narrow = window.matchMedia('(max-width: 1040px)').matches;
       var url = film.getAttribute(narrow ? 'data-src-phone' : 'data-src');
+      if (narrow && tallMax && film.getAttribute('data-src-tall') && tallFits()) {
+        url = film.getAttribute('data-src-tall');
+        isTall = true;
+        var turn = null;
+        window.addEventListener('resize', function () {
+          if (turn) return;
+          turn = requestAnimationFrame(function () {
+            turn = null;
+            if (tallFits()) { playFilm(); return; }
+            film.classList.remove('on');
+            film.pause();
+          });
+        });
+      }
       fetch(url).then(function (r) {
         if (!r.ok) throw new Error('film');
         return r.blob();
@@ -488,19 +515,45 @@
   }
 
   var loaded = false;
+  function gtag() { window.dataLayer.push(arguments); }
   function loadAnalytics() {
-    if (loaded || !GA_ID) return;
+    if (!GA_ID) return;
+    window['ga-disable-' + GA_ID] = false;
+    /* a yes given again on a page where it was taken back */
+    if (loaded) { gtag('consent', 'update', { analytics_storage: 'granted' }); return; }
     loaded = true;
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
     gtag('js', new Date());
     var config = { anonymize_ip: true };
     if (arrivedFrom) config.page_referrer = arrivedFrom;
     gtag('config', GA_ID, config);
+  }
+
+  /* Taking a yes back has to stop what the yes started, on this page and not
+     only from the next one. Analytics is told to stand down — the ga-disable
+     flag stops every hit, the consent update says why — and the cookies it
+     wrote are deleted. It writes them on the registrable domain
+     (.gredami.com), so they are cleared there and on the bare host both. */
+  function stopAnalytics() {
+    if (!GA_ID) return;
+    window['ga-disable-' + GA_ID] = true;
+    if (loaded) gtag('consent', 'update', { analytics_storage: 'denied' });
+    var host = location.hostname;
+    var parts = host.split('.');
+    var domains = ['', host, '.' + host];
+    if (parts.length > 2) domains.push('.' + parts.slice(-2).join('.'));
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (!/^(_ga|_gid|_gat)/.test(name)) return;
+      domains.forEach(function (d) {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'
+          + (d ? '; domain=' + d : '');
+      });
+    });
   }
 
   var banner = document.getElementById('consent');
@@ -518,7 +571,7 @@
   function answer(value) {
     remember(value);
     if (banner) banner.hidden = true;
-    if (value === 'granted') loadAnalytics();
+    if (value === 'granted') loadAnalytics(); else stopAnalytics();
     /* hand the caret back to whatever opened this, rather than to the top */
     if (reopener && reopener.focus) reopener.focus();
     reopener = null;

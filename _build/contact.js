@@ -39,7 +39,7 @@
       var LOCALES = { en: 'en-US', ru: 'ru-RU', fr: 'fr-FR', es: 'es-ES' };
       var NAMES = { en: S.langEn, ru: S.langRu, fr: S.langFr, es: S.langEs };
       var current = LOCALES[S.pageLang] ? S.pageLang : 'en';
-      var recognition = null, listening = false, baseText = '', restart = false;
+      var recognition = null, listening = false, baseText = '', restart = false, failed = false;
 
       function setActive() {
         langBtns.forEach(function (b) {
@@ -75,10 +75,23 @@
           for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
           desc.value = baseText + t;
         };
-        recognition.onerror = function (e) { console.warn('Speech recognition:', e.error); };
+        /* A refused or missing microphone is said in words, and the words
+           stay once listening ends: a button that only turns itself off
+           reads as a button that does nothing. Silence and a stop asked for
+           are not errors to the person speaking. */
+        recognition.onerror = function (e) {
+          console.warn('Speech recognition:', e.error);
+          if (e.error === 'no-speech' || e.error === 'aborted') return;
+          restart = false;
+          failed = true;
+          micNote.textContent = (e.error === 'not-allowed' || e.error === 'service-not-allowed')
+            ? S.micDenied : S.micError;
+          micNote.style.display = 'block';
+        };
         recognition.onend = function () {
           listening = false;
           micBtn.classList.remove('listening');
+          if (failed) { failed = false; return; }
           micNote.style.display = 'none';
           if (restart) { restart = false; start(); }
         };
