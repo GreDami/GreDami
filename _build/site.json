@@ -469,11 +469,11 @@
     "nf.contact.d": "Tell us what you need — a reply within a day or two",
     "hero.art.alt": "Someone barefoot waters young trees growing from mounds of earth in a white room",
     "au.meta.title": "Website Audit — Security, Speed, SEO and Design | GreDami",
-    "au.meta.desc": "An independent website audit: security and privacy, speed, search and AI visibility, design and accessibility. A clear report with priorities, no access to your systems needed. From €190",
+    "au.meta.desc": "An independent website audit: security, privacy, speed, SEO, design and accessibility. A clear PDF report with priorities, no access needed. From €190",
     "au.label": "Website audit",
-    "au.title": "Is your website safe, fast and easy to find?",
-    "au.sub": "An independent audit, a clear report, a plan your team can follow",
-    "au.desc": "We check your site page by page, on a computer and on a phone: security and privacy, speed, search, design and accessibility. You get a report that says what to fix first, why it matters and who should do it",
+    "au.title": "Is your website secure, fast and easy to find?",
+    "au.sub": "An independent audit and a clear report your team can work through point by point",
+    "au.desc": "We go through your site page by page, on a computer and on a phone: security and privacy, speed, search, design and accessibility. The PDF report says what to fix first, why it matters and who should do it",
     "au.cta": "Order an audit",
     "au.cta2": "See prices",
     "au.facts": [
@@ -482,19 +482,19 @@
       "Fixed price, from €190"
     ],
     "au.chk.label": "What we check",
-    "au.chk.title": "Six areas, one careful look",
-    "au.chk.desc": "Each area is checked the way visitors and search engines meet it: on real pages, on a computer and on a phone",
+    "au.chk.title": "From security to accessibility",
+    "au.chk.desc": "We check everything the way visitors and search engines see it: on live pages, on a computer and on a phone. We work from public references: the GDPR and CNIL guidance, WCAG 2.2 and Google's Core Web Vitals",
     "au.chk.1.cat": "Security",
     "au.chk.1.name": "Security & privacy",
     "au.chk.1.desc": "The protections every site should have, and what it does with its visitors' data",
     "au.chk.1.items": [
       "HTTPS and security headers",
       "Cookies and the consent banner",
-      "Privacy policy against what the site really loads",
+      "Privacy policy vs what the site actually loads",
       "Forms and where their data goes"
     ],
     "au.chk.2.cat": "Speed",
-    "au.chk.2.name": "Speed on a phone",
+    "au.chk.2.name": "Speed on mobile",
     "au.chk.2.desc": "How long a visitor on mobile data actually waits before the page is usable",
     "au.chk.2.items": [
       "Load time on 4G",
@@ -503,11 +503,11 @@
       "Third-party scripts"
     ],
     "au.chk.3.cat": "Search",
-    "au.chk.3.name": "Search & AI visibility",
-    "au.chk.3.desc": "Whether Google and AI assistants understand who you are and what you offer",
+    "au.chk.3.name": "Search",
+    "au.chk.3.desc": "Whether Google understands who you are and what you offer. AI assistants are checked in the Complete Audit",
     "au.chk.3.items": [
       "Titles, descriptions and headings",
-      "Sitemap, robots and canonical",
+      "Sitemap, robots.txt and canonical tags",
       "Structured data",
       "Broken links and empty pages"
     ],
@@ -518,85 +518,93 @@
       "First screen and main button",
       "Mobile layout and menus",
       "Forms and pop-ups",
-      "Facts and figures that agree"
+      "Consistent facts and figures"
     ],
     "au.chk.5.cat": "Accessibility",
     "au.chk.5.name": "Accessibility",
-    "au.chk.5.desc": "Whether everyone can use the site, including with a screen reader or a keyboard",
+    "au.chk.5.desc": "Whether everyone can use the site, including with a screen reader or a keyboard. Since June 2025, the European Accessibility Act requires it of many online shops",
     "au.chk.5.items": [
-      "Image descriptions (alt)",
+      "Image descriptions (alt text)",
       "Heading structure",
       "Contrast and text size",
       "Keyboard navigation"
     ],
-    "au.chk.6.cat": "Audit Complet",
+    "au.chk.6.cat": "Complete Audit only",
     "au.chk.6.name": "Email & domain",
-    "au.chk.6.desc": "Whether someone can send email pretending to be you, and what your domain gives away",
+    "au.chk.6.desc": "Whether someone can send email in your name, and what your domain setup reveals",
     "au.chk.6.items": [
       "SPF, DKIM and DMARC",
       "Domain and DNS setup",
-      "Technical details left visible",
-      "Addresses and IDs in the code"
+      "Technical details left in public view",
+      "Email addresses and IDs exposed in the code"
     ],
     "au.how.label": "How it works",
     "au.how.title": "Three steps, no meeting needed",
     "au.how.desc": "Everything happens by email. You never install anything and never give us a password",
-    "au.how.1.title": "You send the address",
-    "au.how.1.desc": "Through the form, with the audit you want. You confirm the site is yours or that you manage it, and we reply with the delivery date",
+    "au.how.1.title": "You send us the address",
+    "au.how.1.desc": "Through the form, with the audit you want, confirming that the site is yours or that you manage it. We send a quote with the delivery date, and the audit starts once the invoice is paid",
     "au.how.2.title": "We check the site",
-    "au.how.2.desc": "The way a visitor and a search engine see it: page by page, on a computer and on a phone. Every finding is checked twice before it goes into the report",
+    "au.how.2.desc": "The way a visitor and a search engine see it: page by page, on a computer and on a phone. Every finding is checked twice and comes with its evidence: a screenshot, a measurement or a link",
     "au.how.3.title": "You receive the report",
-    "au.how.3.desc": "One page for the manager with the biggest risks, then every finding in detail. Ready to forward to your webmaster or your agency",
+    "au.how.3.desc": "A PDF: a one-page summary for management with the biggest risks, then every finding in detail and a checklist. Ready to forward to your webmaster or agency",
     "au.ex.label": "One finding, as it appears in the report",
     "au.ex.sev": "Critical",
     "au.ex.area": "Security & privacy",
     "au.ex.title": "Analytics cookies are set before the visitor agrees",
     "au.ex.what.l": "What we saw",
     "au.ex.what": "Google Analytics places its cookies the moment the home page opens. There is no consent banner",
+    "au.ex.proof.l": "Evidence",
+    "au.ex.proof": "Screenshot of the cookies set on the first visit, before any click",
     "au.ex.why.l": "Why it matters",
-    "au.ex.why": "In France the CNIL can sanction this, and it is one of the first things it checks",
+    "au.ex.why": "In France, the CNIL fines websites for this, and cookies are one of its regular inspection topics",
     "au.ex.fix.l": "How to fix it",
-    "au.ex.fix": "Add a consent banner, switch on Google Consent Mode, and list every tool in the privacy policy",
+    "au.ex.fix": "Add a consent banner that keeps Google Analytics off until the visitor agrees, and list every tool in the privacy policy",
     "au.ex.who.l": "Who does it",
     "au.ex.who": "Your webmaster",
-    "au.ex.eff.l": "Effort",
-    "au.ex.eff": "About half a day",
+    "au.ex.sample": "See a full sample report",
+    "au.ex.sample.note": "PDF, 4 pages",
     "au.price.label": "Prices",
-    "au.price.title": "Two audits, one fixed price each",
-    "au.price.desc": "Agreed before we start, per site. No subscription, no surprise at the end",
+    "au.price.title": "Choose your audit",
+    "au.price.desc": "A fixed price per site, confirmed in a quote before we start. No subscription, nothing added at the end",
     "au.p.choose": "Order this audit",
-    "au.p.ess.name": "Audit Essentiel",
-    "au.p.ess.for": "For a small site, or a first honest look",
+    "au.p.ess.name": "Essential Audit",
+    "au.p.ess.for": "For a small site, or a first check-up",
     "au.p.ess.price": "€190",
     "au.p.ess.items": [
       "Up to 20 pages",
       "Security, speed, search, design and accessibility",
-      "A summary for the manager and a detailed list for the webmaster",
-      "What, why, how and who for every finding",
+      "PDF report: a summary for management, a detailed list for the webmaster",
+      "What, why, how and who for every finding, with evidence",
       "Report within 5 working days"
     ],
-    "au.p.full.name": "Audit Complet",
-    "au.p.full.badge": "Most complete",
-    "au.p.full.for": "For a site that carries the business",
+    "au.p.full.name": "Complete Audit",
+    "au.p.full.badge": "Recommended",
+    "au.p.full.for": "For a site your business depends on",
     "au.p.full.price": "€450",
     "au.p.full.items": [
-      "The whole site, in every language",
-      "Forms tested on iPhone and Android",
+      "Up to 100 pages, in every language",
+      "Everything in the Essential Audit",
+      "Forms tested on a real iPhone and a real Android phone",
       "Email and domain protection (SPF, DKIM, DMARC)",
       "Visibility in AI assistants",
-      "One re-check after your fixes, included",
-      "14 days of questions by email",
+      "One re-check within 3 months, included",
+      "14 days of follow-up questions by email",
       "Report within 10 working days"
     ],
     "au.p.opt.name": "Re-check",
     "au.p.opt.price": "€90",
-    "au.p.opt.desc": "For the Essentiel: once your team has made the fixes, we go through every finding again and mark what is done",
-    "au.rule.label": "Our rule",
-    "au.rule.title": "We audit, your team fixes",
-    "au.rule.body": "Fixing a site means working inside its systems: the hosting, the DNS, the mail server, the CMS. Your webmaster or agency knows them, and an outsider with a temporary password is a risk. So we do one thing and do it carefully: an independent look, and a report precise enough to act on",
+    "au.p.opt.desc": "For the Essential Audit, within 3 months of the report: once your team has made the fixes, we go through every finding again and mark what is done",
+    "au.p.fix.name": "Fixes by us",
+    "au.p.fix.price": "On quote",
+    "au.p.fix.desc": "If you have no webmaster or IT team, we can quote the fixes separately once the report is delivered. We decide site by site",
+    "au.price.vat": "VAT not applicable, art. 293 B of the French tax code (CGI)",
+    "au.rule.label": "After the report",
+    "au.rule.title": "Who makes the fixes?",
+    "au.rule.body": "Usually your webmaster or agency: they know the hosting, the DNS, the mail server and the CMS. If you have no one to do it, no webmaster and no IT team, tell us. We can take on the fixes as a separate job, with its own quote and our own access, which you remove when we are done. We decide site by site, and the report is the same whether you hire us for the fixes or not",
     "au.rule.items": [
-      "No password or access needed",
-      "Non-intrusive checks only: we see what any visitor sees",
+      "No password or access needed for the audit",
+      "Non-intrusive checks only: we look at what is public",
+      "Your report stays confidential: we never publish findings or name your site without your consent",
       "Only sites you own or manage: you confirm it when ordering",
       "A list of risks and fixes, not legal advice or a security guarantee"
     ],
@@ -604,32 +612,84 @@
     "au.faq": [
       {
         "q": "Do you need access to my site?",
-        "a": "No. No password, no admin account, no code. We only look at what any visitor or search engine can see"
+        "a": "No. No password, no admin account, no access to your code. For the audit we only look at what any visitor or search engine can see"
       },
       {
         "q": "Do you fix the problems you find?",
-        "a": "No, by choice. Fixing means working inside your systems, and your webmaster or agency knows them better. Every finding says exactly what to change and who should do it"
+        "a": "Usually your webmaster or agency does, and every finding says exactly what to change. If you have no one to do it, ask us: once the report is delivered, we can quote the fixes as a separate job. We decide site by site"
       },
       {
         "q": "How long does it take?",
-        "a": "The Audit Essentiel arrives within 5 working days, the Audit Complet within 10, counted from the day we confirm your order"
+        "a": "The Essential Audit arrives within 5 working days and the Complete Audit within 10, counted from payment of the invoice. The date is written on the quote"
+      },
+      {
+        "q": "How does payment work?",
+        "a": "On invoice, before the audit starts. First you get a quote with the price and the delivery date, so you know exactly what you are paying for and when the report will arrive"
       },
       {
         "q": "Which sites can you audit?",
-        "a": "Any public site: WordPress, Wix, Webflow, Shopify, Squarespace or custom code. Only sites you own or manage"
+        "a": "Any public site: WordPress, Wix, Webflow, Shopify, Squarespace or custom code. Only sites you own or manage, for companies, self-employed professionals and associations. For more than 100 pages, ask us for a quote"
       },
       {
         "q": "In which language is the report?",
-        "a": "French, English, Russian or Spanish: you choose when ordering"
+        "a": "French, English, Russian or Spanish, as you choose when ordering. It comes as a PDF"
+      },
+      {
+        "q": "Can I see a sample report?",
+        "a": "Yes: a 4-page excerpt built from real findings from our audits, all fixed since, with the sites hidden",
+        "link": "Open the sample (PDF)"
       },
       {
         "q": "Is it a certificate of legal compliance?",
         "a": "No. We point out the risks we see, for example around cookies or the privacy policy, and how to reduce them. It is not legal advice, and no audit can guarantee that a site will never be attacked"
       }
     ],
+    "au.terms.title": "Audit terms",
+    "au.terms": [
+      {
+        "h": "Who can order",
+        "p": "The audit is for companies, self-employed professionals and associations, for a site they own or manage."
+      },
+      {
+        "h": "Ordering",
+        "p": "We send a quote with the chosen audit, the number of pages, the languages, the price and the delivery date. The order is firm once you accept it."
+      },
+      {
+        "h": "Payment",
+        "p": "On invoice, before the audit starts. VAT not applicable, art. 293 B of the French tax code (CGI). Late payment incurs penalties of three times the French legal interest rate and a fixed €40 recovery fee."
+      },
+      {
+        "h": "Timing and delivery",
+        "p": "5 working days for the Essential Audit, 10 for the Complete Audit, counted from payment. The report is sent by email as a PDF, in the language you chose."
+      },
+      {
+        "h": "Method",
+        "p": "Non-intrusive checks of what is public, using automated tools and manual review. We never ask for a password or access."
+      },
+      {
+        "h": "Cancellation",
+        "p": "Free until the audit starts: we refund the full amount paid. Once the audit has started, it is no longer refundable."
+      },
+      {
+        "h": "After the report",
+        "p": "A re-check within 3 months: included in the Complete Audit, €90 for the Essential Audit. With the Complete Audit, 14 days of questions by email. Fixes are not part of the audit; if we take them on, they get a separate quote."
+      },
+      {
+        "h": "Confidentiality",
+        "p": "The report goes to you alone. We never publish findings or name your site without your written consent."
+      },
+      {
+        "h": "Limits",
+        "p": "The report describes the site as it was on the day of the audit. It is not legal advice, a certification or a guarantee against attacks. Our liability is limited to the price paid for the audit."
+      },
+      {
+        "h": "Governing law",
+        "p": "These terms are governed by French law. If a translation differs, the French version prevails."
+      }
+    ],
     "au.final.title": "Want to know where your site stands?",
     "au.final.sub": "Send the address, we reply with a date",
-    "au.final.body": "Tell us which site and which audit you would like. We confirm the price and the delivery date before anything starts",
+    "au.final.body": "Tell us which site and which audit you would like. We send a quote with the price and the delivery date before anything starts",
     "aub.title": "Already have a website?",
     "aub.body": "Find out what to fix first: security, speed, search and design",
     "aub.body2": "An independent report your team can act on",
@@ -1113,11 +1173,11 @@
     "nf.contact.d": "Расскажите, что нужно — ответим за день-два",
     "hero.art.alt": "Босой человек поливает из лейки молодые деревца, растущие из холмиков земли в белой комнате",
     "au.meta.title": "Аудит сайта — безопасность, скорость, SEO и дизайн | GreDami",
-    "au.meta.desc": "Независимый аудит сайта: безопасность и персональные данные, скорость, поиск и видимость в ИИ, дизайн и доступность. Понятный отчёт с приоритетами, без доступа к вашим системам. От 190 €",
+    "au.meta.desc": "Независимый аудит сайта: безопасность, персональные данные, скорость, SEO, дизайн и доступность. Понятный PDF-отчёт с приоритетами, без доступов. От 190 €",
     "au.label": "Аудит сайта",
-    "au.title": "Ваш сайт защищён, быстро грузится и его легко найти?",
-    "au.sub": "Независимый аудит, понятный отчёт и план, по которому ваша команда сможет работать",
-    "au.desc": "Мы проверяем сайт страница за страницей, на компьютере и на телефоне: безопасность и персональные данные, скорость, поиск, дизайн и доступность. Вы получаете отчёт: что исправить в первую очередь, почему это важно и кто должен это сделать",
+    "au.title": "Ваш сайт защищён, быстро открывается и легко находится в поиске?",
+    "au.sub": "Независимый аудит и понятный отчёт, по которому ваша команда сможет идти пункт за пунктом",
+    "au.desc": "Мы проходим сайт страница за страницей, на компьютере и на телефоне: безопасность и персональные данные, скорость, поиск, дизайн и доступность. В PDF-отчёте написано, что исправить в первую очередь, почему это важно и кто должен этим заняться",
     "au.cta": "Заказать аудит",
     "au.cta2": "Посмотреть цены",
     "au.facts": [
@@ -1126,15 +1186,15 @@
       "Фиксированная цена, от 190 €"
     ],
     "au.chk.label": "Что мы проверяем",
-    "au.chk.title": "Шесть областей, один внимательный взгляд",
-    "au.chk.desc": "Каждую область проверяем так, как её видят посетители и поисковики: на настоящих страницах, на компьютере и на телефоне",
+    "au.chk.title": "От безопасности до доступности",
+    "au.chk.desc": "Мы проверяем всё так, как сайт видят посетители и поисковики: на живых страницах, на компьютере и на телефоне. Опираемся на открытые правила: GDPR и рекомендации CNIL, WCAG 2.2 и Core Web Vitals от Google",
     "au.chk.1.cat": "Безопасность",
-    "au.chk.1.name": "Безопасность и данные",
+    "au.chk.1.name": "Безопасность и персональные данные",
     "au.chk.1.desc": "Защита, которая должна быть у любого сайта, и что он делает с данными посетителей",
     "au.chk.1.items": [
       "HTTPS и заголовки безопасности",
       "Cookies и баннер согласия",
-      "Политика конфиденциальности и то, что сайт загружает на самом деле",
+      "Совпадает ли политика конфиденциальности с тем, что сайт загружает",
       "Формы и куда уходят их данные"
     ],
     "au.chk.2.cat": "Скорость",
@@ -1147,11 +1207,11 @@
       "Сторонние скрипты"
     ],
     "au.chk.3.cat": "Поиск",
-    "au.chk.3.name": "Поиск и видимость в ИИ",
-    "au.chk.3.desc": "Понимают ли Google и ИИ-ассистенты, кто вы и что предлагаете",
+    "au.chk.3.name": "Поиск",
+    "au.chk.3.desc": "Понимает ли Google, кто вы и что предлагаете. ИИ-ассистентов проверяем в Полном аудите",
     "au.chk.3.items": [
       "Заголовки, описания и подзаголовки",
-      "Sitemap, robots и canonical",
+      "Sitemap, robots.txt и canonical",
       "Структурированные данные",
       "Битые ссылки и пустые страницы"
     ],
@@ -1162,85 +1222,93 @@
       "Первый экран и главная кнопка",
       "Вёрстка на телефоне и меню",
       "Формы и всплывающие окна",
-      "Цифры и факты, которые не противоречат друг другу"
+      "Согласованность цифр и фактов"
     ],
     "au.chk.5.cat": "Доступность",
     "au.chk.5.name": "Доступность",
-    "au.chk.5.desc": "Могут ли сайтом пользоваться все, в том числе с экранным диктором или с клавиатуры",
+    "au.chk.5.desc": "Могут ли пользоваться сайтом все, в том числе с экранным диктором или только с клавиатуры. С июня 2025 года European Accessibility Act требует этого от многих интернет-магазинов",
     "au.chk.5.items": [
       "Описания картинок (alt)",
       "Структура заголовков",
       "Контраст и размер текста",
       "Навигация с клавиатуры"
     ],
-    "au.chk.6.cat": "Audit Complet",
+    "au.chk.6.cat": "Только в Полном аудите",
     "au.chk.6.name": "Почта и домен",
-    "au.chk.6.desc": "Можно ли отправить письмо от вашего имени и что ваш домен выдаёт о себе",
+    "au.chk.6.desc": "Можно ли отправить письмо от вашего имени и что лишнего видно в настройках домена",
     "au.chk.6.items": [
       "SPF, DKIM и DMARC",
       "Настройка домена и DNS",
-      "Технические детали на виду",
-      "Адреса и идентификаторы в коде"
+      "Технические детали в открытом доступе",
+      "Адреса почты и идентификаторы в коде"
     ],
     "au.how.label": "Как это работает",
     "au.how.title": "Три шага, без встреч",
-    "au.how.desc": "Всё происходит по почте. Вы ничего не устанавливаете и никогда не даёте нам пароль",
-    "au.how.1.title": "Вы присылаете адрес",
-    "au.how.1.desc": "Через форму, с выбранным аудитом. Вы подтверждаете, что сайт ваш или что вы им управляете, а мы отвечаем датой готовности",
+    "au.how.desc": "Всё общение — по электронной почте. Вы ничего не устанавливаете и не сообщаете нам никаких паролей",
+    "au.how.1.title": "Вы присылаете адрес сайта",
+    "au.how.1.desc": "Через форму, выбрав аудит и подтвердив, что сайт ваш или что вы им управляете. Мы присылаем смету с датой готовности, а работа начинается после оплаты счёта",
     "au.how.2.title": "Мы проверяем сайт",
-    "au.how.2.desc": "Так, как его видят посетитель и поисковик: страница за страницей, на компьютере и на телефоне. Каждый вывод проверяется дважды, прежде чем попасть в отчёт",
+    "au.how.2.desc": "Так, как его видят посетитель и поисковик: страница за страницей, на компьютере и на телефоне. Каждое замечание проверяется дважды и подкреплено доказательством: скриншотом, замером или ссылкой",
     "au.how.3.title": "Вы получаете отчёт",
-    "au.how.3.desc": "Одна страница для руководителя с главными рисками, затем каждый вывод подробно. Его можно сразу переслать веб-мастеру или агентству",
-    "au.ex.label": "Один вывод, как он выглядит в отчёте",
+    "au.how.3.desc": "PDF: одна страница для руководителя с главными рисками, затем все замечания подробно и чек-лист. Его можно сразу переслать веб-мастеру или агентству",
+    "au.ex.label": "Одно замечание — так, как оно выглядит в отчёте",
     "au.ex.sev": "Критично",
-    "au.ex.area": "Безопасность и данные",
+    "au.ex.area": "Безопасность и персональные данные",
     "au.ex.title": "Cookies аналитики ставятся до согласия посетителя",
     "au.ex.what.l": "Что мы увидели",
     "au.ex.what": "Google Analytics ставит свои cookies сразу при открытии главной страницы. Баннера согласия нет",
+    "au.ex.proof.l": "Доказательство",
+    "au.ex.proof": "Скриншот cookies, которые сайт ставит при первом заходе, ещё до любого клика",
     "au.ex.why.l": "Почему это важно",
-    "au.ex.why": "Во Франции за это может наказать CNIL, и это одно из первого, что она проверяет",
+    "au.ex.why": "Во Франции CNIL штрафует за это, и cookies — одна из постоянных тем её проверок",
     "au.ex.fix.l": "Как исправить",
-    "au.ex.fix": "Добавить баннер согласия, включить Google Consent Mode и перечислить все сервисы в политике конфиденциальности",
-    "au.ex.who.l": "Кто делает",
+    "au.ex.fix": "Поставить баннер согласия, который не запускает Google Analytics, пока посетитель не согласится, и перечислить все сервисы в политике конфиденциальности",
+    "au.ex.who.l": "Кто исправляет",
     "au.ex.who": "Ваш веб-мастер",
-    "au.ex.eff.l": "Сложность",
-    "au.ex.eff": "Примерно полдня",
+    "au.ex.sample": "Посмотреть образец отчёта целиком",
+    "au.ex.sample.note": "PDF, 4 страницы",
     "au.price.label": "Цены",
-    "au.price.title": "Два аудита, у каждого фиксированная цена",
-    "au.price.desc": "Согласуется до начала работы, за один сайт. Без подписки и без сюрпризов в конце",
+    "au.price.title": "Выберите аудит",
+    "au.price.desc": "Фиксированная цена за один сайт, закреплённая в смете до начала работы. Без подписки и без доплат в конце",
     "au.p.choose": "Заказать этот аудит",
-    "au.p.ess.name": "Audit Essentiel",
-    "au.p.ess.for": "Для небольшого сайта или первого честного взгляда",
+    "au.p.ess.name": "Базовый аудит",
+    "au.p.ess.for": "Для небольшого сайта или первой проверки",
     "au.p.ess.price": "190 €",
     "au.p.ess.items": [
       "До 20 страниц",
       "Безопасность, скорость, поиск, дизайн и доступность",
-      "Резюме для руководителя и подробный список для веб-мастера",
-      "Что, почему, как и кто — для каждого вывода",
+      "PDF-отчёт: резюме для руководителя и подробный список для веб-мастера",
+      "В каждом замечании: что, почему, как и кто, с доказательством",
       "Отчёт за 5 рабочих дней"
     ],
-    "au.p.full.name": "Audit Complet",
-    "au.p.full.badge": "Самый полный",
-    "au.p.full.for": "Для сайта, на котором держится бизнес",
+    "au.p.full.name": "Полный аудит",
+    "au.p.full.badge": "Рекомендуем",
+    "au.p.full.for": "Для сайта, от которого зависит бизнес",
     "au.p.full.price": "450 €",
     "au.p.full.items": [
-      "Весь сайт, на всех языках",
-      "Формы проверены на iPhone и Android",
+      "До 100 страниц, на всех языках сайта",
+      "Всё, что входит в Базовый аудит",
+      "Проверка форм на настоящих iPhone и Android",
       "Защита почты и домена (SPF, DKIM, DMARC)",
       "Видимость в ИИ-ассистентах",
-      "Одна повторная проверка после исправлений включена",
-      "14 дней вопросов по почте",
+      "Одна повторная проверка в течение 3 месяцев — включена",
+      "14 дней отвечаем на вопросы по почте",
       "Отчёт за 10 рабочих дней"
     ],
     "au.p.opt.name": "Повторная проверка",
     "au.p.opt.price": "90 €",
-    "au.p.opt.desc": "К Essentiel: когда ваша команда всё исправит, мы заново проходим каждый вывод и отмечаем, что сделано",
-    "au.rule.label": "Наше правило",
-    "au.rule.title": "Мы проверяем, ваша команда исправляет",
-    "au.rule.body": "Исправлять сайт — значит работать внутри его систем: хостинга, DNS, почтового сервера, CMS. Ваш веб-мастер или агентство их знает, а посторонний человек с временным паролем — это риск. Поэтому мы делаем одно дело, но тщательно: независимый взгляд и отчёт, по которому можно сразу действовать",
+    "au.p.opt.desc": "К Базовому аудиту, в течение 3 месяцев после отчёта: когда ваша команда внесёт исправления, мы заново проходим каждое замечание и отмечаем, что сделано",
+    "au.p.fix.name": "Исправления нашими силами",
+    "au.p.fix.price": "По смете",
+    "au.p.fix.desc": "Если у вас нет веб-мастера или IT-отдела, после отчёта мы можем отдельно оценить исправления. Решаем по каждому сайту",
+    "au.price.vat": "НДС не применяется (ст. 293 B Налогового кодекса Франции)",
+    "au.rule.label": "После отчёта",
+    "au.rule.title": "Кто вносит исправления?",
+    "au.rule.body": "Обычно ваш веб-мастер или агентство: они знают хостинг, DNS, почтовый сервер и CMS. Если исправлять некому — нет ни веб-мастера, ни IT-отдела, — напишите нам. Мы можем взять исправления на себя отдельной работой: со своей сметой и отдельным доступом, который вы закроете, когда мы закончим. Решаем по каждому сайту, а отчёт один и тот же, закажете вы у нас исправления или нет",
     "au.rule.items": [
-      "Не нужны пароли и доступы",
-      "Только пассивные проверки: мы видим то же, что любой посетитель",
+      "Для аудита не нужны пароли и доступы",
+      "Только пассивные проверки: смотрим то, что открыто всем",
+      "Отчёт конфиденциален: мы не публикуем замечания и не называем ваш сайт без вашего согласия",
       "Только сайты, которыми вы владеете или управляете: вы подтверждаете это при заказе",
       "Список рисков и исправлений, а не юридическая консультация и не гарантия безопасности"
     ],
@@ -1248,32 +1316,84 @@
     "au.faq": [
       {
         "q": "Вам нужен доступ к моему сайту?",
-        "a": "Нет. Ни пароля, ни админки, ни кода. Мы смотрим только на то, что видит любой посетитель или поисковик"
+        "a": "Нет. Ни пароля, ни админки, ни доступа к коду. Для аудита мы смотрим только то, что видит любой посетитель или поисковик"
       },
       {
         "q": "Вы исправляете найденные проблемы?",
-        "a": "Нет, это наш выбор. Исправления требуют работы внутри ваших систем, а ваш веб-мастер или агентство знает их лучше. В каждом выводе написано, что именно поменять и кто должен это сделать"
+        "a": "Обычно это делает ваш веб-мастер или агентство: в каждом замечании написано, что именно поменять. Если исправлять некому, спросите нас — после отчёта мы можем отдельно оценить исправления. Решаем по каждому сайту"
       },
       {
         "q": "Сколько это занимает?",
-        "a": "Audit Essentiel готов за 5 рабочих дней, Audit Complet за 10, считая со дня подтверждения заказа"
+        "a": "Базовый аудит готов за 5 рабочих дней, Полный — за 10, считая со дня оплаты счёта. Дата указана в смете"
+      },
+      {
+        "q": "Как проходит оплата?",
+        "a": "По счёту, до начала аудита. Сначала вы получаете смету с ценой и датой готовности, поэтому точно знаете, за что платите и когда придёт отчёт"
       },
       {
         "q": "Какие сайты вы проверяете?",
-        "a": "Любой публичный сайт: WordPress, Wix, Webflow, Shopify, Squarespace или собственный код. Только сайты, которыми вы владеете или управляете"
+        "a": "Любой публичный сайт: WordPress, Wix, Webflow, Shopify, Squarespace или собственная разработка. Только сайты, которыми вы владеете или управляете, — для компаний, индивидуальных предпринимателей и ассоциаций. Если страниц больше 100, запросите смету"
       },
       {
         "q": "На каком языке отчёт?",
-        "a": "На французском, английском, русском или испанском: выбираете при заказе"
+        "a": "На французском, английском, русском или испанском — выбираете при заказе. Отчёт приходит в PDF"
       },
       {
-        "q": "Это сертификат юридического соответствия?",
+        "q": "Можно посмотреть образец отчёта?",
+        "a": "Да: выдержка на 4 страницы из настоящих замечаний наших аудитов, все уже исправлены, сайты скрыты",
+        "link": "Открыть образец (PDF)"
+      },
+      {
+        "q": "Это заключение о соответствии закону?",
         "a": "Нет. Мы указываем риски, которые видим, например с cookies или политикой конфиденциальности, и как их снизить. Это не юридическая консультация, и никакой аудит не гарантирует, что сайт никогда не взломают"
       }
     ],
+    "au.terms.title": "Условия аудита",
+    "au.terms": [
+      {
+        "h": "Кто может заказать",
+        "p": "Аудит проводится для компаний, индивидуальных предпринимателей и ассоциаций — для сайта, которым они владеют или управляют."
+      },
+      {
+        "h": "Заказ",
+        "p": "Мы присылаем смету: выбранный аудит, число страниц, языки, цена и дата готовности. Заказ подтверждён, когда вы её принимаете."
+      },
+      {
+        "h": "Оплата",
+        "p": "По счёту, до начала аудита. НДС не применяется (ст. 293 B Налогового кодекса Франции). За просрочку оплаты начисляются пени в размере трёхкратной законной процентной ставки Франции и фиксированная компенсация 40 € за взыскание."
+      },
+      {
+        "h": "Сроки и передача",
+        "p": "Базовый аудит — 5 рабочих дней, Полный — 10, считая со дня оплаты. Отчёт приходит по электронной почте в PDF, на выбранном языке."
+      },
+      {
+        "h": "Метод",
+        "p": "Только пассивные проверки того, что открыто всем: автоматические инструменты и ручная проверка. Мы никогда не просим пароли и доступы."
+      },
+      {
+        "h": "Отмена",
+        "p": "Бесплатно, пока аудит не начался: возвращаем всю оплаченную сумму. После начала работы деньги не возвращаются."
+      },
+      {
+        "h": "После отчёта",
+        "p": "Повторная проверка в течение 3 месяцев: в Полном аудите она включена, к Базовому стоит 90 €. С Полным аудитом — 14 дней ответов на вопросы по почте. Исправления в аудит не входят; если мы берём их на себя, на них составляется отдельная смета."
+      },
+      {
+        "h": "Конфиденциальность",
+        "p": "Отчёт получаете только вы. Мы не публикуем замечания и не называем ваш сайт без вашего письменного согласия."
+      },
+      {
+        "h": "Ограничения",
+        "p": "Отчёт описывает сайт на дату аудита. Это не юридическая консультация, не сертификат и не гарантия защиты от атак. Наша ответственность ограничена ценой аудита."
+      },
+      {
+        "h": "Применимое право",
+        "p": "Условия регулируются правом Франции. При расхождении переводов действует французская версия."
+      }
+    ],
     "au.final.title": "Хотите узнать, в каком состоянии ваш сайт?",
-    "au.final.sub": "Пришлите адрес, мы ответим датой",
-    "au.final.body": "Напишите, какой сайт и какой аудит вам нужен. Мы подтвердим цену и дату готовности до начала работы",
+    "au.final.sub": "Пришлите адрес сайта — мы назовём дату",
+    "au.final.body": "Напишите, какой сайт и какой аудит вам нужен. До начала работы мы пришлём смету с ценой и датой готовности",
     "aub.title": "У вас уже есть сайт?",
     "aub.body": "Узнайте, что исправить в первую очередь: безопасность, скорость, поиск и дизайн",
     "aub.body2": "Независимый отчёт, по которому ваша команда сможет действовать",
@@ -1757,28 +1877,28 @@
     "nf.contact.d": "Dites-nous ce dont vous avez besoin — réponse sous un ou deux jours",
     "hero.art.alt": "Une personne pieds nus arrose de jeunes arbres qui poussent sur des monticules de terre, dans une pièce blanche",
     "au.meta.title": "Audit de site web — sécurité, vitesse, SEO et design | GreDami",
-    "au.meta.desc": "Un audit indépendant de votre site : sécurité et données personnelles, vitesse, référencement et visibilité dans l'IA, design et accessibilité. Un rapport clair et priorisé, sans accès à vos systèmes. À partir de 190 €",
+    "au.meta.desc": "Audit indépendant de votre site : sécurité, RGPD, vitesse, référencement, design et accessibilité. Rapport PDF clair et priorisé, sans accès. Dès 190 €",
     "au.label": "Audit de site web",
     "au.title": "Votre site est‑il sûr, rapide et facile à trouver ?",
-    "au.sub": "Un audit indépendant, un rapport clair, un plan que votre équipe peut suivre",
-    "au.desc": "Nous vérifions votre site page par page, sur ordinateur et sur téléphone : sécurité et données personnelles, vitesse, référencement, design et accessibilité. Vous recevez un rapport qui dit quoi corriger en premier, pourquoi c'est important et qui doit le faire",
+    "au.sub": "Un audit indépendant et un rapport clair, que votre équipe peut suivre point par point",
+    "au.desc": "Nous passons votre site en revue page par page, sur ordinateur et sur téléphone : sécurité et données personnelles, vitesse, référencement, design et accessibilité. Le rapport PDF indique quoi corriger en priorité, pourquoi et par qui",
     "au.cta": "Commander un audit",
     "au.cta2": "Voir les tarifs",
     "au.facts": [
       "Rapport sous 5 à 10 jours ouvrés",
       "Aucun accès à vos systèmes",
-      "Prix fixe, à partir de 190 €"
+      "Prix forfaitaire, à partir de 190 €"
     ],
     "au.chk.label": "Ce que nous vérifions",
-    "au.chk.title": "Six domaines, un regard attentif",
-    "au.chk.desc": "Chaque domaine est vérifié tel que le voient vos visiteurs et les moteurs de recherche : sur les vraies pages, sur ordinateur et sur téléphone",
+    "au.chk.title": "De la sécurité à l'accessibilité",
+    "au.chk.desc": "Nous vérifions tout comme le voient vos visiteurs et les moteurs de recherche : sur les pages en ligne, sur ordinateur et sur téléphone. Nous nous appuyons sur des référentiels publics : le RGPD et les recommandations de la CNIL, les WCAG 2.2 et les Core Web Vitals de Google",
     "au.chk.1.cat": "Sécurité",
     "au.chk.1.name": "Sécurité et RGPD",
     "au.chk.1.desc": "Les protections que tout site devrait avoir, et ce qu'il fait des données de ses visiteurs",
     "au.chk.1.items": [
       "HTTPS et en-têtes de sécurité",
       "Cookies et bandeau de consentement",
-      "Politique de confidentialité face à ce que le site charge vraiment",
+      "Politique de confidentialité comparée à ce que le site charge réellement",
       "Formulaires et destination des données"
     ],
     "au.chk.2.cat": "Vitesse",
@@ -1791,11 +1911,11 @@
       "Scripts tiers"
     ],
     "au.chk.3.cat": "Référencement",
-    "au.chk.3.name": "Référencement et IA",
-    "au.chk.3.desc": "Si Google et les assistants IA comprennent qui vous êtes et ce que vous proposez",
+    "au.chk.3.name": "Référencement",
+    "au.chk.3.desc": "Google comprend-il qui vous êtes et ce que vous proposez ? Les assistants IA sont vérifiés dans l'Audit Complet",
     "au.chk.3.items": [
       "Titres, descriptions et intertitres",
-      "Sitemap, robots et canonical",
+      "Sitemap, robots.txt et balises canonical",
       "Données structurées",
       "Liens cassés et pages vides"
     ],
@@ -1810,118 +1930,178 @@
     ],
     "au.chk.5.cat": "Accessibilité",
     "au.chk.5.name": "Accessibilité",
-    "au.chk.5.desc": "Si tout le monde peut utiliser le site, y compris avec un lecteur d'écran ou un clavier",
+    "au.chk.5.desc": "Le site est-il utilisable par tous, y compris avec un lecteur d'écran ou au clavier ? Depuis juin 2025, l'European Accessibility Act l'impose à de nombreux sites marchands",
     "au.chk.5.items": [
       "Descriptions des images (alt)",
       "Structure des titres",
       "Contraste et taille du texte",
       "Navigation au clavier"
     ],
-    "au.chk.6.cat": "Audit Complet",
+    "au.chk.6.cat": "Audit Complet uniquement",
     "au.chk.6.name": "E-mail et domaine",
-    "au.chk.6.desc": "Si quelqu'un peut envoyer des e-mails en se faisant passer pour vous, et ce que votre domaine laisse voir",
+    "au.chk.6.desc": "Quelqu'un peut-il envoyer des e-mails en votre nom, et que révèle la configuration de votre domaine ?",
     "au.chk.6.items": [
       "SPF, DKIM et DMARC",
       "Configuration du domaine et des DNS",
-      "Détails techniques laissés visibles",
-      "Adresses et identifiants dans le code"
+      "Détails techniques visibles publiquement",
+      "Adresses e-mail et identifiants exposés dans le code"
     ],
     "au.how.label": "Comment ça marche",
     "au.how.title": "Trois étapes, sans réunion",
-    "au.how.desc": "Tout se passe par e-mail. Vous n'installez rien et ne nous donnez jamais de mot de passe",
-    "au.how.1.title": "Vous envoyez l'adresse",
-    "au.how.1.desc": "Par le formulaire, avec l'audit choisi. Vous confirmez que le site est le vôtre ou que vous le gérez, et nous répondons avec la date de livraison",
+    "au.how.desc": "Tout se passe par e-mail. Vous n'installez rien et ne nous communiquez aucun mot de passe",
+    "au.how.1.title": "Vous nous envoyez l'adresse du site",
+    "au.how.1.desc": "Par le formulaire, avec l'audit choisi, en confirmant que le site vous appartient ou que vous le gérez. Nous envoyons un devis avec la date de livraison ; l'audit commence dès le paiement de la facture",
     "au.how.2.title": "Nous vérifions le site",
-    "au.how.2.desc": "Comme le voient un visiteur et un moteur de recherche : page par page, sur ordinateur et sur téléphone. Chaque constat est vérifié deux fois avant d'entrer dans le rapport",
+    "au.how.2.desc": "Comme le voient un visiteur et un moteur de recherche : page par page, sur ordinateur et sur téléphone. Chaque constat est vérifié deux fois et accompagné de sa preuve : capture, mesure ou lien",
     "au.how.3.title": "Vous recevez le rapport",
-    "au.how.3.desc": "Une page pour la direction avec les risques principaux, puis chaque constat en détail. Prêt à transmettre à votre webmaster ou à votre agence",
+    "au.how.3.desc": "Un PDF : une synthèse d'une page pour la direction avec les principaux risques, puis chaque constat en détail et une liste de contrôle. Prêt à transmettre à votre webmaster ou à votre agence",
     "au.ex.label": "Un constat, tel qu'il apparaît dans le rapport",
     "au.ex.sev": "Critique",
     "au.ex.area": "Sécurité et RGPD",
     "au.ex.title": "Les cookies de mesure d'audience sont déposés avant le consentement",
     "au.ex.what.l": "Ce que nous avons vu",
     "au.ex.what": "Google Analytics dépose ses cookies dès l'ouverture de la page d'accueil. Il n'y a pas de bandeau de consentement",
+    "au.ex.proof.l": "Preuve",
+    "au.ex.proof": "Capture des cookies déposés à la première visite, avant tout clic",
     "au.ex.why.l": "Pourquoi c'est important",
-    "au.ex.why": "Risque de sanction de la CNIL : c'est l'un des premiers points qu'elle contrôle",
+    "au.ex.why": "La CNIL sanctionne ce manquement, et les cookies font partie de ses contrôles réguliers",
     "au.ex.fix.l": "Comment corriger",
-    "au.ex.fix": "Ajouter un bandeau de consentement, activer Google Consent Mode et citer chaque outil dans la politique de confidentialité",
+    "au.ex.fix": "Ajouter un bandeau de consentement qui bloque Google Analytics jusqu'à l'accord du visiteur, et citer chaque outil dans la politique de confidentialité",
     "au.ex.who.l": "Qui s'en charge",
     "au.ex.who": "Votre webmaster",
-    "au.ex.eff.l": "Effort",
-    "au.ex.eff": "Environ une demi-journée",
+    "au.ex.sample": "Voir un exemple de rapport complet",
+    "au.ex.sample.note": "PDF, 4 pages",
     "au.price.label": "Tarifs",
-    "au.price.title": "Deux audits, un prix fixe chacun",
-    "au.price.desc": "Convenu avant de commencer, par site. Sans abonnement, sans surprise à la fin",
+    "au.price.title": "Choisissez votre audit",
+    "au.price.desc": "Un prix forfaitaire par site, confirmé par devis avant de commencer. Sans abonnement, rien d'ajouté à la fin",
     "au.p.choose": "Commander cet audit",
     "au.p.ess.name": "Audit Essentiel",
-    "au.p.ess.for": "Pour un petit site, ou un premier regard honnête",
+    "au.p.ess.for": "Pour un petit site, ou pour un premier bilan",
     "au.p.ess.price": "190 €",
     "au.p.ess.items": [
       "Jusqu'à 20 pages",
       "Sécurité, vitesse, référencement, design et accessibilité",
-      "Une synthèse pour la direction et une liste détaillée pour le webmaster",
-      "Quoi, pourquoi, comment et qui pour chaque constat",
+      "Rapport PDF : une synthèse pour la direction, une liste détaillée pour le webmaster",
+      "Quoi, pourquoi, comment et qui pour chaque constat, avec la preuve",
       "Rapport sous 5 jours ouvrés"
     ],
     "au.p.full.name": "Audit Complet",
-    "au.p.full.badge": "Le plus complet",
-    "au.p.full.for": "Pour un site qui porte l'activité",
+    "au.p.full.badge": "Recommandé",
+    "au.p.full.for": "Pour un site dont dépend votre activité",
     "au.p.full.price": "450 €",
     "au.p.full.items": [
-      "Tout le site, dans toutes ses langues",
-      "Formulaires testés sur iPhone et Android",
+      "Jusqu'à 100 pages, dans toutes les langues du site",
+      "Tout ce que comprend l'Audit Essentiel",
+      "Formulaires testés sur un vrai iPhone et un vrai Android",
       "Protection de l'e-mail et du domaine (SPF, DKIM, DMARC)",
       "Visibilité dans les assistants IA",
-      "Une contre-vérification après vos corrections, incluse",
-      "14 jours de questions par e-mail",
+      "Une contre-vérification sous 3 mois, incluse",
+      "14 jours pour poser vos questions par e-mail",
       "Rapport sous 10 jours ouvrés"
     ],
     "au.p.opt.name": "Contre-vérification",
     "au.p.opt.price": "90 €",
-    "au.p.opt.desc": "Pour l'Essentiel : une fois les corrections faites par votre équipe, nous repassons sur chaque constat et indiquons ce qui est réglé",
-    "au.rule.label": "Notre règle",
-    "au.rule.title": "Nous auditons, votre équipe corrige",
-    "au.rule.body": "Corriger un site, c'est travailler à l'intérieur de ses systèmes : l'hébergement, les DNS, le serveur de messagerie, le CMS. Votre webmaster ou votre agence les connaît, et un intervenant extérieur avec un mot de passe temporaire est un risque. Nous faisons donc une seule chose, avec soin : un regard indépendant et un rapport assez précis pour agir",
+    "au.p.opt.desc": "Pour l'Audit Essentiel, dans les 3 mois suivant le rapport : une fois les corrections faites par votre équipe, nous repassons sur chaque constat et indiquons ce qui est réglé",
+    "au.p.fix.name": "Corrections par nos soins",
+    "au.p.fix.price": "Sur devis",
+    "au.p.fix.desc": "Si vous n'avez ni webmaster ni service informatique, nous pouvons chiffrer les corrections à part, une fois le rapport livré. Nous décidons au cas par cas",
+    "au.price.vat": "TVA non applicable, art. 293 B du CGI",
+    "au.rule.label": "Après le rapport",
+    "au.rule.title": "Qui fait les corrections ?",
+    "au.rule.body": "En général, votre webmaster ou votre agence : ils connaissent l'hébergement, les DNS, le serveur de messagerie et le CMS. Si personne ne peut s'en charger, ni webmaster ni service informatique, dites-le-nous. Nous pouvons prendre les corrections en charge dans une mission à part, avec son propre devis et un accès dédié, que vous supprimez une fois le travail terminé. Nous décidons au cas par cas, et le rapport est le même, que vous nous confiiez les corrections ou non",
     "au.rule.items": [
-      "Aucun mot de passe ni accès nécessaire",
-      "Contrôles non intrusifs : nous voyons ce que voit tout visiteur",
-      "Uniquement les sites que vous possédez ou gérez : vous le confirmez à la commande",
+      "Aucun mot de passe ni accès pour l'audit",
+      "Contrôles non intrusifs : nous regardons uniquement ce qui est public",
+      "Rapport confidentiel : nous ne publions aucun constat et ne citons pas votre site sans votre accord",
+      "Uniquement les sites que vous possédez ou gérez : vous le confirmez à la commande",
       "Une liste de risques et de corrections, pas un avis juridique ni une garantie de sécurité"
     ],
     "au.faq.title": "Questions avant de commander",
     "au.faq": [
       {
-        "q": "Avez-vous besoin d'un accès à mon site ?",
-        "a": "Non. Ni mot de passe, ni compte administrateur, ni code. Nous regardons uniquement ce que tout visiteur ou moteur de recherche peut voir"
+        "q": "Avez-vous besoin d'un accès à mon site ?",
+        "a": "Non. Ni mot de passe, ni compte administrateur, ni accès au code. Pour l'audit, nous regardons uniquement ce que tout visiteur ou moteur de recherche peut voir"
       },
       {
-        "q": "Corrigez-vous les problèmes trouvés ?",
-        "a": "Non, c'est un choix. Corriger demande de travailler dans vos systèmes, et votre webmaster ou votre agence les connaît mieux. Chaque constat dit exactement quoi changer et qui doit le faire"
+        "q": "Corrigez-vous les problèmes trouvés ?",
+        "a": "En général, c'est votre webmaster ou votre agence qui s'en charge, et chaque constat dit exactement quoi changer. Si personne ne peut le faire, demandez-nous : une fois le rapport livré, nous pouvons chiffrer les corrections dans un devis séparé. Nous décidons au cas par cas"
       },
       {
-        "q": "Combien de temps cela prend-il ?",
-        "a": "L'Audit Essentiel arrive sous 5 jours ouvrés, l'Audit Complet sous 10, à compter de la confirmation de votre commande"
+        "q": "Combien de temps cela prend-il ?",
+        "a": "L'Audit Essentiel arrive sous 5 jours ouvrés, l'Audit Complet sous 10, à compter du paiement de la facture. La date figure sur le devis"
       },
       {
-        "q": "Quels sites pouvez-vous auditer ?",
-        "a": "Tout site public : WordPress, Wix, Webflow, Shopify, Squarespace ou développement sur mesure. Uniquement les sites que vous possédez ou gérez"
+        "q": "Comment se passe le paiement ?",
+        "a": "Sur facture, avant le début de l'audit. Vous recevez d'abord un devis avec le prix et la date de livraison : vous savez exactement ce que vous payez et quand le rapport arrivera"
       },
       {
-        "q": "Dans quelle langue est le rapport ?",
-        "a": "En français, anglais, russe ou espagnol : vous choisissez à la commande"
+        "q": "Quels sites pouvez-vous auditer ?",
+        "a": "Tout site public : WordPress, Wix, Webflow, Shopify, Squarespace ou développement sur mesure. Uniquement les sites que vous possédez ou gérez, pour les entreprises, les indépendants et les associations. Au-delà de 100 pages, demandez-nous un devis"
       },
       {
-        "q": "Est-ce un certificat de conformité juridique ?",
-        "a": "Non. Nous signalons les risques que nous voyons, par exemple sur les cookies ou la politique de confidentialité, et comment les réduire. Ce rapport ne constitue pas un avis juridique, et aucun audit ne peut garantir qu'un site ne sera jamais attaqué"
+        "q": "Dans quelle langue est le rapport ?",
+        "a": "En français, anglais, russe ou espagnol, au choix à la commande. Il vous est envoyé en PDF"
+      },
+      {
+        "q": "Peut-on voir un exemple de rapport ?",
+        "a": "Oui : un extrait de 4 pages composé de constats réels issus de nos audits, tous corrigés depuis, sites masqués",
+        "link": "Ouvrir l'exemple (PDF)"
+      },
+      {
+        "q": "Est-ce un certificat de conformité juridique ?",
+        "a": "Non. Nous signalons les risques que nous voyons, par exemple sur les cookies ou la politique de confidentialité, et la manière de les réduire. Ce rapport ne constitue pas un avis juridique, et aucun audit ne peut garantir qu'un site ne sera jamais attaqué"
+      }
+    ],
+    "au.terms.title": "Conditions de l'audit",
+    "au.terms": [
+      {
+        "h": "Clients",
+        "p": "L'audit est réservé aux entreprises, aux indépendants et aux associations, pour un site qu'ils possèdent ou gèrent."
+      },
+      {
+        "h": "Commande",
+        "p": "Nous envoyons un devis avec l'audit choisi, le nombre de pages, les langues, le prix et la date de livraison. La commande est ferme dès que vous l'acceptez."
+      },
+      {
+        "h": "Paiement",
+        "p": "Sur facture, avant le début de l'audit. TVA non applicable, art. 293 B du CGI. Tout retard de paiement entraîne des pénalités égales à trois fois le taux d'intérêt légal et une indemnité forfaitaire de 40 € pour frais de recouvrement."
+      },
+      {
+        "h": "Délai et livraison",
+        "p": "5 jours ouvrés pour l'Audit Essentiel, 10 pour l'Audit Complet, à compter du paiement. Le rapport est envoyé par e-mail, en PDF, dans la langue choisie."
+      },
+      {
+        "h": "Méthode",
+        "p": "Contrôles non intrusifs de ce qui est public, avec des outils automatisés et une vérification manuelle. Aucun mot de passe ni accès n'est demandé."
+      },
+      {
+        "h": "Annulation",
+        "p": "Sans frais tant que l'audit n'a pas commencé : nous remboursons la totalité du montant payé. Une fois l'audit commencé, il n'est plus remboursable."
+      },
+      {
+        "h": "Après le rapport",
+        "p": "Contre-vérification dans les 3 mois : incluse dans l'Audit Complet, 90 € pour l'Audit Essentiel. Avec l'Audit Complet, 14 jours de questions par e-mail. Les corrections ne font pas partie de l'audit ; si nous les prenons en charge, elles font l'objet d'un devis séparé."
+      },
+      {
+        "h": "Confidentialité",
+        "p": "Le rapport n'est adressé qu'à vous. Nous ne publions aucun constat et ne citons pas votre site sans votre accord écrit."
+      },
+      {
+        "h": "Limites",
+        "p": "Le rapport décrit l'état du site à la date de l'audit. Ce n'est ni un avis juridique, ni une certification, ni une garantie contre les attaques. Notre responsabilité est limitée au prix payé pour l'audit."
+      },
+      {
+        "h": "Droit applicable",
+        "p": "Ces conditions sont soumises au droit français."
       }
     ],
     "au.final.title": "Envie de savoir où en est votre site ?",
     "au.final.sub": "Envoyez l'adresse, nous répondons avec une date",
-    "au.final.body": "Dites-nous quel site et quel audit vous souhaitez. Nous confirmons le prix et la date de livraison avant de commencer",
+    "au.final.body": "Dites-nous quel site et quel audit vous intéressent. Nous vous envoyons un devis avec le prix et la date de livraison avant de commencer",
     "aub.title": "Vous avez déjà un site ?",
     "aub.body": "Sachez quoi corriger en premier : sécurité, vitesse, référencement et design",
-    "aub.body2": "Un rapport indépendant sur lequel votre équipe peut agir",
-    "aub.cta": "Auditer mon site",
+    "aub.body2": "Un rapport indépendant, directement exploitable par votre équipe",
+    "aub.cta": "Faire auditer mon site",
     "c.o.audit": "Audit de site web",
     "home.h1": "Création de sites web, d'applications iOS et de SaaS, audit de sites",
     "cat.sites.h1": "Création de sites web — nos réalisations",
@@ -2401,11 +2581,11 @@
     "nf.contact.d": "Cuéntanos qué necesitas — respuesta en uno o dos días",
     "hero.art.alt": "Una persona descalza riega árboles jóvenes que crecen en montículos de tierra, en una sala blanca",
     "au.meta.title": "Auditoría web — seguridad, velocidad, SEO y diseño | GreDami",
-    "au.meta.desc": "Una auditoría independiente de tu web: seguridad y privacidad, velocidad, búsqueda y visibilidad en la IA, diseño y accesibilidad. Un informe claro con prioridades, sin acceso a tus sistemas. Desde 190 €",
+    "au.meta.desc": "Auditoría web independiente: seguridad, privacidad, velocidad, SEO, diseño y accesibilidad. Informe PDF claro y con prioridades, sin accesos. Desde 190 €",
     "au.label": "Auditoría web",
     "au.title": "¿Tu web es segura, rápida y fácil de encontrar?",
-    "au.sub": "Una auditoría independiente, un informe claro, un plan que tu equipo puede seguir",
-    "au.desc": "Revisamos tu web página por página, en ordenador y en móvil: seguridad y privacidad, velocidad, búsqueda, diseño y accesibilidad. Recibes un informe que dice qué corregir primero, por qué importa y quién debe hacerlo",
+    "au.sub": "Una auditoría independiente y un informe claro que tu equipo puede seguir punto por punto",
+    "au.desc": "Revisamos tu web página por página, en ordenador y en móvil: seguridad y privacidad, velocidad, búsqueda, diseño y accesibilidad. El informe en PDF dice qué corregir primero, por qué importa y quién debe hacerlo",
     "au.cta": "Pedir una auditoría",
     "au.cta2": "Ver precios",
     "au.facts": [
@@ -2414,15 +2594,15 @@
       "Precio cerrado, desde 190 €"
     ],
     "au.chk.label": "Qué revisamos",
-    "au.chk.title": "Seis áreas, una mirada atenta",
-    "au.chk.desc": "Cada área se revisa tal como la ven tus visitantes y los buscadores: en páginas reales, en ordenador y en móvil",
+    "au.chk.title": "De la seguridad a la accesibilidad",
+    "au.chk.desc": "Lo revisamos todo como lo ven tus visitantes y los buscadores: en las páginas publicadas, en ordenador y en móvil. Nos basamos en referencias públicas: el RGPD y las recomendaciones de la CNIL, las WCAG 2.2 y las Core Web Vitals de Google",
     "au.chk.1.cat": "Seguridad",
     "au.chk.1.name": "Seguridad y privacidad",
     "au.chk.1.desc": "Las protecciones que toda web debería tener, y qué hace con los datos de sus visitantes",
     "au.chk.1.items": [
       "HTTPS y cabeceras de seguridad",
       "Cookies y banner de consentimiento",
-      "Política de privacidad frente a lo que la web carga de verdad",
+      "La política de privacidad frente a lo que la web carga realmente",
       "Formularios y a dónde van sus datos"
     ],
     "au.chk.2.cat": "Velocidad",
@@ -2435,11 +2615,11 @@
       "Scripts de terceros"
     ],
     "au.chk.3.cat": "Búsqueda",
-    "au.chk.3.name": "Búsqueda y visibilidad en IA",
-    "au.chk.3.desc": "Si Google y los asistentes de IA entienden quién eres y qué ofreces",
+    "au.chk.3.name": "Búsqueda",
+    "au.chk.3.desc": "¿Entiende Google quién eres y qué ofreces? Los asistentes de IA se revisan en la Auditoría Completa",
     "au.chk.3.items": [
       "Títulos, descripciones y encabezados",
-      "Sitemap, robots y canonical",
+      "Sitemap, robots.txt y etiquetas canonical",
       "Datos estructurados",
       "Enlaces rotos y páginas vacías"
     ],
@@ -2454,81 +2634,89 @@
     ],
     "au.chk.5.cat": "Accesibilidad",
     "au.chk.5.name": "Accesibilidad",
-    "au.chk.5.desc": "Si todo el mundo puede usar la web, también con un lector de pantalla o con el teclado",
+    "au.chk.5.desc": "¿Puede usar la web todo el mundo, también con un lector de pantalla o con el teclado? Desde junio de 2025, la Ley Europea de Accesibilidad lo exige a muchas tiendas online",
     "au.chk.5.items": [
       "Descripciones de imágenes (alt)",
       "Estructura de encabezados",
       "Contraste y tamaño del texto",
       "Navegación con teclado"
     ],
-    "au.chk.6.cat": "Audit Complet",
+    "au.chk.6.cat": "Solo en la Auditoría Completa",
     "au.chk.6.name": "Correo y dominio",
-    "au.chk.6.desc": "Si alguien puede enviar correos haciéndose pasar por ti, y qué deja ver tu dominio",
+    "au.chk.6.desc": "¿Puede alguien enviar correos en tu nombre? ¿Y qué revela la configuración de tu dominio?",
     "au.chk.6.items": [
       "SPF, DKIM y DMARC",
       "Configuración del dominio y DNS",
-      "Detalles técnicos a la vista",
-      "Direcciones e identificadores en el código"
+      "Detalles técnicos a la vista de todos",
+      "Correos e identificadores expuestos en el código"
     ],
     "au.how.label": "Cómo funciona",
     "au.how.title": "Tres pasos, sin reuniones",
-    "au.how.desc": "Todo se hace por correo. No instalas nada y nunca nos das una contraseña",
-    "au.how.1.title": "Nos envías la dirección",
-    "au.how.1.desc": "Desde el formulario, con la auditoría que quieres. Confirmas que la web es tuya o que la gestionas, y te respondemos con la fecha de entrega",
+    "au.how.desc": "Todo se hace por correo. No instalas nada ni nos das ninguna contraseña",
+    "au.how.1.title": "Nos envías la dirección de tu web",
+    "au.how.1.desc": "Desde el formulario, con la auditoría que quieres, confirmando que la web es tuya o que la gestionas. Te enviamos un presupuesto con la fecha de entrega y empezamos en cuanto se paga la factura",
     "au.how.2.title": "Revisamos la web",
-    "au.how.2.desc": "Como la ven un visitante y un buscador: página por página, en ordenador y en móvil. Cada hallazgo se comprueba dos veces antes de entrar en el informe",
+    "au.how.2.desc": "Como la ven un visitante y un buscador: página por página, en ordenador y en móvil. Cada hallazgo se comprueba dos veces y va con su prueba: una captura, una medición o un enlace",
     "au.how.3.title": "Recibes el informe",
-    "au.how.3.desc": "Una página para la dirección con los riesgos principales y después cada hallazgo en detalle. Listo para reenviar a tu webmaster o a tu agencia",
+    "au.how.3.desc": "Un PDF: un resumen de una página para la dirección con los riesgos principales, después cada hallazgo en detalle y una lista de control. Listo para reenviar a tu webmaster o a tu agencia",
     "au.ex.label": "Un hallazgo, tal como aparece en el informe",
     "au.ex.sev": "Crítico",
     "au.ex.area": "Seguridad y privacidad",
     "au.ex.title": "Las cookies de analítica se instalan antes del consentimiento",
     "au.ex.what.l": "Lo que vimos",
     "au.ex.what": "Google Analytics instala sus cookies en cuanto se abre la página de inicio. No hay banner de consentimiento",
+    "au.ex.proof.l": "Prueba",
+    "au.ex.proof": "Captura de las cookies instaladas en la primera visita, antes de cualquier clic",
     "au.ex.why.l": "Por qué importa",
-    "au.ex.why": "En Francia la CNIL puede sancionarlo, y es de lo primero que revisa",
+    "au.ex.why": "En Francia, la CNIL multa por esto, y las cookies son uno de sus controles habituales",
     "au.ex.fix.l": "Cómo corregirlo",
-    "au.ex.fix": "Añadir un banner de consentimiento, activar Google Consent Mode y citar cada herramienta en la política de privacidad",
+    "au.ex.fix": "Añadir un banner de consentimiento que bloquee Google Analytics hasta que el visitante acepte, y citar cada herramienta en la política de privacidad",
     "au.ex.who.l": "Quién lo hace",
     "au.ex.who": "Tu webmaster",
-    "au.ex.eff.l": "Esfuerzo",
-    "au.ex.eff": "Medio día aproximadamente",
+    "au.ex.sample": "Ver un ejemplo de informe completo",
+    "au.ex.sample.note": "PDF, 4 páginas",
     "au.price.label": "Precios",
-    "au.price.title": "Dos auditorías, un precio cerrado cada una",
-    "au.price.desc": "Acordado antes de empezar, por web. Sin suscripción y sin sorpresas al final",
+    "au.price.title": "Elige tu auditoría",
+    "au.price.desc": "Un precio cerrado por web, confirmado en un presupuesto antes de empezar. Sin suscripción y sin extras al final",
     "au.p.choose": "Pedir esta auditoría",
-    "au.p.ess.name": "Audit Essentiel",
-    "au.p.ess.for": "Para una web pequeña o una primera mirada honesta",
+    "au.p.ess.name": "Auditoría Esencial",
+    "au.p.ess.for": "Para una web pequeña o una primera revisión",
     "au.p.ess.price": "190 €",
     "au.p.ess.items": [
       "Hasta 20 páginas",
       "Seguridad, velocidad, búsqueda, diseño y accesibilidad",
-      "Un resumen para la dirección y una lista detallada para el webmaster",
-      "Qué, por qué, cómo y quién en cada hallazgo",
+      "Informe en PDF: un resumen para la dirección y una lista detallada para el webmaster",
+      "Qué, por qué, cómo y quién en cada hallazgo, con su prueba",
       "Informe en 5 días laborables"
     ],
-    "au.p.full.name": "Audit Complet",
-    "au.p.full.badge": "La más completa",
-    "au.p.full.for": "Para una web que sostiene el negocio",
+    "au.p.full.name": "Auditoría Completa",
+    "au.p.full.badge": "Recomendada",
+    "au.p.full.for": "Para una web de la que depende tu negocio",
     "au.p.full.price": "450 €",
     "au.p.full.items": [
-      "Toda la web, en todos sus idiomas",
-      "Formularios probados en iPhone y Android",
+      "Hasta 100 páginas, en todos los idiomas de la web",
+      "Todo lo de la Auditoría Esencial",
+      "Formularios probados en un iPhone y un Android reales",
       "Protección del correo y del dominio (SPF, DKIM, DMARC)",
       "Visibilidad en asistentes de IA",
-      "Una segunda revisión tras tus correcciones, incluida",
-      "14 días de preguntas por correo",
+      "Una segunda revisión en 3 meses, incluida",
+      "14 días para resolver dudas por correo",
       "Informe en 10 días laborables"
     ],
     "au.p.opt.name": "Segunda revisión",
     "au.p.opt.price": "90 €",
-    "au.p.opt.desc": "Para la auditoría Essentiel: cuando tu equipo haya hecho las correcciones, repasamos cada hallazgo y marcamos lo que está resuelto",
-    "au.rule.label": "Nuestra regla",
-    "au.rule.title": "Nosotros auditamos, tu equipo corrige",
-    "au.rule.body": "Corregir una web es trabajar dentro de sus sistemas: el hosting, las DNS, el servidor de correo, el CMS. Tu webmaster o tu agencia los conoce, y alguien de fuera con una contraseña temporal es un riesgo. Por eso hacemos una sola cosa, con cuidado: una mirada independiente y un informe lo bastante preciso para actuar",
+    "au.p.opt.desc": "Para la Auditoría Esencial, en los 3 meses siguientes al informe: cuando tu equipo haya hecho las correcciones, repasamos cada hallazgo y marcamos lo que está resuelto",
+    "au.p.fix.name": "Correcciones hechas por nosotros",
+    "au.p.fix.price": "Bajo presupuesto",
+    "au.p.fix.desc": "Si no tienes webmaster ni equipo de IT, podemos presupuestar las correcciones aparte una vez entregado el informe. Lo decidimos caso por caso",
+    "au.price.vat": "IVA no aplicable, art. 293 B del Código General de Impuestos francés (CGI)",
+    "au.rule.label": "Después del informe",
+    "au.rule.title": "¿Quién hace las correcciones?",
+    "au.rule.body": "Normalmente tu webmaster o tu agencia: conocen el hosting, las DNS, el servidor de correo y el CMS. Si no tienes a nadie que se encargue, ni webmaster ni equipo de IT, dínoslo. Podemos hacernos cargo de las correcciones como un trabajo aparte, con su propio presupuesto y un acceso propio que eliminas cuando terminamos. Lo decidimos caso por caso, y el informe es el mismo nos encargues o no las correcciones",
     "au.rule.items": [
-      "Sin contraseñas ni accesos",
-      "Solo comprobaciones no intrusivas: vemos lo que ve cualquier visitante",
+      "Sin contraseñas ni accesos para la auditoría",
+      "Solo comprobaciones no intrusivas: miramos lo que es público",
+      "Informe confidencial: no publicamos ningún hallazgo ni citamos tu web sin tu permiso",
       "Solo webs que posees o gestionas: lo confirmas al hacer el pedido",
       "Una lista de riesgos y correcciones, no asesoría legal ni garantía de seguridad"
     ],
@@ -2536,35 +2724,87 @@
     "au.faq": [
       {
         "q": "¿Necesitáis acceso a mi web?",
-        "a": "No. Ni contraseña, ni cuenta de administrador, ni código. Solo miramos lo que puede ver cualquier visitante o buscador"
+        "a": "No. Ni contraseña, ni cuenta de administrador, ni acceso al código. Para la auditoría solo miramos lo que puede ver cualquier visitante o buscador"
       },
       {
         "q": "¿Corregís los problemas que encontráis?",
-        "a": "No, por decisión propia. Corregir exige trabajar dentro de tus sistemas, y tu webmaster o tu agencia los conoce mejor. Cada hallazgo dice exactamente qué cambiar y quién debe hacerlo"
+        "a": "Normalmente lo hace tu webmaster o tu agencia, y cada hallazgo dice exactamente qué cambiar. Si no tienes a nadie que lo haga, pregúntanos: una vez entregado el informe, podemos presupuestar las correcciones aparte. Lo decidimos caso por caso"
       },
       {
         "q": "¿Cuánto tarda?",
-        "a": "La auditoría Essentiel llega en 5 días laborables y la Complet en 10, contando desde que confirmamos tu pedido"
+        "a": "La Auditoría Esencial llega en 5 días laborables y la Completa en 10, contados desde el pago de la factura. La fecha figura en el presupuesto"
+      },
+      {
+        "q": "¿Cómo se paga?",
+        "a": "Mediante factura, antes de empezar la auditoría. Primero recibes un presupuesto con el precio y la fecha de entrega, así sabes exactamente qué pagas y cuándo llegará el informe"
       },
       {
         "q": "¿Qué webs podéis auditar?",
-        "a": "Cualquier web pública: WordPress, Wix, Webflow, Shopify, Squarespace o desarrollo a medida. Solo webs que posees o gestionas"
+        "a": "Cualquier web pública: WordPress, Wix, Webflow, Shopify, Squarespace o desarrollo a medida. Solo webs que posees o gestionas, para empresas, autónomos y asociaciones. Si tiene más de 100 páginas, pídenos presupuesto"
       },
       {
         "q": "¿En qué idioma está el informe?",
-        "a": "En francés, inglés, ruso o español: eliges al hacer el pedido"
+        "a": "En francés, inglés, ruso o español, a tu elección al hacer el pedido. Lo recibes en PDF"
+      },
+      {
+        "q": "¿Puedo ver un ejemplo de informe?",
+        "a": "Sí: un extracto de 4 páginas con hallazgos reales de nuestras auditorías, todos corregidos desde entonces y con las webs ocultas",
+        "link": "Abrir el ejemplo (PDF)"
       },
       {
         "q": "¿Es un certificado de cumplimiento legal?",
         "a": "No. Señalamos los riesgos que vemos, por ejemplo con las cookies o la política de privacidad, y cómo reducirlos. No es asesoría legal, y ninguna auditoría puede garantizar que una web nunca sea atacada"
       }
     ],
+    "au.terms.title": "Condiciones de la auditoría",
+    "au.terms": [
+      {
+        "h": "Quién puede pedirla",
+        "p": "La auditoría es para empresas, autónomos y asociaciones, sobre una web que posean o gestionen."
+      },
+      {
+        "h": "Pedido",
+        "p": "Te enviamos un presupuesto con la auditoría elegida, el número de páginas, los idiomas, el precio y la fecha de entrega. El pedido es firme en cuanto lo aceptas."
+      },
+      {
+        "h": "Pago",
+        "p": "Mediante factura, antes de empezar la auditoría. IVA no aplicable, art. 293 B del Código General de Impuestos francés (CGI). Los retrasos en el pago generan intereses de demora del triple del tipo de interés legal francés y una indemnización fija de 40 € por gastos de cobro."
+      },
+      {
+        "h": "Plazo y entrega",
+        "p": "5 días laborables para la Auditoría Esencial y 10 para la Completa, contados desde el pago. El informe se envía por correo, en PDF, en el idioma elegido."
+      },
+      {
+        "h": "Método",
+        "p": "Comprobaciones no intrusivas de lo que es público, con herramientas automáticas y revisión manual. Nunca pedimos contraseñas ni accesos."
+      },
+      {
+        "h": "Cancelación",
+        "p": "Sin coste mientras la auditoría no haya empezado: te devolvemos el importe íntegro. Una vez empezada, ya no es reembolsable."
+      },
+      {
+        "h": "Después del informe",
+        "p": "Una segunda revisión en los 3 meses siguientes: incluida en la Auditoría Completa, 90 € para la Esencial. Con la Completa, 14 días para resolver dudas por correo. Las correcciones no forman parte de la auditoría; si nos encargamos de ellas, van en un presupuesto aparte."
+      },
+      {
+        "h": "Confidencialidad",
+        "p": "El informe es solo para ti. No publicamos ningún hallazgo ni citamos tu web sin tu permiso por escrito."
+      },
+      {
+        "h": "Límites",
+        "p": "El informe describe la web tal como estaba el día de la auditoría. No es asesoría legal, ni una certificación, ni una garantía frente a ataques. Nuestra responsabilidad se limita al precio pagado por la auditoría."
+      },
+      {
+        "h": "Ley aplicable",
+        "p": "Estas condiciones se rigen por el derecho francés. Si una traducción difiere, prevalece la versión francesa."
+      }
+    ],
     "au.final.title": "¿Quieres saber cómo está tu web?",
     "au.final.sub": "Envía la dirección, te respondemos con una fecha",
-    "au.final.body": "Cuéntanos qué web y qué auditoría quieres. Confirmamos el precio y la fecha de entrega antes de empezar",
+    "au.final.body": "Cuéntanos qué web y qué auditoría quieres. Te enviamos un presupuesto con el precio y la fecha de entrega antes de empezar",
     "aub.title": "¿Ya tienes una web?",
     "aub.body": "Descubre qué corregir primero: seguridad, velocidad, búsqueda y diseño",
-    "aub.body2": "Un informe independiente con el que tu equipo puede actuar",
+    "aub.body2": "Un informe independiente para que tu equipo sepa qué hacer",
     "aub.cta": "Auditar mi web",
     "c.o.audit": "Auditoría web",
     "home.h1": "Desarrollo de sitios web, apps iOS y SaaS, auditoría de sitios web",

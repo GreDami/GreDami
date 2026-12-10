@@ -1298,8 +1298,9 @@ def method_page(lang):
 # Sold to people who already have a site, which is everyone the three "what we
 # build" cards are not talking to. The band is the door from the home and
 # services pages; the page behind it says what is checked, shows one finding
-# the way the report sets it, then the prices and the rule that we audit and
-# the client's own team fixes.
+# the way the report sets it, then the prices, who makes the fixes (the
+# client's own team as a rule, us on a separate quote when they have no one),
+# the questions and the terms of sale.
 def order_href(lang):
     """The contact form with the audit already chosen (contact.js reads it)."""
     return href(lang, lang, CONTACT) + "?service=audit"
@@ -1332,7 +1333,7 @@ def audit_page(lang):
         "serviceType": t["au.label"],
         "url": url(lang, AUDIT),
         "description": t["au.meta.desc"],
-        "areaServed": "FR",
+        "audience": {"@type": "BusinessAudience"},
         "availableLanguage": LANGS,
         "provider": {"@type": "ProfessionalService", "name": "GreDami",
                      "url": url(lang, ""), "email": EMAIL},
@@ -1382,7 +1383,7 @@ def audit_page(lang):
         f"""              <div class="finding-row">
                 <dt>{e(t["au.ex." + k + ".l"])}</dt>
                 <dd>{e(t["au.ex." + k])}</dd>
-              </div>""" for k in ["what", "why", "fix", "who", "eff"])
+              </div>""" for k in ["what", "proof", "why", "fix", "who"])
 
     def plan(k, featured=False):
         p = "au.p." + k + "."
@@ -1402,11 +1403,28 @@ def audit_page(lang):
             <a href="{order}" class="{btn}"><span>{e(t["au.p.choose"])}</span> {ARROW}</a>
           </article>"""
 
+    # the anonymised sample report, one PDF per language, kept out of search
+    # (_headers) so people land on this page, where the prices are
+    sample = "/files/audit-sample-" + lang + ".pdf"
+    assert (ROOT / sample.lstrip("/")).exists(), sample
+
+    def faq_answer(f):
+        link = (f' <a href="{sample}" target="_blank" rel="noopener">{e(f["link"])}</a>'
+                if "link" in f else "")
+        return e(f["a"]) + link
+
     faq = "\n".join(
         f"""          <details class="faq-item">
             <summary>{e(f["q"])}</summary>
-            <p>{e(f["a"])}</p>
+            <p>{faq_answer(f)}</p>
           </details>""" for f in t["au.faq"])
+
+    # the terms of sale, short and in the open: a quote can point to #conditions
+    terms = "\n".join(
+        f"""            <div class="au-terms-row">
+              <dt>{e(r["h"])}</dt>
+              <dd>{e(r["p"])}</dd>
+            </div>""" for r in t["au.terms"])
 
     body = f"""
   <main id="main">
@@ -1466,6 +1484,7 @@ def audit_page(lang):
 {rows}
               </dl>
             </div>
+            <a class="finding-sample" href="{sample}" target="_blank" rel="noopener">{e(t["au.ex.sample"])} {ARROW}<span>{e(t["au.ex.sample.note"])}</span></a>
           </figure>
         </div>
       </div>
@@ -1486,6 +1505,11 @@ def audit_page(lang):
           <p class="plan-opt-name">{e(t["au.p.opt.name"])} <b>{e(t["au.p.opt.price"])}</b></p>
           <p class="plan-opt-desc">{e(t["au.p.opt.desc"])}</p>
         </div>
+        <div class="plan-opt">
+          <p class="plan-opt-name">{e(t["au.p.fix.name"])} <b>{e(t["au.p.fix.price"])}</b></p>
+          <p class="plan-opt-desc">{e(t["au.p.fix.desc"])}</p>
+        </div>
+        <p class="plan-vat">{e(t["au.price.vat"])}</p>
 
         <div class="au-rule">
           <div>
@@ -1503,6 +1527,13 @@ def audit_page(lang):
           <div class="faq-list">
 {faq}
           </div>
+        </div>
+
+        <div class="au-terms" id="conditions">
+          <h2 class="sec-title">{e(t["au.terms.title"])}</h2>
+          <dl class="au-terms-list">
+{terms}
+          </dl>
         </div>
       </div>
     </section>
@@ -1790,7 +1821,7 @@ def contact(lang):
     # version of the site the enquiry came from, and could not be grouped.
     options = "\n".join(
         '            <option value="' + k + '">' + e(t["c.o." + k]) + "</option>"
-        for k in ["web", "app", "saas", "design", "growth", "audit", "unsure"])
+        for k in ["audit", "web", "app", "saas", "design", "growth", "unsure"])
 
     mic_langs = "\n".join(
         '              <button type="button" class="mic-lang-btn" data-lang="' + l + '">'
@@ -2014,7 +2045,10 @@ def headers_file():
             "  Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=()\n"
             "\n"
             "/assets/*\n"
-            "  Cache-Control: public, max-age=31536000, immutable\n" % csp)
+            "  Cache-Control: public, max-age=31536000, immutable\n"
+            "\n"
+            "/files/*\n"
+            "  X-Robots-Tag: noindex\n" % csp)
 
 
 

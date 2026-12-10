@@ -8,7 +8,7 @@ GreDami is the trading name of Grégory Dementev, entrepreneur individuel (a Fre
 
 - [GreDami](https://gredami.com/): GreDami is an independent studio in the Paris region building websites, iOS and macOS apps and SaaS products: simple, beautiful tools that help a business grow
 - [Services](https://gredami.com/services): Six service lines under one roof: product design, iOS and macOS apps, websites, SaaS platforms, growth and visibility, and care after launch, by one small team
-- [Website Audit](https://gredami.com/audit): An independent website audit: security and privacy, speed, search and AI visibility, design and accessibility. A clear report with priorities, no access to your systems needed. From €190
+- [Website Audit](https://gredami.com/audit): An independent website audit: security, privacy, speed, SEO, design and accessibility. A clear PDF report with priorities, no access needed. From €190
 - [Website Projects](https://gredami.com/websites): The GoBag+, FinWall and CabiStock product sites built by GreDami: what each one is for, what it runs on, and the job it does for its product in a single scroll
 - [App Projects](https://gredami.com/apps): GoBag+, CabiStock and FinWall on the App Store: what each native app does, what it runs on, and what GreDami designed, built and shipped in-house, icon to code
 - [SaaS Projects](https://gredami.com/saas): CabiStock, stock management for dental and health practices, and LokalShot, screenshot localization: two platforms with accounts and cloud sync, built in-house
@@ -24,7 +24,7 @@ GreDami is the trading name of Grégory Dementev, entrepreneur individuel (a Fre
 - **SaaS platforms.** Web tools with accounts, billing and sync — the point where a side project stops being one and starts being a product.
 - **Growth & visibility.** Store optimisation, localization and measurement, so the thing you paid to build actually gets found, downloaded and bought.
 - **Care & upkeep.** Launch day is the middle of a project, not the end. We stay on for the OS releases, the small fixes and the next version.
-- **Website audit.** An independent website audit: security and privacy, speed, search and AI visibility, design and accessibility. A clear report with priorities, no access to your systems needed. Audit Essentiel €190, Audit Complet €450, Re-check €90.
+- **Website audit.** An independent website audit: security, privacy, speed, SEO, design and accessibility. A clear PDF report with priorities, no access needed. Essential Audit €190, Complete Audit €450, Re-check €90.
 
 ## Products built and run by GreDami
 

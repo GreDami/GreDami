@@ -2519,6 +2519,12 @@ nav.scrolled::after { opacity: 1; }
 }
 .finding-row dt { font-size: 12.5px; font-weight: 600; color: var(--accent); padding-top: 1px; }
 .finding-row dd { font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+.finding-sample {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: 16px;
+  font-weight: 600; font-size: 15px; color: var(--accent); text-decoration: none;
+}
+.finding-sample:hover { text-decoration: underline; text-underline-offset: 3px; }
+.finding-sample span { font-weight: 400; font-size: 13px; color: var(--faint); }
 
 /* prices: two plates, the complete one carrying the accent */
 .au-center { text-align: center; }
@@ -2563,8 +2569,9 @@ nav.scrolled::after { opacity: 1; }
 .plan-opt-name { font-family: var(--f-display); font-weight: 700; font-size: 17px; white-space: nowrap; }
 .plan-opt-name b { color: var(--accent); margin-left: 6px; }
 .plan-opt-desc { font-size: 14.5px; line-height: 1.55; color: var(--mid); }
+.plan-vat { max-width: 940px; margin: 14px auto 0; text-align: center; font-size: 13px; color: var(--faint); }
 
-/* the rule: we audit, the client's team fixes */
+/* who makes the fixes: the client's team as a rule, us on a separate quote */
 .au-rule {
   max-width: 940px; margin: clamp(56px, 7vw, 92px) auto 0;
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -2597,6 +2604,17 @@ nav.scrolled::after { opacity: 1; }
 .faq-item[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
 .faq-item p { font-size: 15.5px; line-height: 1.65; color: var(--mid); padding: 0 2px 20px; max-width: 70ch; }
 
+/* terms of sale: short rows, label left, text right */
+.au-terms { max-width: 940px; margin: clamp(56px, 7vw, 92px) auto 0; }
+.au-terms .sec-title { margin-bottom: clamp(18px, 2.4vw, 28px); }
+.au-terms-list { margin: 0; border-top: 1px solid var(--hair); }
+.au-terms-row {
+  display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 4px 28px;
+  padding: 14px 2px; border-bottom: 1px solid var(--hair);
+}
+.au-terms-row dt { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.au-terms-row dd { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--mid); max-width: 70ch; }
+
 @media (max-width: 960px) {
   .au-how { grid-template-columns: 1fr; }
   .finding { position: static; }
@@ -2608,6 +2626,7 @@ nav.scrolled::after { opacity: 1; }
   .plans { grid-template-columns: 1fr; }
   .plan-opt { grid-template-columns: 1fr; }
   .finding-row { grid-template-columns: 1fr; gap: 3px; }
+  .au-terms-row { grid-template-columns: 1fr; gap: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .faq-item summary::after { transition: none; }
