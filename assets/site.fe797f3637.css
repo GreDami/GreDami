@@ -609,8 +609,13 @@
         margin-inline: -50vw;
       }
     }
+    .kick-b { white-space: nowrap; }
     @media (max-width: 1040px) {
       .kick-rule { display: none; }
+    }
+    @media (max-width: 560px) {
+      .kick-sep { display: none; }
+      .kick-b { display: block; }
     }
     #hero .hero-sub { color: rgba(255, 255, 255, 0.88); }
     #hero .hero-proof {

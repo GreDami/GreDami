@@ -1074,6 +1074,14 @@ SVC_DATA = [
 # ── home page ───────────────────────────────────────────────────────────
 
 
+def kicker(text):
+    """The home H1: what we make, a middle dot, the audit. The audit keeps its
+    words together, and on a phone it takes its own line without the dot."""
+    a, b = text.split(" · ")
+    return (f'{e(a)}<span class="kick-sep"> · </span>'
+            f'<span class="kick-b">{e(b)}</span>')
+
+
 def home(lang):
     t = T[lang]
 
@@ -1126,7 +1134,7 @@ def home(lang):
       <div class="shell">
         <div class="hero-inner">
         <div class="hero-headline">
-          <h1 class="hero-kicker"><span class="kick-rule" aria-hidden="true"></span><span>{e(t["home.h1"])}</span><span class="kick-rule" aria-hidden="true"></span></h1>
+          <h1 class="hero-kicker"><span class="kick-rule" aria-hidden="true"></span><span>{kicker(t["home.h1"])}</span><span class="kick-rule" aria-hidden="true"></span></h1>
           <p class="hero-title">{t["hero.title"]}</p>
         </div>
 
