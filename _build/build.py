@@ -371,7 +371,7 @@ def head(lang, page, title, desc, extra="", noindex=False, canonical=True):
 {arrive(lang, page, canonical)}
 
   <link rel="icon" href="{asset(lang, ver("favicon.ico"))}" sizes="32x32">
-  <link rel="icon" type="image/png" href="{asset(lang, ver("favicon.png"))}" sizes="192x192">
+  <link rel="icon" type="image/svg+xml" href="{asset(lang, ver("icon.svg"))}">
   <link rel="mask-icon" href="{favicon(lang)}" color="#36187C">
   <link rel="apple-touch-icon" href="{asset(lang, ver("apple-touch-icon.png"))}">
   <link rel="manifest" href="{asset(lang, "site.webmanifest")}">

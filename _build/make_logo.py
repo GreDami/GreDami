@@ -25,7 +25,11 @@ Files, because the places an icon lands do not agree on what they want:
                           the nav's mark, on the white bar
     mark-light.webp       the same in white and lilac, for the purple footer
     favicon.ico           16/32/48, a purple tile with the mark flat and
-                          heavier: under 40 pixels the side faces are noise
+                          heavier, drawn on the pixel grid (TAB, tab_png):
+                          under 40 pixels the side faces are noise
+    icon.svg              the same tab icon as a vector, which build.py
+                          links first so a browser that takes SVG never
+                          scales a bitmap
     favicon.png           192, the tile with the block on it, corners rounded
     apple-touch-icon.png  180, the same tile square and opaque — iOS rounds
                           the corners itself
@@ -203,6 +207,85 @@ def vector(g=SMALL, margin=0.12):
             f'  <path fill="#000" d="{tail}"/>\n</svg>\n')
 
 
+# The tab icon, drawn on the pixel grid rather than shrunk.
+# Units are pixels of a 16-pixel tile; 32 and 48 are the same drawing at two
+# and three times, so every straight edge — the stem's sides, the stem's top —
+# lands on a pixel boundary at all three sizes and only the curves are
+# antialiased. Shrinking the block (or the 192 tile) smeared each edge across
+# two pixels, which is what read as blurred in the tab strip.
+# The cut is SMALL's: stroke 2, bowl radius 3, the stem as tall as the bowl
+# is wide above its centre, the hook one bowl-radius and a bit below it.
+TAB = dict(cx=8, cy=8, r=3, t=2, top=2, drop=4, sweep=150, radius=3.6)
+
+
+def tab_shapes(g=TAB):
+    """The d and the tail as SVG path data, in TAB's 16-pixel units."""
+    cx, cy, r, t = g["cx"], g["cy"], g["r"], g["t"]
+    i = r - t
+    hy = cy + g["drop"]
+    a = math.radians(g["sweep"])
+    n = lambda v: ("%.3f" % v).rstrip("0").rstrip(".")
+    x0, x1 = cx + i, cx + r
+    yi = math.sqrt(r * r - i * i)
+    d = (f"M{n(x0)} {n(g['top'])}H{n(x1)}V{n(cy + r)}H{n(x0)}V{n(cy + yi)}"
+         f"A{r} {r} 0 1 1 {n(x0)} {n(cy - yi)}Z"
+         f"M{n(cx + i)} {n(cy)}A{i} {i} 0 1 0 {n(cx - i)} {n(cy)}"
+         f"A{i} {i} 0 1 0 {n(cx + i)} {n(cy)}Z")
+    tail = (f"M{n(x0)} {n(cy + r)}H{n(x1)}V{n(hy)}"
+            f"A{r} {r} 0 0 1 {n(cx + r * math.cos(a))} {n(hy + r * math.sin(a))}"
+            f"L{n(cx + i * math.cos(a))} {n(hy + i * math.sin(a))}"
+            f"A{i} {i} 0 0 0 {n(x0)} {n(hy)}Z")
+    return d, tail
+
+
+def tab_svg(g=TAB):
+    """The tab icon as a vector: tile, d and tail, sharp at any density."""
+    d, tail = tab_shapes(g)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">\n'
+            '  <!-- written by _build/make_logo.py -->\n'
+            '  <defs><linearGradient id="t" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0" stop-color="{TILE[0]}"/>'
+            f'<stop offset="1" stop-color="{TILE[1]}"/></linearGradient></defs>\n'
+            f'  <rect width="16" height="16" rx="{g["radius"]}" fill="url(#t)"/>\n'
+            f'  <path fill="{PALE[0]}" d="{tail}"/>\n'
+            f'  <path fill="{WHITE[0]}" fill-rule="evenodd" d="{d}"/>\n</svg>\n')
+
+
+def tab_png(size, g=TAB):
+    """The tab icon `size` pixels square (a multiple of 16), on the grid."""
+    k = size / 16 * SS
+    big = size * SS
+    P = lambda v: round(v * k)
+    cx, cy, r, t = g["cx"], g["cy"], g["r"], g["t"]
+    i = r - t
+    hy = cy + g["drop"]
+    box = lambda x, y, rr: [P(x - rr), P(y - rr), P(x + rr) - 1, P(y + rr) - 1]
+
+    d = Image.new("L", (big, big), 0)
+    dd = ImageDraw.Draw(d)
+    dd.ellipse(box(cx, cy, r), fill=255)
+    dd.ellipse(box(cx, cy, i), fill=0)
+    dd.rectangle([P(cx + i), P(g["top"]), P(cx + r) - 1, P(cy + r) - 1], fill=255)
+
+    tail = Image.new("L", (big, big), 0)
+    td = ImageDraw.Draw(tail)
+    td.pieslice(box(cx, hy, r), 0, g["sweep"], fill=255)
+    td.ellipse(box(cx, hy, i), fill=0)
+    td.rectangle([P(cx + i), P(cy + r), P(cx + r) - 1, P(hy) - 1], fill=255)
+    tail = ImageChops.subtract(tail, d)
+
+    corner = Image.new("L", (big, big), 0)
+    ImageDraw.Draw(corner).rounded_rectangle(
+        [0, 0, big - 1, big - 1], radius=g["radius"] * k, fill=255)
+    out = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    out.paste(gradient((big, big), *TILE), (0, 0), corner)
+    out.paste(rgb(PALE[0]) + (255,), (0, 0), tail)
+    out.paste(rgb(WHITE[0]) + (255,), (0, 0), d)
+    # a box filter: each output pixel is the plain average of its SS×SS block,
+    # so an edge on the grid stays a hard edge instead of ringing
+    return out.resize((size, size), Image.BOX)
+
+
 written = []
 
 
@@ -222,8 +305,7 @@ if __name__ == "__main__":
          format="WEBP", quality=92, method=6, exact=True)
 
     # A tab strip: each frame drawn for its own size, not shrunk from the next.
-    frames = {n: tile(n, draw(round(n * 0.84), SMALL, WHITE, PALE, flat=True))
-              for n in (48, 32, 16)}
+    frames = {n: tab_png(n) for n in (48, 32, 16)}
     ico = ROOT / "favicon.ico"
     frames[48].save(ico, format="ICO", sizes=[(16, 16), (32, 32), (48, 48)],
                     append_images=[frames[32], frames[16]])
@@ -238,6 +320,10 @@ if __name__ == "__main__":
     save("icon-maskable.webp",
          tile(512, draw(290, **on_tile), opaque=True).convert("RGB"),
          format="WEBP", quality=90, method=6)
+
+    icon = ROOT / "icon.svg"
+    icon.write_text(tab_svg(), encoding="utf-8")
+    written.append(("icon.svg", (16, 16), icon.stat().st_size))
 
     svg = ROOT / "mark.svg"
     svg.write_text(vector(), encoding="utf-8")
