@@ -469,7 +469,7 @@
     "nf.contact.d": "Tell us what you need — a reply within a day or two",
     "hero.art.alt": "Someone barefoot waters young trees growing from mounds of earth in a white room",
     "au.meta.title": "Website Audit — Security, Speed, SEO and Design | GreDami",
-    "au.meta.desc": "An independent website audit: security, privacy, speed, SEO, design and accessibility. A clear PDF report with priorities, no access needed. From €190",
+    "au.meta.desc": "An independent website audit: security, privacy, speed, SEO, design and accessibility. A clear PDF report with priorities, no access needed. From $199",
     "au.label": "Website audit",
     "au.title": "Is your website secure, fast and easy to find?",
     "au.sub": "An independent audit and a clear report your team can work through point by point",
@@ -479,11 +479,11 @@
     "au.facts": [
       "Report in 5 to 10 working days",
       "No access to your systems",
-      "Fixed price, from €190"
+      "Fixed price, from $199"
     ],
     "au.chk.label": "What we check",
     "au.chk.title": "From security to accessibility",
-    "au.chk.desc": "We check everything the way visitors and search engines see it: on live pages, on a computer and on a phone. We work from public references: the GDPR and CNIL guidance, WCAG 2.2 and Google's Core Web Vitals",
+    "au.chk.desc": "We check everything the way visitors and search engines see it: on live pages, on a computer and on a phone. We work from public references: the privacy rules that apply to your visitors (GDPR in Europe, CCPA in California and others), WCAG 2.2 and Google's Core Web Vitals",
     "au.chk.1.cat": "Security",
     "au.chk.1.name": "Security & privacy",
     "au.chk.1.desc": "The protections every site should have, and what it does with its visitors' data",
@@ -522,7 +522,7 @@
     ],
     "au.chk.5.cat": "Accessibility",
     "au.chk.5.name": "Accessibility",
-    "au.chk.5.desc": "Whether everyone can use the site, including with a screen reader or a keyboard. Since June 2025, the European Accessibility Act requires it of many online shops",
+    "au.chk.5.desc": "Whether everyone can use the site, including with a screen reader or a keyboard. In the EU, the European Accessibility Act has required it of many online shops since June 2025; in the United States, the ADA is applied to websites",
     "au.chk.5.items": [
       "Image descriptions (alt text)",
       "Heading structure",
@@ -556,7 +556,7 @@
     "au.ex.proof.l": "Evidence",
     "au.ex.proof": "Screenshot of the cookies set on the first visit, before any click",
     "au.ex.why.l": "Why it matters",
-    "au.ex.why": "In France, the CNIL fines websites for this, and cookies are one of its regular inspection topics",
+    "au.ex.why": "Privacy regulators fine websites for this: in Europe under the GDPR (France's CNIL checks cookies regularly), and many other countries have similar rules",
     "au.ex.fix.l": "How to fix it",
     "au.ex.fix": "Add a consent banner that keeps Google Analytics off until the visitor agrees, and list every tool in the privacy policy",
     "au.ex.who.l": "Who does it",
@@ -565,11 +565,11 @@
     "au.ex.sample.note": "PDF, 4 pages",
     "au.price.label": "Prices",
     "au.price.title": "Choose your audit",
-    "au.price.desc": "A fixed price per site, confirmed in a quote before we start. No subscription, nothing added at the end",
+    "au.price.desc": "A fixed price per site, confirmed in a quote before we start.\nNo subscription, nothing added at the end",
     "au.p.choose": "Order this audit",
     "au.p.ess.name": "Essential Audit",
     "au.p.ess.for": "For a small site, or a first check-up",
-    "au.p.ess.price": "€190",
+    "au.p.ess.price": "$199",
     "au.p.ess.items": [
       "Up to 20 pages",
       "Security, speed, search, design and accessibility",
@@ -580,7 +580,7 @@
     "au.p.full.name": "Complete Audit",
     "au.p.full.badge": "Recommended",
     "au.p.full.for": "For a site your business depends on",
-    "au.p.full.price": "€450",
+    "au.p.full.price": "$499",
     "au.p.full.items": [
       "Up to 100 pages, in every language",
       "Everything in the Essential Audit",
@@ -592,7 +592,7 @@
       "Report within 10 working days"
     ],
     "au.p.opt.name": "Re-check",
-    "au.p.opt.price": "€90",
+    "au.p.opt.price": "$99",
     "au.p.opt.desc": "For the Essential Audit, within 3 months of the report: once your team has made the fixes, we go through every finding again and mark what is done",
     "au.p.fix.name": "Fixes by us",
     "au.p.fix.price": "On quote",
@@ -631,6 +631,10 @@
         "a": "Any public site: WordPress, Wix, Webflow, Shopify, Squarespace or custom code. Only sites you own or manage, for companies, self-employed professionals and associations. For more than 100 pages, ask us for a quote"
       },
       {
+        "q": "Do you audit sites outside France?",
+        "a": "Yes, wherever you are: everything is done remotely, by email and with a PDF report. We check against the rules that apply to your visitors, such as the GDPR in Europe or the CCPA and ADA in the United States"
+      },
+      {
         "q": "In which language is the report?",
         "a": "French, English, Russian or Spanish, as you choose when ordering. It comes as a PDF"
       },
@@ -656,7 +660,7 @@
       },
       {
         "h": "Payment",
-        "p": "On invoice, before the audit starts. VAT not applicable, art. 293 B of the French tax code (CGI). Late payment incurs penalties of three times the French legal interest rate and a fixed €40 recovery fee."
+        "p": "On invoice, in US dollars or euros as stated on the quote, before the audit starts. Bank, card and currency exchange fees are paid by the client. VAT not applicable, art. 293 B of the French tax code (CGI). Late payment incurs penalties of three times the French legal interest rate and a fixed €40 recovery fee."
       },
       {
         "h": "Timing and delivery",
@@ -672,7 +676,7 @@
       },
       {
         "h": "After the report",
-        "p": "A re-check within 3 months: included in the Complete Audit, €90 for the Essential Audit. With the Complete Audit, 14 days of questions by email. Fixes are not part of the audit; if we take them on, they get a separate quote."
+        "p": "A re-check within 3 months: included in the Complete Audit, $99 for the Essential Audit. With the Complete Audit, 14 days of questions by email. Fixes are not part of the audit; if we take them on, they get a separate quote."
       },
       {
         "h": "Confidentiality",
@@ -1173,7 +1177,7 @@
     "nf.contact.d": "Расскажите, что нужно — ответим за день-два",
     "hero.art.alt": "Босой человек поливает из лейки молодые деревца, растущие из холмиков земли в белой комнате",
     "au.meta.title": "Аудит сайта — безопасность, скорость, SEO и дизайн | GreDami",
-    "au.meta.desc": "Независимый аудит сайта: безопасность, персональные данные, скорость, SEO, дизайн и доступность. Понятный PDF-отчёт с приоритетами, без доступов. От 190 €",
+    "au.meta.desc": "Независимый аудит сайта: безопасность, персональные данные, скорость, SEO, дизайн и доступность. Понятный PDF-отчёт с приоритетами, без доступов. От 199 $",
     "au.label": "Аудит сайта",
     "au.title": "Ваш сайт защищён, быстро открывается и легко находится в поиске?",
     "au.sub": "Независимый аудит и понятный отчёт, по которому ваша команда сможет идти пункт за пунктом",
@@ -1183,11 +1187,11 @@
     "au.facts": [
       "Отчёт за 5–10 рабочих дней",
       "Без доступа к вашим системам",
-      "Фиксированная цена, от 190 €"
+      "Фиксированная цена, от 199 $"
     ],
     "au.chk.label": "Что мы проверяем",
     "au.chk.title": "От безопасности до доступности",
-    "au.chk.desc": "Мы проверяем всё так, как сайт видят посетители и поисковики: на живых страницах, на компьютере и на телефоне. Опираемся на открытые правила: GDPR и рекомендации CNIL, WCAG 2.2 и Core Web Vitals от Google",
+    "au.chk.desc": "Мы проверяем всё так, как сайт видят посетители и поисковики: на живых страницах, на компьютере и на телефоне. Опираемся на открытые правила: законы о персональных данных, которые действуют для ваших посетителей (GDPR в Европе, CCPA в Калифорнии и другие), WCAG 2.2 и Core Web Vitals от Google",
     "au.chk.1.cat": "Безопасность",
     "au.chk.1.name": "Безопасность и персональные данные",
     "au.chk.1.desc": "Защита, которая должна быть у любого сайта, и что он делает с данными посетителей",
@@ -1226,7 +1230,7 @@
     ],
     "au.chk.5.cat": "Доступность",
     "au.chk.5.name": "Доступность",
-    "au.chk.5.desc": "Могут ли пользоваться сайтом все, в том числе с экранным диктором или только с клавиатуры. С июня 2025 года European Accessibility Act требует этого от многих интернет-магазинов",
+    "au.chk.5.desc": "Могут ли пользоваться сайтом все, в том числе с экранным диктором или только с клавиатуры. В ЕС с июня 2025 года этого требует European Accessibility Act для многих интернет-магазинов, в США к сайтам применяют закон ADA",
     "au.chk.5.items": [
       "Описания картинок (alt)",
       "Структура заголовков",
@@ -1260,7 +1264,7 @@
     "au.ex.proof.l": "Доказательство",
     "au.ex.proof": "Скриншот cookies, которые сайт ставит при первом заходе, ещё до любого клика",
     "au.ex.why.l": "Почему это важно",
-    "au.ex.why": "Во Франции CNIL штрафует за это, и cookies — одна из постоянных тем её проверок",
+    "au.ex.why": "За это штрафуют регуляторы по защите данных: в Европе по GDPR (французская CNIL регулярно проверяет cookies), и похожие правила есть во многих других странах",
     "au.ex.fix.l": "Как исправить",
     "au.ex.fix": "Поставить баннер согласия, который не запускает Google Analytics, пока посетитель не согласится, и перечислить все сервисы в политике конфиденциальности",
     "au.ex.who.l": "Кто исправляет",
@@ -1269,11 +1273,11 @@
     "au.ex.sample.note": "PDF, 4 страницы",
     "au.price.label": "Цены",
     "au.price.title": "Выберите аудит",
-    "au.price.desc": "Фиксированная цена за один сайт, закреплённая в смете до начала работы. Без подписки и без доплат в конце",
+    "au.price.desc": "Фиксированная цена за один сайт, закреплённая в смете до начала работы.\nБез подписки и без доплат в конце",
     "au.p.choose": "Заказать этот аудит",
     "au.p.ess.name": "Базовый аудит",
     "au.p.ess.for": "Для небольшого сайта или первой проверки",
-    "au.p.ess.price": "190 €",
+    "au.p.ess.price": "199 $",
     "au.p.ess.items": [
       "До 20 страниц",
       "Безопасность, скорость, поиск, дизайн и доступность",
@@ -1284,7 +1288,7 @@
     "au.p.full.name": "Полный аудит",
     "au.p.full.badge": "Рекомендуем",
     "au.p.full.for": "Для сайта, от которого зависит бизнес",
-    "au.p.full.price": "450 €",
+    "au.p.full.price": "499 $",
     "au.p.full.items": [
       "До 100 страниц, на всех языках сайта",
       "Всё, что входит в Базовый аудит",
@@ -1296,7 +1300,7 @@
       "Отчёт за 10 рабочих дней"
     ],
     "au.p.opt.name": "Повторная проверка",
-    "au.p.opt.price": "90 €",
+    "au.p.opt.price": "99 $",
     "au.p.opt.desc": "К Базовому аудиту, в течение 3 месяцев после отчёта: когда ваша команда внесёт исправления, мы заново проходим каждое замечание и отмечаем, что сделано",
     "au.p.fix.name": "Исправления нашими силами",
     "au.p.fix.price": "По смете",
@@ -1335,6 +1339,10 @@
         "a": "Любой публичный сайт: WordPress, Wix, Webflow, Shopify, Squarespace или собственная разработка. Только сайты, которыми вы владеете или управляете, — для компаний, индивидуальных предпринимателей и ассоциаций. Если страниц больше 100, запросите смету"
       },
       {
+        "q": "Вы проверяете сайты не только во Франции?",
+        "a": "Да, в любой стране: всё делается удалённо, по почте, отчёт приходит в PDF. Мы сверяемся с правилами, которые действуют для ваших посетителей, например с GDPR в Европе или с CCPA и ADA в США"
+      },
+      {
         "q": "На каком языке отчёт?",
         "a": "На французском, английском, русском или испанском — выбираете при заказе. Отчёт приходит в PDF"
       },
@@ -1360,7 +1368,7 @@
       },
       {
         "h": "Оплата",
-        "p": "По счёту, до начала аудита. НДС не применяется (ст. 293 B Налогового кодекса Франции). За просрочку оплаты начисляются пени в размере трёхкратной законной процентной ставки Франции и фиксированная компенсация 40 € за взыскание."
+        "p": "По счёту, в долларах США или в евро, как указано в смете, до начала аудита. Банковские комиссии, комиссии за оплату картой и конвертацию оплачивает клиент. НДС не применяется (ст. 293 B Налогового кодекса Франции). За просрочку оплаты начисляются пени в размере трёхкратной законной процентной ставки Франции и фиксированная компенсация 40 € за взыскание."
       },
       {
         "h": "Сроки и передача",
@@ -1376,7 +1384,7 @@
       },
       {
         "h": "После отчёта",
-        "p": "Повторная проверка в течение 3 месяцев: в Полном аудите она включена, к Базовому стоит 90 €. С Полным аудитом — 14 дней ответов на вопросы по почте. Исправления в аудит не входят; если мы берём их на себя, на них составляется отдельная смета."
+        "p": "Повторная проверка в течение 3 месяцев: в Полном аудите она включена, к Базовому стоит 99 $. С Полным аудитом — 14 дней ответов на вопросы по почте. Исправления в аудит не входят; если мы берём их на себя, на них составляется отдельная смета."
       },
       {
         "h": "Конфиденциальность",
@@ -1891,7 +1899,7 @@
     ],
     "au.chk.label": "Ce que nous vérifions",
     "au.chk.title": "De la sécurité à l'accessibilité",
-    "au.chk.desc": "Nous vérifions tout comme le voient vos visiteurs et les moteurs de recherche : sur les pages en ligne, sur ordinateur et sur téléphone. Nous nous appuyons sur des référentiels publics : le RGPD et les recommandations de la CNIL, les WCAG 2.2 et les Core Web Vitals de Google",
+    "au.chk.desc": "Nous vérifions tout comme le voient vos visiteurs et les moteurs de recherche : sur les pages en ligne, sur ordinateur et sur téléphone. Nous nous appuyons sur des référentiels publics : les règles sur les données personnelles qui s'appliquent à vos visiteurs (RGPD et CNIL en Europe, CCPA en Californie, etc.), les WCAG 2.2 et les Core Web Vitals de Google",
     "au.chk.1.cat": "Sécurité",
     "au.chk.1.name": "Sécurité et RGPD",
     "au.chk.1.desc": "Les protections que tout site devrait avoir, et ce qu'il fait des données de ses visiteurs",
@@ -1930,7 +1938,7 @@
     ],
     "au.chk.5.cat": "Accessibilité",
     "au.chk.5.name": "Accessibilité",
-    "au.chk.5.desc": "Le site est-il utilisable par tous, y compris avec un lecteur d'écran ou au clavier ? Depuis juin 2025, l'European Accessibility Act l'impose à de nombreux sites marchands",
+    "au.chk.5.desc": "Le site est-il utilisable par tous, y compris avec un lecteur d'écran ou au clavier ? Dans l'UE, l'European Accessibility Act l'impose à de nombreux sites marchands depuis juin 2025 ; aux États-Unis, l'ADA s'applique aussi aux sites",
     "au.chk.5.items": [
       "Descriptions des images (alt)",
       "Structure des titres",
@@ -1964,7 +1972,7 @@
     "au.ex.proof.l": "Preuve",
     "au.ex.proof": "Capture des cookies déposés à la première visite, avant tout clic",
     "au.ex.why.l": "Pourquoi c'est important",
-    "au.ex.why": "La CNIL sanctionne ce manquement, et les cookies font partie de ses contrôles réguliers",
+    "au.ex.why": "Les autorités de protection des données sanctionnent ce manquement : en Europe au titre du RGPD (la CNIL contrôle régulièrement les cookies), et des règles proches existent dans de nombreux autres pays",
     "au.ex.fix.l": "Comment corriger",
     "au.ex.fix": "Ajouter un bandeau de consentement qui bloque Google Analytics jusqu'à l'accord du visiteur, et citer chaque outil dans la politique de confidentialité",
     "au.ex.who.l": "Qui s'en charge",
@@ -1973,7 +1981,7 @@
     "au.ex.sample.note": "PDF, 4 pages",
     "au.price.label": "Tarifs",
     "au.price.title": "Choisissez votre audit",
-    "au.price.desc": "Un prix forfaitaire par site, confirmé par devis avant de commencer. Sans abonnement, rien d'ajouté à la fin",
+    "au.price.desc": "Un prix forfaitaire par site, confirmé par devis avant de commencer.\nSans abonnement, rien d'ajouté à la fin",
     "au.p.choose": "Commander cet audit",
     "au.p.ess.name": "Audit Essentiel",
     "au.p.ess.for": "Pour un petit site, ou pour un premier bilan",
@@ -2039,6 +2047,10 @@
         "a": "Tout site public : WordPress, Wix, Webflow, Shopify, Squarespace ou développement sur mesure. Uniquement les sites que vous possédez ou gérez, pour les entreprises, les indépendants et les associations. Au-delà de 100 pages, demandez-nous un devis"
       },
       {
+        "q": "Auditez-vous des sites hors de France ?",
+        "a": "Oui, partout dans le monde : tout se fait à distance, par e-mail, avec un rapport en PDF. Nous vérifions les règles qui s'appliquent à vos visiteurs, par exemple le RGPD en Europe, ou le CCPA et l'ADA aux États-Unis"
+      },
+      {
         "q": "Dans quelle langue est le rapport ?",
         "a": "En français, anglais, russe ou espagnol, au choix à la commande. Il vous est envoyé en PDF"
       },
@@ -2064,7 +2076,7 @@
       },
       {
         "h": "Paiement",
-        "p": "Sur facture, avant le début de l'audit. TVA non applicable, art. 293 B du CGI. Tout retard de paiement entraîne des pénalités égales à trois fois le taux d'intérêt légal et une indemnité forfaitaire de 40 € pour frais de recouvrement."
+        "p": "Sur facture, en euros ou en dollars US selon le devis, avant le début de l'audit. Les frais bancaires, de paiement par carte et de change sont à la charge du client. TVA non applicable, art. 293 B du CGI. Tout retard de paiement entraîne des pénalités égales à trois fois le taux d'intérêt légal et une indemnité forfaitaire de 40 € pour frais de recouvrement."
       },
       {
         "h": "Délai et livraison",
@@ -2595,7 +2607,7 @@
     ],
     "au.chk.label": "Qué revisamos",
     "au.chk.title": "De la seguridad a la accesibilidad",
-    "au.chk.desc": "Lo revisamos todo como lo ven tus visitantes y los buscadores: en las páginas publicadas, en ordenador y en móvil. Nos basamos en referencias públicas: el RGPD y las recomendaciones de la CNIL, las WCAG 2.2 y las Core Web Vitals de Google",
+    "au.chk.desc": "Lo revisamos todo como lo ven tus visitantes y los buscadores: en las páginas publicadas, en ordenador y en móvil. Nos basamos en referencias públicas: las normas de protección de datos que se aplican a tus visitantes (el RGPD en Europa, la CCPA en California y otras), las WCAG 2.2 y las Core Web Vitals de Google",
     "au.chk.1.cat": "Seguridad",
     "au.chk.1.name": "Seguridad y privacidad",
     "au.chk.1.desc": "Las protecciones que toda web debería tener, y qué hace con los datos de sus visitantes",
@@ -2634,7 +2646,7 @@
     ],
     "au.chk.5.cat": "Accesibilidad",
     "au.chk.5.name": "Accesibilidad",
-    "au.chk.5.desc": "¿Puede usar la web todo el mundo, también con un lector de pantalla o con el teclado? Desde junio de 2025, la Ley Europea de Accesibilidad lo exige a muchas tiendas online",
+    "au.chk.5.desc": "¿Puede usar la web todo el mundo, también con un lector de pantalla o con el teclado? En la UE, la Ley Europea de Accesibilidad lo exige a muchas tiendas online desde junio de 2025; en Estados Unidos, la ADA también se aplica a las webs",
     "au.chk.5.items": [
       "Descripciones de imágenes (alt)",
       "Estructura de encabezados",
@@ -2668,7 +2680,7 @@
     "au.ex.proof.l": "Prueba",
     "au.ex.proof": "Captura de las cookies instaladas en la primera visita, antes de cualquier clic",
     "au.ex.why.l": "Por qué importa",
-    "au.ex.why": "En Francia, la CNIL multa por esto, y las cookies son uno de sus controles habituales",
+    "au.ex.why": "Las autoridades de protección de datos multan por esto: en Europa con el RGPD (la CNIL francesa revisa las cookies con frecuencia), y muchos otros países tienen normas parecidas",
     "au.ex.fix.l": "Cómo corregirlo",
     "au.ex.fix": "Añadir un banner de consentimiento que bloquee Google Analytics hasta que el visitante acepte, y citar cada herramienta en la política de privacidad",
     "au.ex.who.l": "Quién lo hace",
@@ -2677,7 +2689,7 @@
     "au.ex.sample.note": "PDF, 4 páginas",
     "au.price.label": "Precios",
     "au.price.title": "Elige tu auditoría",
-    "au.price.desc": "Un precio cerrado por web, confirmado en un presupuesto antes de empezar. Sin suscripción y sin extras al final",
+    "au.price.desc": "Un precio cerrado por web, confirmado en un presupuesto antes de empezar.\nSin suscripción y sin extras al final",
     "au.p.choose": "Pedir esta auditoría",
     "au.p.ess.name": "Auditoría Esencial",
     "au.p.ess.for": "Para una web pequeña o una primera revisión",
@@ -2743,6 +2755,10 @@
         "a": "Cualquier web pública: WordPress, Wix, Webflow, Shopify, Squarespace o desarrollo a medida. Solo webs que posees o gestionas, para empresas, autónomos y asociaciones. Si tiene más de 100 páginas, pídenos presupuesto"
       },
       {
+        "q": "¿Auditáis webs fuera de Francia?",
+        "a": "Sí, estés donde estés: todo se hace a distancia, por correo y con un informe en PDF. Revisamos las normas que se aplican a tus visitantes, como el RGPD en Europa o la CCPA y la ADA en Estados Unidos"
+      },
+      {
         "q": "¿En qué idioma está el informe?",
         "a": "En francés, inglés, ruso o español, a tu elección al hacer el pedido. Lo recibes en PDF"
       },
@@ -2768,7 +2784,7 @@
       },
       {
         "h": "Pago",
-        "p": "Mediante factura, antes de empezar la auditoría. IVA no aplicable, art. 293 B del Código General de Impuestos francés (CGI). Los retrasos en el pago generan intereses de demora del triple del tipo de interés legal francés y una indemnización fija de 40 € por gastos de cobro."
+        "p": "Mediante factura, en euros o en dólares estadounidenses según el presupuesto, antes de empezar la auditoría. Las comisiones bancarias, de pago con tarjeta y de cambio de divisa corren a cargo del cliente. IVA no aplicable, art. 293 B del Código General de Impuestos francés (CGI). Los retrasos en el pago generan intereses de demora del triple del tipo de interés legal francés y una indemnización fija de 40 € por gastos de cobro."
       },
       {
         "h": "Plazo y entrega",

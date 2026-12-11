@@ -1343,12 +1343,14 @@ def audit_page(lang):
         "description": t["au.meta.desc"],
         "audience": {"@type": "BusinessAudience"},
         "availableLanguage": LANGS,
+        "areaServed": "Worldwide",
         "provider": {"@type": "ProfessionalService", "name": "GreDami",
                      "url": url(lang, ""), "email": EMAIL},
         "offers": [
             {"@type": "Offer", "name": t["au.p." + k + ".name"],
              "price": re.sub(r"\D", "", t["au.p." + k + ".price"]),
-             "priceCurrency": "EUR", "url": url(lang, AUDIT) + "#prices"}
+             "priceCurrency": "USD" if "$" in t["au.p." + k + ".price"] else "EUR",
+             "url": url(lang, AUDIT) + "#prices"}
             for k in ["ess", "full", "opt"]],
     }
     ld_faq = {
@@ -1503,7 +1505,7 @@ def audit_page(lang):
         <div class="sec-head au-center">
           <span class="eyebrow">{e(t["au.price.label"])}</span>
           <h2 class="sec-title">{e(t["au.price.title"])}</h2>
-          <p class="sec-desc">{e(t["au.price.desc"])}</p>
+          <p class="sec-desc">{"<br>".join(e(x) for x in t["au.price.desc"].split(chr(10)))}</p>
         </div>
         <div class="plans">
 {plan("ess")}
