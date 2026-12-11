@@ -1979,13 +1979,13 @@ nav.scrolled::after { opacity: 1; }
 }
 
 /* ── section labels ──
-   A live pip in the second hue, so every section opens on the same signal.
+   One long rule before the text, the same dash the hero h1 carries on each
+   side (.kick-rule), so every section opens on the same signal.
    .hero-eyebrow is a class of its own and keeps its own dot. */
 .eyebrow::before {
   content: ""; display: inline-block;
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--accent2); margin-right: 9px; vertical-align: 1px;
-  animation: pip 2.8s ease-in-out infinite;
+  width: 26px; height: 1px;
+  background: currentColor; margin-right: 10px; vertical-align: 0.3em;
 }
 
 /* ── the service lines ──
@@ -2346,7 +2346,7 @@ nav.scrolled::after { opacity: 1; }
    in the state it would have ended in. */
 @media (prefers-reduced-motion: reduce) {
   #contact::after { animation: none; }
-  .hero-proof span::before, .eyebrow::before { animation: none; opacity: 1; transform: none; }
+  .hero-proof span::before { animation: none; opacity: 1; transform: none; }
   .line::after { display: none; }
   .line::before,
   .build-link::after, .work-link::after, .line-link::after { transition: none; }
