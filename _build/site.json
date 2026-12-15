@@ -660,7 +660,7 @@
       },
       {
         "h": "Payment",
-        "p": "On invoice, in US dollars or euros as stated on the quote, before the audit starts. Bank, card and currency exchange fees are paid by the client. VAT not applicable, art. 293 B of the French tax code (CGI). Late payment incurs penalties of three times the French legal interest rate and a fixed €40 recovery fee."
+        "p": "On invoice, in US dollars or euros as stated on the quote, before the audit starts. Bank and currency exchange fees are paid by the client. VAT not applicable, art. 293 B of the French tax code (CGI). Late payment incurs penalties of three times the French legal interest rate and a fixed €40 recovery fee."
       },
       {
         "h": "Timing and delivery",
@@ -1368,7 +1368,7 @@
       },
       {
         "h": "Оплата",
-        "p": "По счёту, в долларах США или в евро, как указано в смете, до начала аудита. Банковские комиссии, комиссии за оплату картой и конвертацию оплачивает клиент. НДС не применяется (ст. 293 B Налогового кодекса Франции). За просрочку оплаты начисляются пени в размере трёхкратной законной процентной ставки Франции и фиксированная компенсация 40 € за взыскание."
+        "p": "По счёту, в долларах США или в евро, как указано в смете, до начала аудита. Банковские комиссии и комиссии за конвертацию оплачивает клиент. НДС не применяется (ст. 293 B Налогового кодекса Франции). За просрочку оплаты начисляются пени в размере трёхкратной законной процентной ставки Франции и фиксированная компенсация 40 € за взыскание."
       },
       {
         "h": "Сроки и передача",
@@ -2076,7 +2076,7 @@
       },
       {
         "h": "Paiement",
-        "p": "Sur facture, en euros ou en dollars US selon le devis, avant le début de l'audit. Les frais bancaires, de paiement par carte et de change sont à la charge du client. TVA non applicable, art. 293 B du CGI. Tout retard de paiement entraîne des pénalités égales à trois fois le taux d'intérêt légal et une indemnité forfaitaire de 40 € pour frais de recouvrement."
+        "p": "Sur facture, en euros ou en dollars US selon le devis, avant le début de l'audit. Les frais bancaires et de change sont à la charge du client. TVA non applicable, art. 293 B du CGI. Tout retard de paiement entraîne des pénalités égales à trois fois le taux d'intérêt légal et une indemnité forfaitaire de 40 € pour frais de recouvrement."
       },
       {
         "h": "Délai et livraison",
@@ -2784,7 +2784,7 @@
       },
       {
         "h": "Pago",
-        "p": "Mediante factura, en euros o en dólares estadounidenses según el presupuesto, antes de empezar la auditoría. Las comisiones bancarias, de pago con tarjeta y de cambio de divisa corren a cargo del cliente. IVA no aplicable, art. 293 B del Código General de Impuestos francés (CGI). Los retrasos en el pago generan intereses de demora del triple del tipo de interés legal francés y una indemnización fija de 40 € por gastos de cobro."
+        "p": "Mediante factura, en euros o en dólares estadounidenses según el presupuesto, antes de empezar la auditoría. Las comisiones bancarias y de cambio de divisa corren a cargo del cliente. IVA no aplicable, art. 293 B del Código General de Impuestos francés (CGI). Los retrasos en el pago generan intereses de demora del triple del tipo de interés legal francés y una indemnización fija de 40 € por gastos de cobro."
       },
       {
         "h": "Plazo y entrega",
